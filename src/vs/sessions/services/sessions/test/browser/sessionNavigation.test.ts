@@ -73,7 +73,7 @@ function stubSession(id: string, status: SessionStatus = SessionStatus.Completed
 		sessionType: 'test',
 		harness: 'copilot',
 		environment: 'local',
-		application: constObservable({ id: 'vscode', label: 'VS Code' }),
+		application: constObservable({ id: 'vscode', label: 'Sakai Code' }),
 		icon: Codicon.vm,
 		createdAt: new Date(),
 		workspace: constObservable(undefined),

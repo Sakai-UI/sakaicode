@@ -109,7 +109,7 @@ jobs:
             condition: and(succeeded(), ne(variables['SETUP_PUBLISHED'], 'true'))
             displayName: Publish system setup
             sbomBuildDropPath: $(Agent.BuildDirectory)/VSCode-win32-$(VSCODE_ARCH)
-            sbomPackageName: "VS Code Windows $(VSCODE_ARCH) System Setup"
+            sbomPackageName: "Sakai Code Windows $(VSCODE_ARCH) System Setup"
             sbomPackageVersion: $(Build.SourceVersion)
           - output: pipelineArtifact
             targetPath: $(Build.ArtifactStagingDirectory)/out/user-setup/VSCodeUserSetup-$(VSCODE_ARCH)-$(VSCODE_VERSION).exe
@@ -117,7 +117,7 @@ jobs:
             condition: and(succeeded(), ne(variables['USER_SETUP_PUBLISHED'], 'true'))
             displayName: Publish user setup
             sbomBuildDropPath: $(Agent.BuildDirectory)/VSCode-win32-$(VSCODE_ARCH)
-            sbomPackageName: "VS Code Windows $(VSCODE_ARCH) User Setup"
+            sbomPackageName: "Sakai Code Windows $(VSCODE_ARCH) User Setup"
             sbomPackageVersion: $(Build.SourceVersion)
           - output: pipelineArtifact
             targetPath: $(Build.ArtifactStagingDirectory)/out/archive/VSCode-win32-$(VSCODE_ARCH)-$(VSCODE_VERSION).zip
@@ -125,7 +125,7 @@ jobs:
             condition: and(succeeded(), ne(variables['ARCHIVE_PUBLISHED'], 'true'))
             displayName: Publish archive
             sbomBuildDropPath: $(Agent.BuildDirectory)/VSCode-win32-$(VSCODE_ARCH)
-            sbomPackageName: "VS Code Windows $(VSCODE_ARCH)"
+            sbomPackageName: "Sakai Code Windows $(VSCODE_ARCH)"
             sbomPackageVersion: $(Build.SourceVersion)
           - output: pipelineArtifact
             targetPath: $(Build.ArtifactStagingDirectory)/out/server/vscode-server-win32-$(VSCODE_ARCH).zip
@@ -133,7 +133,7 @@ jobs:
             condition: and(succeeded(), ne(variables['SERVER_ARCHIVE_PUBLISHED'], 'true'))
             displayName: Publish server archive
             sbomBuildDropPath: $(Agent.BuildDirectory)/vscode-server-win32-$(VSCODE_ARCH)
-            sbomPackageName: "VS Code Windows $(VSCODE_ARCH) Server"
+            sbomPackageName: "Sakai Code Windows $(VSCODE_ARCH) Server"
             sbomPackageVersion: $(Build.SourceVersion)
           - output: pipelineArtifact
             targetPath: $(Build.ArtifactStagingDirectory)/out/web/vscode-server-win32-$(VSCODE_ARCH)-web.zip
@@ -141,7 +141,7 @@ jobs:
             condition: and(succeeded(), ne(variables['WEB_ARCHIVE_PUBLISHED'], 'true'))
             displayName: Publish web server archive
             sbomBuildDropPath: $(Agent.BuildDirectory)/vscode-server-win32-$(VSCODE_ARCH)-web
-            sbomPackageName: "VS Code Windows $(VSCODE_ARCH) Web"
+            sbomPackageName: "Sakai Code Windows $(VSCODE_ARCH) Web"
             sbomPackageVersion: $(Build.SourceVersion)
           - output: pipelineArtifact
             targetPath: $(Build.ArtifactStagingDirectory)/out/cli/vscode_cli_win32_$(VSCODE_ARCH)_cli.zip
@@ -149,7 +149,7 @@ jobs:
             condition: and(succeeded(), ne(variables['CLI_PUBLISHED'], 'true'))
             displayName: Publish CLI
             sbomBuildDropPath: $(Build.ArtifactStagingDirectory)/cli-standalone
-            sbomPackageName: "VS Code Windows $(VSCODE_ARCH) CLI"
+            sbomPackageName: "Sakai Code Windows $(VSCODE_ARCH) CLI"
             sbomPackageVersion: $(Build.SourceVersion)
         sdl:
           suppression:

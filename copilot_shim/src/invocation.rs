@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-//! Parses the `--vscode-shim` options that VS Code passes to the shim.
+//! Parses the `--vscode-shim` options that Sakai Code passes to the shim.
 //!
 //! The options form a prefix of the command line:
 //!
@@ -64,7 +64,7 @@ pub(crate) struct ProbeOptions {
 pub(crate) enum InstallMode {
 	/// Invoked from the terminal after the user accepted the install prompt: reports progress on the console.
 	Interactive,
-	/// Invoked by VS Code setup: reports progress and the result through files.
+	/// Invoked by Sakai Code setup: reports progress and the result through files.
 	Setup {
 		progress_file: Option<PathBuf>,
 		result_file: PathBuf,

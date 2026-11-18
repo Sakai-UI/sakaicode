@@ -11,7 +11,7 @@ import type { IDisposable } from '../../../../../../base/common/lifecycle.js';
 
 /** Options for {@link IProcessRunner.run}. */
 export interface IProcessRunOptions {
-	/** Working directory. Probes pass a VS Code temp directory, never a workspace. */
+	/** Working directory. Probes pass a Sakai Code temp directory, never a workspace. */
 	readonly cwd?: string;
 	/** Full environment of the child. `undefined` inherits the host environment. */
 	readonly env?: Readonly<Record<string, string>>;

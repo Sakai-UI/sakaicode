@@ -651,7 +651,7 @@ function getTargetConfiguration(candidate: IMcpServerCustomizationMigrationCandi
 }
 
 /**
- * Whether VS Code stores a client secret for an OAuth client. The destination has no way to use the secret.
+ * Whether Sakai Code stores a client secret for an OAuth client. The destination has no way to use the secret.
  * The *Set Client Secret* code lens keys the secret by the URL as written in the source, before any
  * variable in it is resolved, so the key is read from the source entry rather than from the projection.
  */
@@ -909,7 +909,7 @@ async function analyzeSourceConfiguration(
 
 /**
  * Reads the `oauth` of a source server. Only its client ID is migrated, since the client secret is kept in
- * VS Code's secret storage. Enterprise-managed sign-in relies on a VS Code setting, so it cannot be migrated.
+ * Sakai Code's secret storage. Enterprise-managed sign-in relies on a Sakai Code setting, so it cannot be migrated.
  */
 function getSourceOAuthClient(rawConfiguration: Record<string, unknown>): { readonly clientId?: string } | McpServerCustomizationMigrationFailureReason {
 	const oauth = rawConfiguration.oauth;
@@ -1000,12 +1000,12 @@ async function analyzeSourceConnection(
 
 /**
  * Reads the current value of each setting that a server references, in the scope of the folder that
- * VS Code resolves the server's variables in, so it is the value VS Code substitutes today. Only a
+ * Sakai Code resolves the server's variables in, so it is the value Sakai Code substitutes today. Only a
  * string or a number is carried over. Any other setting, whether unset, unnamed, structured or a boolean,
- * becomes an empty variable, as does a value containing a variable, which VS Code resolves while the
+ * becomes an empty variable, as does a value containing a variable, which Sakai Code resolves while the
  * destination would not. A workspace server only keeps a value that is already in the workspace's own
  * settings, since its destination is usually committed: a value from the user's settings, a policy or
- * memory would otherwise be written into the repository. `resolvable` is whether VS Code can resolve
+ * memory would otherwise be written into the repository. `resolvable` is whether Sakai Code can resolve
  * every setting, which it can't when one is unset, unnamed or structured. `valueVariables` are the
  * variables that resolving the values leaves as text, such as an `${input:}` in a value.
  */
@@ -1091,7 +1091,7 @@ async function resolveVariables(
 }
 
 /**
- * Whether the value of a referenced environment variable contains a variable. VS Code resolves those
+ * Whether the value of a referenced environment variable contains a variable. Sakai Code resolves those
  * nested variables, while the destination substitutes `${NAME}` once and keeps its value verbatim.
  */
 async function hasVariablesInEnvironmentValues(
@@ -1100,7 +1100,7 @@ async function hasVariablesInEnvironmentValues(
 	configurationResolverService: IConfigurationResolverService,
 ): Promise<boolean> {
 	const expression = ConfigurationResolverExpression.parse(configuration);
-	// Settings are migrated separately, and one that VS Code can't resolve must not hide the environment variables.
+	// Settings are migrated separately, and one that Sakai Code can't resolve must not hide the environment variables.
 	for (const replacement of expression.unresolved()) {
 		if (replacement.name === 'config') {
 			expression.resolve(replacement, '');

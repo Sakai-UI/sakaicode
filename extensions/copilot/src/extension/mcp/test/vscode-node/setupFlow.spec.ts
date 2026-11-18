@@ -108,7 +108,7 @@ describe('MCP setup command contract', () => {
 		expect(mocks.run).not.toHaveBeenCalled();
 	});
 
-	it('uses VS Code format for older callers without targetFormat', async () => {
+	it('uses Sakai Code format for older callers without targetFormat', async () => {
 		vi.spyOn(McpSetupCommands, 'validatePackageRegistry').mockResolvedValue({ state: 'ok', name: 'test-package', publisher: 'test' });
 		mocks.run.mockResolvedValue({ response: { type: ChatFetchResponseType.Success, value: '{"name":"test","command":"node"}' } });
 		await validate();

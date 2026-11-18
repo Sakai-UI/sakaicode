@@ -1,8 +1,8 @@
-# VS Code Release Sanity Check Tests
+# Sakai Code Release Sanity Check Tests
 
 ## Overview
 
-Automated end-to-end release sanity tests for published VS Code builds.
+Automated end-to-end release sanity tests for published Sakai Code builds.
 These tests verify critical functionality across different platforms and installation methods,
 ensuring that published builds meet quality standards before reaching end users.
 
@@ -10,7 +10,7 @@ See [Sanity Check wiki page](https://github.com/microsoft/vscode/wiki/Sanity-Che
 
 ## Usage
 
-Many tests will use the underlying platform to install and verify basic VS Code functionality.
+Many tests will use the underlying platform to install and verify basic Sakai Code functionality.
 Such tests will need to be run on the corresponding target OS/virtual machine and will fail if ran outside.
 Use -g or -f command-line options to filter tests to match the host platform.
 
@@ -36,7 +36,7 @@ Use -g or -f command-line options to filter tests to match the host platform.
 
 ### Failure Logs
 
-When a desktop UI test fails, the app is closed and VS Code's own process logs (main, shared process, renderer, extension host, pty host, agent host and network) are copied from the test's throwaway profile into `<screenshots-dir>/<test>-logs`, so they are uploaded with the screenshots. Each file keeps its last 2 MB, up to 10 MB per test, and extension output logs are not copied. Treat the screenshots directory as internal.
+When a desktop UI test fails, the app is closed and Sakai Code's own process logs (main, shared process, renderer, extension host, pty host, agent host and network) are copied from the test's throwaway profile into `<screenshots-dir>/<test>-logs`, so they are uploaded with the screenshots. Each file keeps its last 2 MB, up to 10 MB per test, and extension output logs are not copied. Treat the screenshots directory as internal.
 
 ### Example
 
@@ -97,7 +97,7 @@ All other arguments are passed through to the sanity test runner.
 
 `test-copilot-shim` is intentionally separate from the normal sanity runner. It does not use the single-quality `TestContext`, capability-based skipping, fresh-install helpers, or Mocha retry behavior from `src/index.ts`. It requires an explicit fixture manifest, one explicit package format, and an explicit Mocha selector; it always runs with `retries: 0` and bails after a stateful failure.
 
-The suite must run as root **only inside a provisioned disposable Linux container or VM**. Root and an environment flag are not sufficient evidence of isolation. The runner refuses non-Linux hosts, unavailable `dpkg`/`rpm`, a missing marker, a marker from another mount namespace, bind/subdirectory mounts for `/usr` or `/etc`, non-provisioned marker directories, existing `code`/`code-insiders`/`code-oss` packages, `/etc/vscode/policy.json`, or existing `/usr/bin/copilot`, `/usr/local/bin/copilot`, VS Code payload directories, and launcher entries. It never falls back to a skipped scenario.
+The suite must run as root **only inside a provisioned disposable Linux container or VM**. Root and an environment flag are not sufficient evidence of isolation. The runner refuses non-Linux hosts, unavailable `dpkg`/`rpm`, a missing marker, a marker from another mount namespace, bind/subdirectory mounts for `/usr` or `/etc`, non-provisioned marker directories, existing `code`/`code-insiders`/`code-oss` packages, `/etc/vscode/policy.json`, or existing `/usr/bin/copilot`, `/usr/local/bin/copilot`, Sakai Code payload directories, and launcher entries. It never falls back to a skipped scenario.
 
 The marker is created only by `scripts/provision-copilot-shim-runner.sh`. It requires a unique `VSCODE_COPILOT_SHIM_RUNNER_ID`, creates root-owned probes under `/usr/share/vscode-copilot-shim-package-lifecycle/<id>` and `/etc/vscode-copilot-shim-package-lifecycle/<id>`, and writes a mount-namespace-bound marker at `/run/vscode-copilot-shim-package-lifecycle/<id>/marker.json`. The harness accepts only that marker layout and uses the marker's test-owned work/evidence roots. Successful scenarios remove only fixture packages and paths introduced by the scenario. Failed scenarios retain package state and write their command transcript to the marker's evidence root.
 
@@ -119,7 +119,7 @@ npm run test-copilot-shim-helper
 
 The generated manifest is self-contained: package paths are relative to the manifest, and it records DEB/RPM format, package architecture, identity, role, actual package name/version, a monotonically declared revision ordinal, payload kind, launcher/shim paths, source revision, generation command, production templates/specs used, deliberate fixture adjustments, and the SHA-256 of the exact helper source. Its JSON schema is [`fixtures/copilot-shim-fixtures.schema.json`](fixtures/copilot-shim-fixtures.schema.json). The generator rejects missing fixture roles, equal initial/upgrade revisions, a relabelled `code-oss` source, unresolved paths, and incomplete current Stable/Insiders payloads.
 
-Use [`fixtures/copilot-shim-fixture-plan.example.json`](fixtures/copilot-shim-fixture-plan.example.json) as a plan template. A complete plan supplies, for **both DEB and RPM**, branded `code` and `code-insiders` initial, strictly newer upgrade, and older no-shim inputs; `code-oss` initial/upgrade negative inputs; and no manually assembled VS Code package. The generator creates its own tiny foreign-command package only for the test case that proves package-manager ownership preservation. It does not duplicate the VS Code link helper or relabel an OSS package.
+Use [`fixtures/copilot-shim-fixture-plan.example.json`](fixtures/copilot-shim-fixture-plan.example.json) as a plan template. A complete plan supplies, for **both DEB and RPM**, branded `code` and `code-insiders` initial, strictly newer upgrade, and older no-shim inputs; `code-oss` initial/upgrade negative inputs; and no manually assembled Sakai Code package. The generator creates its own tiny foreign-command package only for the test case that proves package-manager ownership preservation. It does not duplicate the Sakai Code link helper or relabel an OSS package.
 
 Each source root in the plan must be a disposable, already branded source/build copy rather than this checkout. Put the prepared payload that production Gulp expects beside it as `../VSCode-linux-<arch>`, then create this marker in the disposable source root before running the generator:
 
@@ -214,7 +214,7 @@ Each container includes:
 - Node.js 22.x runtime
 - X11 server (Xvfb) for headless desktop testing
 - D-Bus for desktop integration
-- Architecture-specific VS Code dependencies
+- Architecture-specific Sakai Code dependencies
 
 Some containers include web browser used for validating web server targets.
 
@@ -295,14 +295,14 @@ the monitored test command retains its exit status and the existing test timeout
 
 ## References
 
-The following public documentation pages provide details on end-user VS Code setup scenarios.
+The following public documentation pages provide details on end-user Sakai Code setup scenarios.
 
-- [Download VS Code](https://code.visualstudio.com/Download)
+- [Download Sakai Code](https://code.visualstudio.com/Download)
 - [Requirements](https://code.visualstudio.com/docs/supporting/requirements)
 - [Setup Overview](https://code.visualstudio.com/docs/setup/setup-overview)
 - [Linux Setup](https://code.visualstudio.com/docs/setup/linux)
 - [macOS Setup](https://code.visualstudio.com/docs/setup/mac)
 - [Windows Setup](https://code.visualstudio.com/docs/setup/windows)
 - [Portable Mode](https://code.visualstudio.com/docs/editor/portable)
-- [VS Code Server](https://code.visualstudio.com/docs/remote/vscode-server)
+- [Sakai Code Server](https://code.visualstudio.com/docs/remote/vscode-server)
 - [Developing in WSL](https://code.visualstudio.com/docs/remote/wsl)

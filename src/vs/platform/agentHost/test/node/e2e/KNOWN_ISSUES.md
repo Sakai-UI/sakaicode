@@ -35,7 +35,7 @@ A user with the sandbox enabled starts a session that has a stdio MCP server, th
 
 ### Copilot strict managed-model resume is nondeterministic
 
-An SDK client can opt into mandatory model-option locks. If an administrator changes the required effort after a conversation was saved with another effort, resuming should apply the new lock and retain the conversation history. The runtime intermittently rejects that resume instead. VS Code's current integration deliberately omits the strict opt-in, and its default-only resume tests remain enabled.
+An SDK client can opt into mandatory model-option locks. If an administrator changes the required effort after a conversation was saved with another effort, resuming should apply the new lock and retain the conversation history. The runtime intermittently rejects that resume instead. Sakai Code's current integration deliberately omits the strict opt-in, and its default-only resume tests remain enabled.
 
 - Test: `strict SDK opt-in resumes under a changed effort lock without deleting history (#26739)` in `providerIntegration/copilotAutoTier.integrationTest.ts`.
 - Scope: the separate `enforceManagedModelDefaults: true` SDK mode on all platforms. Local repetitions with runtime `1.0.99-0` observed both outcomes; Linux CI also resumed successfully where the old characterization expected rejection.

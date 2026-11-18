@@ -27,7 +27,7 @@ fn rediscovery_and_shadowing_matrix() {
 	assert_eq!(status.code(), Some(23));
 }
 
-/// VS Code setup replaces a published shim only when this version differs.
+/// Sakai Code setup replaces a published shim only when this version differs.
 #[cfg(windows)]
 #[test]
 fn windows_binary_embeds_the_package_version() {

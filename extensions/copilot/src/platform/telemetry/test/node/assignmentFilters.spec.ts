@@ -93,7 +93,7 @@ describe('CopilotAssignmentsFilterProvider', () => {
 		]);
 	});
 
-	it('preserves VS Code team targeting and internal organization precedence across token changes', () => {
+	it('preserves Sakai Code team targeting and internal organization precedence across token changes', () => {
 		const { tokenStore, provider } = createProvider();
 		const organizations = [
 			['a5db0bcaae94032fe715fb34a5e4bce2'],

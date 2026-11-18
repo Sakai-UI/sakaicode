@@ -255,7 +255,7 @@ export interface IPluginAgentsForSdk {
  *
  * The SDK treats an explicit `customAgents` array, including an empty one, as
  * the complete agent catalog and does not merge agents discovered from
- * `pluginDirectories`. VS Code always contributes built-in agents explicitly,
+ * `pluginDirectories`. Sakai Code always contributes built-in agents explicitly,
  * so every enabled plugin agent must be projected here as well.
  */
 export async function toSdkSessionCustomAgents(
@@ -439,7 +439,7 @@ const HOOK_TYPE_TO_SDK_KEY: Record<string, keyof SessionHooks> = {
 };
 
 /**
- * Combines VS Code's own post-tool-use output with a plugin hook's, the way the
+ * Combines Sakai Code's own post-tool-use output with a plugin hook's, the way the
  * runtime combines successive hooks: result changes merge, with the plugin's
  * applied last, and both hooks' added context is kept.
  */

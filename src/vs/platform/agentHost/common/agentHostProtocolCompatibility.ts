@@ -12,7 +12,7 @@ const legacyCompatibleProtocolVersion = '0.10.0';
 export function negotiateAgentHostProtocolVersion(offered: readonly string[]): string | undefined {
 	try {
 		const negotiated = negotiateProtocolVersion(offered);
-		// VS Code's 0.10.0 release shares the wire contract of the upstream baselines.
+		// Sakai Code's 0.10.0 release shares the wire contract of the upstream baselines.
 		return offered.includes(legacyCompatibleProtocolVersion)
 			&& (negotiated === undefined || compareProtocolVersions(legacyCompatibleProtocolVersion, negotiated) > 0)
 			? legacyCompatibleProtocolVersion

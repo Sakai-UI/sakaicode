@@ -1000,7 +1000,7 @@ export interface IAgentCreateChatRequestOptions extends IAgentCreateChatOptions 
 	readonly workspace?: IAgentCreateChatWorkspace;
 }
 
-/** The workspace a client asks for when it creates a peer chat (VS Code `_meta`, validated). */
+/** The workspace a client asks for when it creates a peer chat (Sakai Code `_meta`, validated). */
 export type IAgentCreateChatWorkspace =
 	| { readonly kind: 'folder'; readonly folder: URI; readonly isolation: 'folder' }
 	| { readonly kind: 'folder'; readonly folder: URI; readonly isolation: 'worktree'; readonly baseBranch: string | undefined; readonly prompt: string }
@@ -1598,7 +1598,7 @@ export interface IMcpNotification {
 export interface IActiveClient {
 	/** Client identifier (matches `clientId` from `initialize`). */
 	readonly clientId: string;
-	/** Human-readable client name (e.g. `"VS Code"`), if provided. */
+	/** Human-readable client name (e.g. `"Sakai Code"`), if provided. */
 	readonly displayName: string | undefined;
 	/** This client's tools. Assigning replaces the set (full replacement). */
 	tools: readonly ToolDefinition[];

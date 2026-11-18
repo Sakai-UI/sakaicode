@@ -9,7 +9,7 @@ import { parseHeadBranchPullRequestUrl, readCopilotHeadBranchPullRequest, withCo
 
 export type { IAgentHeadBranchPullRequest } from './copilotd/sessionGitHubReferences.js';
 
-/** VS Code folder metadata is authoritative, even when it contains no current PR. */
+/** Sakai Code folder metadata is authoritative, even when it contains no current PR. */
 export function readAgentHeadBranchPullRequest(source: IAgentMetadataSource): IAgentHeadBranchPullRequest | undefined {
 	return hasAgentMetadata(source, [SESSION_META_GITHUB_DATA_KEY, SESSION_META_GITHUB_KEY]) ? undefined : readCopilotHeadBranchPullRequest(source);
 }

@@ -1,16 +1,16 @@
-# VS Code Configuration Policy
+# Sakai Code Configuration Policy
 
-Use this path only when the governed behavior belongs to the editor/workbench, such as editor UI, updates, extension management, or other VS Code-native behavior.
+Use this path only when the governed behavior belongs to the editor/workbench, such as editor UI, updates, extension management, or other Sakai Code-native behavior.
 
 ## Delivery
 
-VS Code configuration policy can arrive from:
+Sakai Code configuration policy can arrive from:
 
 - OS policy (`NativePolicyService` on Windows/macOS, `FilePolicyService` on Linux);
 - existing GitHub account data (`AccountPolicyService` via `IPolicyData`, deprecated for new properties);
 - Copilot managed-settings projection (native MDM > server > file, per key).
 
-`MultiplexPolicyService` combines the applicable policy services. Managed-settings keys must be declared before they can project into VS Code configuration.
+`MultiplexPolicyService` combines the applicable policy services. Managed-settings keys must be declared before they can project into Sakai Code configuration.
 
 When `forceRemoteSettingsRefresh` is effective, startup and scope changes require a successful fetch before AI use. The pending or failed freshness gate applies restricted policy values, but the Chat composer preserves its selected mode rather than persisting a temporary Ask/Edit fallback. It revalidates when the gate resolves, including when the accepted policy still disables Agent. Submission remains blocked and must recheck the gate after asynchronous preparation and before dispatch; hiding the UI alone does not cancel an in-flight submission. Same-scope background refreshes retain the accepted policy as described in [GitHub managed settings](github-managed-settings.md).
 
@@ -40,7 +40,7 @@ Rules:
 - Localize all text.
 - For string enums, provide one localized `enumDescriptions` entry per value.
 - Preserve existing `value(policyData)` callbacks when maintaining historical GitHub account policies; return the restrictive value to override and `undefined` otherwise.
-- Read [github-managed-settings.md](./github-managed-settings.md) before projecting a managed-settings key into VS Code configuration.
+- Read [github-managed-settings.md](./github-managed-settings.md) before projecting a managed-settings key into Sakai Code configuration.
 
 Do not add new GitHub-token entitlement or policy fields to `IPolicyData` / `AccountPolicyService`. Use managed settings for new Copilot enterprise controls.
 
@@ -48,7 +48,7 @@ Do not add new GitHub-token entitlement or policy fields to `IPolicyData` / `Acc
 
 Some existing preview-feature policies use the historical `policyData.chat_preview_features_enabled` token entitlement. When maintaining one, compare with `=== false` (not negation), return the setting's restrictive value when false, and return `undefined` otherwise. Do not use this pattern for a new control.
 
-If one policy controls multiple VS Code settings, one setting owns `policy`; the others use `policyReference: { name }`.
+If one policy controls multiple Sakai Code settings, one setting owns `policy`; the others use `policyReference: { name }`.
 
 - A setting cannot declare both `policy` and `policyReference`.
 - Exactly one setting owns the policy metadata.

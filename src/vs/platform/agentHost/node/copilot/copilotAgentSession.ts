@@ -2150,7 +2150,7 @@ export class CopilotAgentSession extends Disposable {
 		};
 		const getInstalledPlugins = options.getInstalledPlugins;
 		this._computerUseActivation = new CopilotComputerUseActivation({
-			// Only VS Code's setting registers the built-in plugin, and only in the shared runtime. Chats with their own GitHub credentials run without it.
+			// Only Sakai Code's setting registers the built-in plugin, and only in the shared runtime. Chats with their own GitHub credentials run without it.
 			listPlugins: async () => getInstalledPlugins && !this.usesScopedGitHubCredentials && this._configurationService.getRootValue(platformRootSchema, AgentHostComputerUseEnabledConfigKey) === true ? await getInstalledPlugins() : [],
 			enablePlugin: async () => { await this._wrapper.session.rpc.plugins.enable({ names: [COMPUTER_USE_PLUGIN_NAME] }); },
 			// A card shows only in a running turn. A background subagent can call after the turn ended, or the turn can stop while the plugin is checked.
@@ -6278,7 +6278,7 @@ export class CopilotAgentSession extends Disposable {
 	}
 
 	/**
-	 * Whether VS Code's auto-reply setting is enabled in the root config.
+	 * Whether Sakai Code's auto-reply setting is enabled in the root config.
 	 */
 	private _isAutoReplyEnabled(): boolean {
 		return this._configurationService.getRootValue(platformRootSchema, AgentHostAutoReplyEnabledConfigKey) === true;

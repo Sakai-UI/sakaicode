@@ -1329,7 +1329,7 @@ suite('CloudAutomationStore', () => {
 		const created = api.created;
 
 		const unsupported = { triggers: { issues: { types: ['opened'] }, pull_request_opened: { types: ['opened'] } } };
-		await assert.rejects(provider.updateAutomation(automation.id, { cloudTrigger: unsupported }), /cannot be edited in VS Code/);
+		await assert.rejects(provider.updateAutomation(automation.id, { cloudTrigger: unsupported }), /cannot be edited in Sakai Code/);
 		assert.deepStrictEqual({
 			callsWhileLoading,
 			triggerRequests: api.calls.filter(call => call === 'triggers').length,

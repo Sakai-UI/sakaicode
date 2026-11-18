@@ -386,14 +386,14 @@ suite('Copilot slash command handlers', () => {
 		test('adds disabled plugins omitted from the runtime list', async () => {
 			const handler = getCopilotCustomizationCommandHandler(command, undefined, async () => [
 				{ name: 'azure', marketplace: 'awesome-copilot', version: '1.2.94', enabled: false },
-				{ name: 'VS Code Synced Data', marketplace: '', enabled: true },
+				{ name: 'Sakai Code Synced Data', marketplace: '', enabled: true },
 			]);
 			const output = await handler?.getOutput?.('list', {
 				kind: 'text',
 				text: [
 					'Installed Plugins:',
 					'',
-					'  • VS Code Synced Data',
+					'  • Sakai Code Synced Data',
 				].join('\n'),
 			});
 

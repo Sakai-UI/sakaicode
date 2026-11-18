@@ -392,7 +392,7 @@ suite('localModel modelCatalog', () => {
 		});
 	});
 
-	test('public search: request shape, paging, archived, invalid and other registries\' hits skipped; the User-Agent names VS Code', async () => {
+	test('public search: request shape, paging, archived, invalid and other registries\' hits skipped; the User-Agent names Sakai Codeode', async () => {
 		const http = new FakeHttp(registryServer({
 			publicHits: [
 				[searchHit('azureml', 'mai-code-1.1-flash', '1', MAI), searchHit('azureml', 'Archived-Model', '1', OTHER, true), searchHit('other-registry', 'Other-Coder', '1', MAI)],

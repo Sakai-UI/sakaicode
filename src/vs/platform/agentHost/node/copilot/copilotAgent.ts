@@ -831,9 +831,9 @@ type CopilotCliRecoveryEstimateClassification = {
 	comment: 'Estimates additional Copilot CLI recovery eligibility once per full discovery scan per provider lifetime, without changing session ownership.';
 	catalogSessionCount: { classification: 'SystemMetaData'; purpose: 'FeatureInsight'; isMeasurement: true; comment: 'Number of sessions in the local SDK catalog before discovery exclusions.' };
 	evaluatedSessionCount: { classification: 'SystemMetaData'; purpose: 'FeatureInsight'; isMeasurement: true; comment: 'Unowned discovery candidates whose provenance was examined, including failed examinations.' };
-	alreadyEligibleSessionCount: { classification: 'SystemMetaData'; purpose: 'FeatureInsight'; isMeasurement: true; comment: 'Candidates already eligible through the existing VS Code marker rule.' };
-	recoverableByClientNameSessionCount: { classification: 'SystemMetaData'; purpose: 'FeatureInsight'; isMeasurement: true; comment: 'Additional candidates with the VS Code SDK client name, taking precedence over request-file evidence.' };
-	recoverableByRequestFileSessionCount: { classification: 'SystemMetaData'; purpose: 'FeatureInsight'; isMeasurement: true; comment: 'Additional candidates with a VS Code request sidecar but without marker or client-name evidence.' };
+	alreadyEligibleSessionCount: { classification: 'SystemMetaData'; purpose: 'FeatureInsight'; isMeasurement: true; comment: 'Candidates already eligible through the existing Sakai Codeode marker rule.' };
+	recoverableByClientNameSessionCount: { classification: 'SystemMetaData'; purpose: 'FeatureInsight'; isMeasurement: true; comment: 'Additional candidates with the Sakai Codeode SDK client name, taking precedence over request-file evidence.' };
+	recoverableByRequestFileSessionCount: { classification: 'SystemMetaData'; purpose: 'FeatureInsight'; isMeasurement: true; comment: 'Additional candidates with a Sakai Codeode request sidecar but without marker or client-name evidence.' };
 	notRecoverableSessionCount: { classification: 'SystemMetaData'; purpose: 'FeatureInsight'; isMeasurement: true; comment: 'Candidates with no positive recovery evidence.' };
 	failedSessionCount: { classification: 'SystemMetaData'; purpose: 'PerformanceAndHealth'; isMeasurement: true; comment: 'Candidates whose estimate could not be established because of invalid metadata, unsafe identifiers or I/O errors.' };
 	migrationEnabled: { classification: 'SystemMetaData'; purpose: 'FeatureInsight'; isMeasurement: true; comment: 'Whether legacy migration is enabled for this provider lifetime.' };
@@ -852,7 +852,7 @@ const COMPUTER_USE_DOWNLOAD_TIMEOUT_MS = 2 * 60 * 1000;
 /** Clients show the helper app's icon at up to 64 pixels, so 128 stays sharp on Retina displays. */
 const COMPUTER_USE_HELPER_APP_ICON_SIZE = 128;
 
-/** `origin` value written by the VS Code extension-host Copilot CLI feature. */
+/** `origin` value written by the Sakai Codeode extension-host Copilot CLI feature. */
 const EXTENSION_HOST_CLI_MARKER_ORIGIN = 'vscode';
 
 /** File name of the marker written beside a Copilot CLI session's SDK event log. */
@@ -901,12 +901,12 @@ function parseExtensionHostCliMarker(raw: string): IExtensionHostCliMarker | und
 }
 
 /**
- * Whether a marker identifies a chat created by the VS Code extension host —
+ * Whether a marker identifies a chat created by the Sakai Codeode extension host —
  * the only chats migration ever adopts.
  *
  * Mirrors the extension host's `getSessionOrigin`: honor an explicit `origin`
  * (the GitHub Copilot app writes `other`), else guess `vscode` only when older
- * origin-less markers carry VS Code-specific properties.
+ * origin-less markers carry Sakai Codeode-specific properties.
  */
 function isExtensionHostCliMarker(marker: IExtensionHostCliMarker | undefined): boolean {
 	if (!marker || Object.keys(marker).length === 0) {
@@ -4131,7 +4131,7 @@ export class CopilotAgent extends Disposable implements IAgent {
 		const startClient = async (computerUseRestarted = false): Promise<CopilotClient> => {
 			this._logService.info('[Copilot] Starting CopilotClient...');
 
-			// Build a clean env for the CLI subprocess, stripping Electron/VS Code vars
+			// Build a clean env for the CLI subprocess, stripping Electron/Sakai Codeode vars
 			// that can interfere with the Node.js process the SDK spawns.
 			const appliedProxy = this._readCopilotProxyState();
 			const env = this._createCopilotCliEnvironment(startupConfig.skillCharBudget, scoped !== undefined, appliedProxy, startupConfig.executionSubagent, startupConfig.executionSubagentModel);
@@ -4161,7 +4161,7 @@ export class CopilotAgent extends Disposable implements IAgent {
 				this._logService.info(`[Copilot] Enabled runtime feature flag ${DynamicAutoTiersFeatureFlag}`);
 			}
 
-			// Identify VS Code's agent host traffic in CAPI
+			// Identify Sakai Codeode's agent host traffic in CAPI
 			env['GITHUB_COPILOT_INTEGRATION_ID'] = COPILOT_INTEGRATION_ID;
 			this._logService.info(`[Copilot] Set CLI env: GITHUB_COPILOT_INTEGRATION_ID=${COPILOT_INTEGRATION_ID}`);
 
@@ -4214,7 +4214,7 @@ export class CopilotAgent extends Disposable implements IAgent {
 			const localModelRequestHandler = scoped?.kind === 'storage' ? undefined : this._applyLocalModelSelection(startupConfig)?.requestHandler;
 			setLocalModelRequestHandlerEnvironment(env, !!localModelRequestHandler);
 
-			// Add VS Code's built-in ripgrep to PATH so the CLI subprocess can find it.
+			// Add Sakai Codeode's built-in ripgrep to PATH so the CLI subprocess can find it.
 			const rgDir = dirname(resolvedRgDiskPath);
 			// On Windows the env key is typically "Path" (not "PATH"). Since we copied
 			// process.env into a plain (case-sensitive) object, we must find the actual key.
@@ -6151,7 +6151,7 @@ export class CopilotAgent extends Disposable implements IAgent {
 	/**
 	 * Whether the user archived this session in the extension host list, or
 	 * `undefined` when the current state cannot be established (unreadable or
-	 * malformed marker, or one that no longer identifies a VS Code legacy chat).
+	 * malformed marker, or one that no longer identifies a Sakai Codeode legacy chat).
 	 * Callers that would commit to the state must not treat that as unarchived.
 	 */
 	private async _readExtensionHostCliArchiveState(sessionId: string): Promise<{ archived: boolean | undefined; diagnostics: IExtensionHostCliMarkerRead['diagnostics'] }> {
@@ -6361,7 +6361,7 @@ export class CopilotAgent extends Disposable implements IAgent {
 					await projectFromCopilotContext({ cwd: (adoptedWorktree?.repositoryRoot ?? workingDirectory).fsPath }, this._gitService),
 					sessionId,
 				);
-			// Title precedence mirrors the extension's getSessionTitleImpl: the CLI `name`, then the VS Code staged title, then the summary.
+			// Title precedence mirrors the extension's getSessionTitleImpl: the CLI `name`, then the Sakai Codeode staged title, then the summary.
 			const customTitle = await this._readExtensionHostCliCustomTitle(sessionId);
 			// The SDK's typed metadata omits `name`; it is present at runtime as the `workspace.yaml` title.
 			const sdkName = (sdkMetadata as { readonly name?: string } | undefined)?.name;
@@ -6375,7 +6375,7 @@ export class CopilotAgent extends Disposable implements IAgent {
 				this._logService.warn(`[Copilot] Adoption skipped for ${sessionId}: its extension-host marker could not be re-read, so the archived state is unknown`);
 				return { adopted: false, eligible: true, reason: 'markerUnavailable', diagnostics };
 			}
-			// Seed VS Code-layer metadata only — the SDK event log on disk is
+			// Seed Sakai Codeode-layer metadata only — the SDK event log on disk is
 			// untouched. Writing `agentSessionData/<sanitizedId>/session.db` here
 			// is also what makes the legacy extension-host Copilot CLI list stop
 			// showing this session (it dedups against agent-host-owned session ids).
@@ -6453,7 +6453,7 @@ export class CopilotAgent extends Disposable implements IAgent {
 	 *
 	 * Only ever called from {@link ensureChatAdopted} once a legacy extension-host
 	 * Copilot CLI session has passed every eligibility gate and is actually being
-	 * migrated — no native or non-VS Code Copilot session's usage is read or written.
+	 * migrated — no native or non-Sakai Codeode Copilot session's usage is read or written.
 	 */
 	private async _adoptLegacyTurnUsage(session: URI, sessionId: string): Promise<void> {
 		// Absent for sessions predating the extension host's credit tracking, so a

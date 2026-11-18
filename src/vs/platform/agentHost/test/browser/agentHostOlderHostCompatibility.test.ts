@@ -26,7 +26,7 @@ suite('getOlderHostDefaultChat', () => {
 	}
 	const olderRoot: RootState = { agents: [], _meta: { hostBuild: { version: '1.100.0' } } };
 
-	test('returns the legacy default chat only for older VS Code hosts', () => {
+	test('returns the legacy default chat only for older Sakai Code hosts', () => {
 		assert.deepStrictEqual({
 			markedVSCodeHost: getOlderHostDefaultChat(session, host({ 'vscode.agentHost': true }), undefined),
 			olderVSCodeHostWithHostBuild: getOlderHostDefaultChat(session, host({}, { version: '1.100.0' }), undefined),
@@ -50,7 +50,7 @@ suite('getOlderHostSubagentChatUri', () => {
 		return { protocolVersion: PROTOCOL_VERSION, serverSeq: 0, snapshots: [{ resource: ROOT_STATE_URI, state: { agents: [] }, fromSeq: 0 }], _meta: meta };
 	}
 
-	test('derives a shaped URI only for a positively identified older VS Code host', () => {
+	test('derives a shaped URI only for a positively identified older Sakai Code host', () => {
 		const session = 'copilotcli:/session';
 		const derive = (initialize: InitializeResult | undefined) => getOlderHostSubagentChatUri(session, 'tc-1', initialize, undefined) !== undefined;
 		assert.deepStrictEqual({

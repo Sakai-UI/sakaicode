@@ -189,7 +189,7 @@ suite('LocalGitService', () => {
 		async function commit(content: string): Promise<string> {
 			await fs.writeFile(join(remotePath, 'payload.txt'), content);
 			await runGit(remotePath, 'add', 'payload.txt');
-			await runGit(remotePath, '-c', 'user.name=VS Code Test', '-c', 'user.email=vscode-test@example.com', 'commit', '-m', content);
+			await runGit(remotePath, '-c', 'user.name=Sakai Code Test', '-c', 'user.email=vscode-test@example.com', 'commit', '-m', content);
 			return runGit(remotePath, 'rev-parse', 'HEAD');
 		}
 
@@ -201,7 +201,7 @@ suite('LocalGitService', () => {
 			await fs.mkdir(remotePath);
 			await runGit(remotePath, 'init', '--initial-branch=main');
 			pinnedCommit = await commit('pinned content');
-			await runGit(remotePath, '-c', 'user.name=VS Code Test', '-c', 'user.email=vscode-test@example.com', 'tag', '-a', 'v1.0.0', '-m', 'release');
+			await runGit(remotePath, '-c', 'user.name=Sakai Code Test', '-c', 'user.email=vscode-test@example.com', 'tag', '-a', 'v1.0.0', '-m', 'release');
 			await commit('intermediate content');
 			latestCommit = await commit('latest content');
 		});
@@ -607,7 +607,7 @@ suite('LocalGitService', () => {
 		await runGit('init');
 		await fs.writeFile(join(repoPath, 'payload.txt'), 'branch content');
 		await runGit('add', 'payload.txt');
-		await runGit('-c', 'user.name=VS Code Test', '-c', 'user.email=vscode-test@example.com', 'commit', '-m', 'branch commit');
+		await runGit('-c', 'user.name=Sakai Code Test', '-c', 'user.email=vscode-test@example.com', 'commit', '-m', 'branch commit');
 		const initialCommit = await runGit('rev-parse', 'HEAD');
 		const pinnedCommit = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
 		await runGit('branch', pinnedCommit);

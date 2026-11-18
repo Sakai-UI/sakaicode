@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-/** Marks background work that the host stops through the VS Code-only `vscode/stopBackgroundWork` request. */
+/** Marks background work that the host stops through the Sakai Code-only `vscode/stopBackgroundWork` request. */
 const BACKGROUND_WORK_STOPPABLE_META_KEY = 'vscode.stopBackgroundWork';
 
 /** Builds the `_meta` that lets clients stop a background work entry. */

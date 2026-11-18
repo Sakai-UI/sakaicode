@@ -116,7 +116,7 @@ export class McpConfigMigrationContribution extends Disposable implements IWorkb
 					if (isRemote) {
 						await this.commandService.executeCommand(commandId);
 					} else {
-						// Servers are migrated into VS Code's user mcp.json, so open it rather than offering other user configurations.
+						// Servers are migrated into Sakai Code's user mcp.json, so open it rather than offering other user configurations.
 						await this.commandService.executeCommand(commandId, { legacy: true } satisfies IOpenUserMcpConfigurationOptions);
 					}
 				},

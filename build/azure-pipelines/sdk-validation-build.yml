@@ -8,7 +8,7 @@
 # It reuses the job templates of the product build (product-build.yml), but its
 # expanded YAML must not reference any of the privileged service connections:
 # `vscode`, `vscode-esrp`, `vscode-cdn`, `vscode-apiscan` and
-# `VS Code Development WIF`. Its definition is only authorized for the
+# `Sakai Code Development WIF`. Its definition is only authorized for the
 # connections it needs, so automation that queues it never gets access to the
 # signing, publishing or release credentials. The shared templates drop every
 # step and job that references one of those connections when their
@@ -50,7 +50,7 @@ parameters:
     displayName: "Custom Cargo Registry"
     type: string
     default: 'sparse+https://pkgs.dev.azure.com/monacotools/Monaco/_packaging/vscode/Cargo/index/'
-  # SDK -> VS Code integration: override Copilot dependencies with versions
+  # SDK -> Sakai Code integration: override Copilot dependencies with versions
   # already published to the private feed. 'none' = use the OSS SDK version.
   # See microsoft/vscode-engineering specs/sdk-vscode-integration.spec.md.
   - name: VSCODE_SDK_CANARY_VERSION

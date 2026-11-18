@@ -111,7 +111,7 @@ suite('AgentHostManagedSettings', () => {
 	test('maps synthetic per-command policy values without including personal preferences', () => {
 		const configurationService = createConfigurationService({
 			[TERMINAL_AUTO_APPROVE_ENABLED_SETTING_ID]: { defaultValue: true, policyValue: true, userValue: false },
-			// autoApprove has no registered VS Code policy; this value exercises the resolver only.
+			// autoApprove has no registered Sakai Code policy; this value exercises the resolver only.
 			[TERMINAL_AUTO_APPROVE_SETTING_ID]: {
 				defaultValue: {},
 				policyValue: { 'git push': false },
@@ -324,7 +324,7 @@ suite('AgentHostManagedSettings', () => {
 		});
 	});
 
-	test('keeps an absolute command path that VS Code treats as a literal', () => {
+	test('keeps an absolute command path that Sakai Code treats as a literal', () => {
 		const configurationService = createConfigurationService({
 			// Starts and ends with `/` but the trailing segment is not a flag list,
 			// so the auto-approver reads it as a path rather than a regular expression.
@@ -338,7 +338,7 @@ suite('AgentHostManagedSettings', () => {
 
 	test('skips a wildcard command key rather than broadening it', () => {
 		const configurationService = createConfigurationService({
-			// `*` is a literal in VS Code but a command-boundary wildcard in the SDK,
+			// `*` is a literal in Sakai Code but a command-boundary wildcard in the SDK,
 			// so bridging this would require approval for every git command.
 			[TERMINAL_AUTO_APPROVE_SETTING_ID]: { defaultValue: {}, policyValue: { 'git *': false, 'rm': false } },
 		});

@@ -43,7 +43,7 @@ export const SYNCABLE_PROMPT_TYPES: readonly PromptsType[] = [
  *
  * `builtin` only yields skills bundled with the Agents app (e.g. `/create-pr`,
  * `/merge`); for every other prompt type the prompts service returns nothing,
- * and in the regular VS Code workbench window it returns nothing at all.
+ * and in the regular Sakai Code workbench window it returns nothing at all.
  */
 export const SYNCABLE_STORAGE_SOURCES: readonly PromptsStorage[] = [
 	PromptsStorage.plugin,
@@ -78,7 +78,7 @@ export interface ILocalCustomizationFile {
  * Built-in skills bundled with the Agents app (only present when the
  * sessions-aware prompts service is in play) are also enumerated so that
  * `/create-pr`, `/merge`, etc. are available to every agent host without
- * any per-provider plumbing. In the regular VS Code workbench window the
+ * any per-provider plumbing. In the regular Sakai Code workbench window the
  * built-in lookup returns nothing and this is a no-op.
  */
 export async function enumerateLocalCustomizationsForHarness(
@@ -243,7 +243,7 @@ function isStandaloneSkillOrAgent(file: ISyncableFile): boolean {
  * belonging to installed plugins are de-duped to a single plugin ref;
  * remaining loose files are bundled into a synthetic Open Plugin. Standalone
  * user and workspace skills and agents, together with the MCP servers that
- * VS Code forwards (user, workspace, or extension-contributed), go into a
+ * Sakai Code forwards (user, workspace, or extension-contributed), go into a
  * separate standalone bundle so that the host does not deliver them as
  * plugin-provided content.
  */
@@ -336,7 +336,7 @@ export async function resolveCustomizationRefs(
 			uri: URI.from({ scheme: SYNCED_CUSTOMIZATION_SCHEME, path: '/builtin/vscode-local-images.mdc' }),
 			type: PromptsType.instructions,
 			source: AICustomizationSources.builtin,
-			content: '---\ndescription: Showing image files in VS Code\nalwaysApply: true\n---\n\nTo show the user an image file, reference its absolute path with `![alt](/absolute/path.png)`. If no earlier tool call in this session (such as a screenshot) already returned that image, call `view` on the path once first; never re-view an image just to show it.\n',
+			content: '---\ndescription: Showing image files in Sakai Code\nalwaysApply: true\n---\n\nTo show the user an image file, reference its absolute path with `![alt](/absolute/path.png)`. If no earlier tool call in this session (such as a screenshot) already returned that image, call `view` on the path once first; never re-view an image just to show it.\n',
 		});
 	}
 	if (syncedFiles.length > 0) {

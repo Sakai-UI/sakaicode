@@ -1,8 +1,8 @@
 # Managed Code OSS launcher
 
-A standalone, dependency-free Node.js launcher for a local VS Code source checkout. It does not require an agent skill, dev-workspace, Hub, or an extension. Use the Node.js version selected by the checkout's `.nvmrc` (at least Node.js 22.18 for native TypeScript support).
+A standalone, dependency-free Node.js launcher for a local Sakai Code source checkout. It does not require an agent skill, dev-workspace, Hub, or an extension. Use the Node.js version selected by the checkout's `.nvmrc` (at least Node.js 22.18 for native TypeScript support).
 
-From the VS Code repository root, in PowerShell:
+From the Sakai Code repository root, in PowerShell:
 
 ```powershell
 node scripts\code-oss-launcher\launch.ts --repo . --wait --skip-prelaunch --session-title "My development window" --disable-workspace-trust '--' --extensionDevelopmentPath=D:\my-extension D:\my-workspace
@@ -67,4 +67,4 @@ On Windows, the lock probe briefly renames a run directory and restores it. Tran
 npm --prefix scripts\code-oss-launcher test
 ```
 
-No dependency installation or VS Code build is needed. Tests cover slim profile copying, extension selection and synchronization, JSONC settings, CDP validation and deadlines, plus the real CLI against a synthetic Node-based application for readiness ordering, exit-code propagation, argument forwarding, profile isolation, early exit and cleanup isolation between two live runs. They do **not** validate a live Electron workbench or real encrypted credentials.
+No dependency installation or Sakai Code build is needed. Tests cover slim profile copying, extension selection and synchronization, JSONC settings, CDP validation and deadlines, plus the real CLI against a synthetic Node-based application for readiness ordering, exit-code propagation, argument forwarding, profile isolation, early exit and cleanup isolation between two live runs. They do **not** validate a live Electron workbench or real encrypted credentials.

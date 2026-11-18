@@ -122,7 +122,7 @@ export interface ILocalModelSetupRecord {
 	readonly pausedReason?: 'consentChanged';
 }
 
-/** What VS Code remembers about a family between sessions. */
+/** What Sakai Code remembers about a family between sessions. */
 interface IFamilyMeta {
 	readonly displayName: string;
 	readonly capiId: string;
@@ -2422,7 +2422,7 @@ export class ShimLocalModelProvider extends Disposable implements ILocalModelPro
 		void this._runRemove(operation);
 	}
 
-	/** Remove: drain first when active, withdraw the row, delete only VS Code-owned files. No other model becomes active. */
+	/** Remove: drain first when active, withdraw the row, delete only Sakai Code-owned files. No other model becomes active. */
 	private async _runRemove(operation: IOperation): Promise<void> {
 		const familyId = operation.familyId;
 		try {
@@ -2446,7 +2446,7 @@ export class ShimLocalModelProvider extends Disposable implements ILocalModelPro
 			delete this._state.contextTokens[familyId];
 			this._persist();
 			// Every folder of the family: its installs (in the registry's folder or another one), and
-			// the offered build's (a partial download). Only VS Code-owned files are deleted.
+			// the offered build's (a partial download). Only Sakai Code-owned files are deleted.
 			const folders = new Map<string, { readonly registry: string; readonly assetName: string }>();
 			for (const install of this._installs.filter(candidate => candidate.capiId.toLowerCase() === familyId)) {
 				folders.set(`${install.registry}/${install.assetName}`, install);
@@ -3048,11 +3048,11 @@ export interface INodeShimLocalModelProviderHostOptions {
 	readonly copilotHome: string;
 	readonly userDataPath: string;
 	readonly homeDir: string;
-	/** A VS Code temp directory for probes (never a workspace). */
+	/** A Sakai Code temp directory for probes (never a workspace). */
 	readonly tempDir: string;
 	readonly resolveCapiBaseUrls: () => Promise<readonly string[]>;
 	readonly onDidChangeCapiAccounts: Event<void>;
-	/** VS Code's version, named in the Azure ML catalog search's User-Agent. */
+	/** Sakai Code's version, named in the Azure ML catalog search's User-Agent. */
 	readonly productVersion: string;
 	/** Process environment for the probes and the server; defaults to `process.env`. */
 	readonly env?: Readonly<Record<string, string | undefined>>;

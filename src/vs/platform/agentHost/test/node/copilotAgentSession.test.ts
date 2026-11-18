@@ -24189,7 +24189,7 @@ Use the attached image as context.
 			});
 		});
 
-		test('offers the tool only while VS Code offers Computer Use and the user hasn\'t turned it on', async () => {
+		test('offers the tool only while Sakai Code offers Computer Use and the user hasn\'t turned it on', async () => {
 			const offered = async (options: { readonly settingEnabled?: boolean; readonly enabled?: boolean; readonly githubCredentials?: CopilotGitHubSessionCredentials }) => (await (await createActivationSession(options)).runtime.createComputerUseActivationTools!()).map(tool => tool.name);
 			assert.deepStrictEqual({
 				off: await offered({}),

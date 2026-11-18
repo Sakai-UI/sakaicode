@@ -101,7 +101,7 @@ terminal or the shim.
 
 The [macOS Shell Command action](./REQUIREMENTS.md#macos-shell-command-installation) uses the shim's [interactive install-only mode](./REQUIREMENTS.md#install) after collecting consent. When initial discovery finds an existing CLI, this mode writes `GitHub Copilot CLI is already installed.` followed by `Location: <discovered absolute candidate.path>` to stderr; when installation and rediscovery find one, it instead writes `GitHub Copilot CLI installed successfully.` followed by the same location form. The location is the unchanged discovery path from the existing executable-file and shim-exclusion checks, not a canonicalized path or runtime verification; the mode exits without launching the CLI.
 
-This route does not repeat the shim's first-use prompt. Normal `copilot` invocation retains its own prompt, installation, rediscovery, and final CLI launch behavior. The dedicated VS Code terminal, not the Rust shim, prints its localized `Press any key to close this terminal.` `waitOnExit` message after success, failure, or handled cancellation using standard product-message formatting; the Rust shim neither prints that hint nor waits for a key. Linux install-only behavior and Windows setup/result-file statuses are unchanged.
+This route does not repeat the shim's first-use prompt. Normal `copilot` invocation retains its own prompt, installation, rediscovery, and final CLI launch behavior. The dedicated Sakai Code terminal, not the Rust shim, prints its localized `Press any key to close this terminal.` `waitOnExit` message after success, failure, or handled cancellation using standard product-message formatting; the Rust shim neither prints that hint nor waits for a key. Linux install-only behavior and Windows setup/result-file statuses are unchanged.
 
 Neither the macOS workbench action nor the shim creates a `/usr/local/bin/copilot` link or otherwise owns Copilot CLI files, PATH entries, updates, or uninstallation. The installer may offer its own profile edit: accepting it can require a new terminal before the profile takes effect, while declining it leaves the existing PATH unchanged and can require the CLI's absolute path or manual PATH configuration.
 
@@ -114,7 +114,7 @@ work. It never pipes the script into `bash`.
 
 #### Linux: inherited PATH
 
-The Linux `bash` process inherits the original `PATH`, including its order, duplicates, and shim-containing directories. This matters when `/usr/bin/copilot` points to a VS Code shim: removing `/usr/bin`, or its merged-`/usr` alias `/bin`, would also hide utilities that the installer needs.
+The Linux `bash` process inherits the original `PATH`, including its order, duplicates, and shim-containing directories. This matters when `/usr/bin/copilot` points to a Sakai Code shim: removing `/usr/bin`, or its merged-`/usr` alias `/bin`, would also hide utilities that the installer needs.
 
 The upstream script installs the CLI before checking `command -v copilot`. A visible shim can satisfy that check and suppress the profile prompt, but the shim independently finds the real CLI through its installation-directory fallback. This preserves access to installer utilities without returning to the historical repeat-install behaviour.
 
@@ -152,7 +152,7 @@ Neither platform adds the predicted install directory to the script's `PATH`. Af
 
 For ordinary shim invocation, the CLI launches right away with the original arguments, although the terminal's `PATH` hasn't changed. The macOS workbench install-only route instead reports the verified availability path and exits without launching the CLI. Later invocations use the same fallback before offering to install, so a terminal with a stale `PATH` doesn't install again.
 
-On Linux, removing VS Code can remove the system-shim route without removing the real CLI. If the installer skipped its profile update, the real CLI may then need its own `PATH` entry. A custom `PREFIX` must remain available through the appropriate environment or the CLI's own `PATH` entry on later invocations.
+On Linux, removing Sakai Code can remove the system-shim route without removing the real CLI. If the installer skipped its profile update, the real CLI may then need its own `PATH` entry. A custom `PREFIX` must remain available through the appropriate environment or the CLI's own `PATH` entry on later invocations.
 
 If neither finds the CLI, the shim prints, even without verbose mode:
 

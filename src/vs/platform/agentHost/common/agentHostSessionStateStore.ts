@@ -488,7 +488,7 @@ export interface IAgentHostSessionStateStore {
 	moveChat(move: ISessionStateChatMove): Promise<SessionStateChatMoveResult>;
 
 	/**
-	 * Moves a session whose only visible chat is its default chat under another session (Block 4, VS Code-internal):
+	 * Moves a session whose only visible chat is its default chat under another session (Block 4, Sakai Code-internal):
 	 * like {@link moveChat} for that chat, which becomes a peer of the target keeping the source's database as its
 	 * storage, and the source session ends in the same transaction (its registration, catalog and central state;
 	 * never its data). The source's loaded state is dropped.

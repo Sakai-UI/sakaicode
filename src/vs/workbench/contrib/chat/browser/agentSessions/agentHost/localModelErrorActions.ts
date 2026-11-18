@@ -14,7 +14,7 @@ import { openLocalModelServerPathSetting } from './localModelSetupFlow.js';
 
 /* The fixes of an on-device model error, shared by every surface that shows one. */
 
-/** The page on getting a llama.cpp build for on-device models; VS Code doesn't install llama.cpp. */
+/** The page on getting a llama.cpp build for on-device models; Sakai Code doesn't install llama.cpp. */
 export const LOCAL_MODEL_GET_LLAMA_CPP_URL = 'https://github.com/ggml-org/llama.cpp/releases';
 
 /** The label of an error's fix, the same wherever the error shows. */

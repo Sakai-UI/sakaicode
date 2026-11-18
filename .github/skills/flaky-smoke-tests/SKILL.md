@@ -1,6 +1,6 @@
 ---
 name: flaky-smoke-tests
-description: Diagnose intermittent VS Code Electron smoke-test failures from the Azure DevOps Flaky Smoke Tests pipeline (definition 700). Covers finding failed iterations, downloading task logs and platform artifacts with Azure CLI, correlating cumulative runner logs, tracing the introducing commit, and queueing focused validation runs.
+description: Diagnose intermittent Sakai Code Electron smoke-test failures from the Azure DevOps Flaky Smoke Tests pipeline (definition 700). Covers finding failed iterations, downloading task logs and platform artifacts with Azure CLI, correlating cumulative runner logs, tracing the introducing commit, and queueing focused validation runs.
 ---
 
 # Diagnosing Flaky Smoke Tests
@@ -13,7 +13,7 @@ Use this skill for failures from the Azure DevOps **Flaky Smoke Tests** pipeline
 - Pipeline YAML: `build/azure-pipelines/product-smoke-flaky.yml`
 - Scheduled runs: twice daily on `main`
 
-The pipeline builds VS Code from source and runs the complete Electron smoke suite once per entry in the `iterations` parameter. Each platform runs its iterations sequentially in one job. The exception is Windows unit and integration tests, which are each split into two parallel jobs: `WindowsSmokeFlakyUnit_odd` / `WindowsSmokeFlakyIntegration_odd` run the odd iterations and `WindowsSmokeFlakyUnit_even` / `WindowsSmokeFlakyIntegration_even` run the even ones. Each shard has its own artifacts (`logs-windows-x64-<unit|integration>-<odd|even>-<attempt>`) and its own Slack tally line.
+The pipeline builds Sakai Code from source and runs the complete Electron smoke suite once per entry in the `iterations` parameter. Each platform runs its iterations sequentially in one job. The exception is Windows unit and integration tests, which are each split into two parallel jobs: `WindowsSmokeFlakyUnit_odd` / `WindowsSmokeFlakyIntegration_odd` run the odd iterations and `WindowsSmokeFlakyUnit_even` / `WindowsSmokeFlakyIntegration_even` run the even ones. Each shard has its own artifacts (`logs-windows-x64-<unit|integration>-<odd|even>-<attempt>`) and its own Slack tally line.
 
 ## Important Pipeline Behavior
 

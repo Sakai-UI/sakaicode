@@ -20,9 +20,9 @@ export interface IAgentHostClientConnectionSource {
 	isClientConnected(clientId: string): boolean;
 	/** Whether an active connection is local and uses the server's MessagePort transport. */
 	isLocalClient(clientId: string): boolean;
-	/** Compatibility addressing for a positively identified legacy VS Code connection. */
+	/** Compatibility addressing for a positively identified legacy Sakai Code connection. */
 	usesLegacySessionUris?(clientId: string): boolean;
-	/** Whether a positively identified VS Code connection lacks opaque chat URI support (`vscode.ahpChatUris`). */
+	/** Whether a positively identified Sakai Code connection lacks opaque chat URI support (`vscode.ahpChatUris`). */
 	usesLegacyChatUris(clientId: string): boolean;
 	getConnectedClientTransportCounts(): ReadonlyMap<string, number>;
 	requestWorkspaceTrust(clientId: string, request: IAgentHostWorkspaceTrustRequest): Promise<boolean>;

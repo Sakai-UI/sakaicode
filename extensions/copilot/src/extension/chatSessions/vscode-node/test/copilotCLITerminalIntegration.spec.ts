@@ -549,11 +549,11 @@ describe('CopilotCLITerminalIntegration', () => {
 	describe('getNativeCopilotShimPath', () => {
 		it('should resolve the shim next to the code command on each platform', () => {
 			expect({
-				win32: getNativeCopilotShimPath('win32', 'C:\\Program Files\\Microsoft VS Code\\Code.exe', 'C:\\Program Files\\Microsoft VS Code\\1a2b3c4d5e\\resources\\app'),
+				win32: getNativeCopilotShimPath('win32', 'C:\\Program Files\\Microsoft Sakai Code\\Code.exe', 'C:\\Program Files\\Microsoft Sakai Code\\1a2b3c4d5e\\resources\\app'),
 				darwin: getNativeCopilotShimPath('darwin', '/Applications/Sakai Code.app/Contents/Frameworks/Code Helper (Plugin).app/Contents/MacOS/Code Helper (Plugin)', '/Applications/Sakai Code.app/Contents/Resources/app'),
 				linux: getNativeCopilotShimPath('linux', '/usr/share/code/code', '/usr/share/code/resources/app'),
 			}).toEqual({
-				win32: 'C:\\Program Files\\Microsoft VS Code\\bin\\copilot-shim\\copilot.exe',
+				win32: 'C:\\Program Files\\Microsoft Sakai Code\\bin\\copilot-shim\\copilot.exe',
 				darwin: '/Applications/Sakai Code.app/Contents/Resources/app/bin/copilot-shim/copilot',
 				linux: '/usr/share/code/bin/copilot-shim/copilot',
 			});

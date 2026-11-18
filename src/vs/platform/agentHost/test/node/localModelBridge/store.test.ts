@@ -193,7 +193,7 @@ suite('localModel store', () => {
 		});
 	});
 
-	test('a foreign active.json is never overwritten; VS Code serves its own newest version', async () => {
+	test('a foreign active.json is never overwritten; Sakai Code serves its own newest version', async () => {
 		const store = createStore();
 		const { familyDir } = await installForeign('2');
 		const foreignActive = await fs.promises.readFile(path.join(familyDir, 'active.json'), 'utf8');
@@ -314,7 +314,7 @@ suite('localModel store', () => {
 		});
 	});
 
-	/** A version in another registry's folder: VS Code-owned with `owner`, else another tool's (with `active.json`). */
+	/** A version in another registry's folder: Sakai Code-owned with `owner`, else another tool's (with `active.json`). */
 	async function installElsewhere(registry: string, assetName: string, version: string, owner: Record<string, unknown> | undefined, files: Record<string, string> = FILES): Promise<string> {
 		const familyDir = path.join(home, 'azureml-models', registry, assetName);
 		const versionDir = path.join(familyDir, version);
@@ -330,7 +330,7 @@ suite('localModel store', () => {
 		return familyDir;
 	}
 
-	test('another registry\'s folder is listed only for content VS Code recorded identical to a production version; nothing else there is listed or changed', async () => {
+	test('another registry\'s folder is listed only for content Sakai Code recorded identical to a production version; nothing else there is listed or changed', async () => {
 		const store = createStore();
 		const contentId = computeContentId(manifestFiles(FILES).map(file => ({ path: file.path, sizeBytes: file.totalBytes, sha256: file.sha256 })));
 		await installElsewhere('example-registry', ASSET, '5', { capiId: 'mai-code-1.1-flash-local', promotedTo: { registry: 'azureml', assetName: 'MAI-Code-1.1-Flash-On-Device', version: '1', contentId } });
@@ -405,7 +405,7 @@ suite('localModel store', () => {
 		});
 	});
 
-	test('disk preflight for a version subtracts what is already on disk (placed files and VS Code partials), never bookkeeping or other tools\' partials', async () => {
+	test('disk preflight for a version subtracts what is already on disk (placed files and Sakai Code partials), never bookkeeping or other tools\' partials', async () => {
 		const store = createStore();
 		const versionDir = path.join(home, 'azureml-models', 'azureml', 'MAI-Code-1.1-Flash-On-Device', '1');
 		await writeFiles(versionDir, {

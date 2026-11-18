@@ -279,7 +279,7 @@ function validateDisposableSource(entry: IFixtureBuildPlanEntry, repositoryRoot:
 		throw new Error(`Fixture ${entry.id} source marker must confirm a disposable source copy and the declared sourceRevision.`);
 	}
 	if (!fs.statSync(path.join(entry.sourceRoot, 'package.json')).isFile() || !fs.statSync(path.join(entry.sourceRoot, 'product.json')).isFile()) {
-		throw new Error(`Fixture ${entry.id} sourceRoot is not a VS Code source checkout: ${entry.sourceRoot}.`);
+		throw new Error(`Fixture ${entry.id} sourceRoot is not a Sakai Code source checkout: ${entry.sourceRoot}.`);
 	}
 }
 
@@ -491,7 +491,7 @@ function createForeignOwnerFixture(
 		const packageRoot = path.join(stagingRoot, 'package');
 		fs.mkdirSync(path.join(packageRoot, 'DEBIAN'), { recursive: true, mode: 0o755 });
 		fs.mkdirSync(path.join(packageRoot, 'usr', 'bin'), { recursive: true, mode: 0o755 });
-		fs.writeFileSync(path.join(packageRoot, 'DEBIAN', 'control'), `Package: vscode-copilot-shim-foreign-command\nVersion: 1.0.0-1\nArchitecture: ${debArchitecture(architecture)}\nMaintainer: VS Code Fixture Harness <vscode@example.invalid>\nDescription: Test-owned foreign Copilot command\n`, { mode: 0o644 });
+		fs.writeFileSync(path.join(packageRoot, 'DEBIAN', 'control'), `Package: vscode-copilot-shim-foreign-command\nVersion: 1.0.0-1\nArchitecture: ${debArchitecture(architecture)}\nMaintainer: Sakai Code Fixture Harness <vscode@example.invalid>\nDescription: Test-owned foreign Copilot command\n`, { mode: 0o644 });
 		fs.writeFileSync(path.join(packageRoot, 'usr', 'bin', 'copilot'), '#!/bin/sh\nprintf "%s\\n" foreign-package-copilot\n', { mode: 0o755 });
 		runRequiredCommand('dpkg-deb', ['--build', packageRoot, outputPackagePath]);
 	} else {
@@ -544,7 +544,7 @@ chmod 755 %{buildroot}/usr/bin/copilot
 			sourceRevision: fixtureSetId,
 			generationCommand: 'test/sanity/src/generateCopilotShimFixtures.ts',
 			templatePaths: [],
-			fixtureAdjustments: ['Creates only a foreign /usr/bin/copilot ownership fixture; it does not reproduce VS Code package lifecycle logic.'],
+			fixtureAdjustments: ['Creates only a foreign /usr/bin/copilot ownership fixture; it does not reproduce Sakai Code package lifecycle logic.'],
 		},
 	};
 }

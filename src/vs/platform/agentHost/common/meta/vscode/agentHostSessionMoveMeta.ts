@@ -9,7 +9,7 @@ import type { SessionSummaryMeta } from '../../state/sessionState.js';
 /** Initialize capability: the host moves a single-chat session under another session (`vscode/moveSession`, Block 4). */
 export const AgentHostSessionMoveCapabilityMetaKey = 'vscode.sessionMove';
 
-/** Session `_meta` flag: the host can move this session under another session. Written only by VS Code hosts. */
+/** Session `_meta` flag: the host can move this session under another session. Written only by Sakai Code hosts. */
 export const AgentHostSessionMovableMetaKey = 'vscode.movable';
 
 /** Whether the host moves single-chat sessions under other sessions. */

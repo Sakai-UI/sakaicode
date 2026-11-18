@@ -81,7 +81,7 @@ export const COPILOT_ALLOW_MANAGED_HOOKS_ONLY_KEY = 'allowManagedHooksOnly';
 /** Managed-settings transport control that requires a fresh server fetch on startup. */
 export const COPILOT_FORCE_REMOTE_SETTINGS_REFRESH_KEY = 'forceRemoteSettingsRefresh';
 
-/** Enterprise escape hatch for automatic Copilot harness routing in VS Code. */
+/** Enterprise escape hatch for automatic Copilot harness routing in Sakai Code. */
 export const COPILOT_TEMPORARY_DEFAULT_TO_LOCAL_HARNESS_KEY = 'vscode.temporaryDefaultToLocalHarness';
 
 /** Temporary managed permission for Local, Claude, and Codex harnesses; only false prohibits them. */
@@ -93,9 +93,9 @@ export const TemporaryDefaultToLocalHarnessSettingId = 'chat.temporaryDefaultToL
 /**
  * Enterprise-mandated sandbox floor (`sandbox.enabled` in the runtime's managed-settings schema).
  * The runtime owns composing and enforcing this floor — it is `force-on-wins`, so a managed `true`
- * cannot be loosened by the user. VS Code only *reads* it to decide which chat harness to offer,
+ * cannot be loosened by the user. Sakai Code only *reads* it to decide which chat harness to offer,
  * and deliberately declares no configuration policy for it: the control is runtime-owned, and
- * mirroring it as a VS Code policy would invert ownership.
+ * mirroring it as a Sakai Code policy would invert ownership.
  */
 export const COPILOT_SANDBOX_ENABLED_KEY = 'sandbox.enabled';
 

@@ -144,7 +144,7 @@ export function toSdkReasoningEffort(effort: AgentHostReasoningEffort | undefine
 }
 
 /**
- * Builds the SDK `expAssignments` that carries only VS Code's ExP assignment context, since VS Code resolves its own treatments.
+ * Builds the SDK `expAssignments` that carries only Sakai Code's ExP assignment context, since Sakai Code resolves its own treatments.
  * `expAssignments` is `@internal` in the SDK, so it is absent from the published config types.
  */
 function toSdkExpAssignments(assignmentContext: unknown): { expAssignments?: CopilotExpAssignmentResponse } {
@@ -423,10 +423,10 @@ export type CopilotSessionLaunchPlan = ICopilotCreateSessionLaunchPlan | ICopilo
 
 /**
  * The trust a created SDK session grants its working directory, forwarding
- * VS Code's Workspace Trust to the Copilot runtime so it loads the folder's
+ * Sakai Code's Workspace Trust to the Copilot runtime so it loads the folder's
  * repository configuration (such as `enabledPlugins`): `'session'` when the
  * folder is trusted, otherwise `undefined` (no grant). Never `'user'`, which
- * persists into the runtime's own configuration where VS Code cannot revoke
+ * persists into the runtime's own configuration where Sakai Code cannot revoke
  * it. Workspace-less (scratch) and non-`file` working directories get no
  * grant. The SDK accepts the grant on create only, never on resume.
  */
@@ -1191,7 +1191,7 @@ export class CopilotSessionLauncher implements ICopilotSessionLauncher {
 			return false;
 		}
 		// Resolve before handing the session to its first turn: runtime assignments
-		// and model availability, not the VS Code default, decide which tool wins.
+		// and model availability, not the Sakai Code default, decide which tool wins.
 		let hasRuntimeExecutionSubagent = this._runtimeExecutionSubagentSessions.has(session);
 		try {
 			if (!hasRuntimeExecutionSubagent) {
@@ -1224,7 +1224,7 @@ export class CopilotSessionLauncher implements ICopilotSessionLauncher {
 	 *
 	 * This fails the launch closed unconditionally. The host cannot tell whether a
 	 * session is policy-bearing: `IAgentHostManagedSettingsService` only carries the
-	 * supported legacy VS Code settings bridge restrictions, while server and MDM
+	 * supported legacy Sakai Code settings bridge restrictions, while server and MDM
 	 * policy is discovered by the runtime itself under `enableManagedSettings`.
 	 * Gating a security control on that signal
 	 * would leave exactly the enterprise sessions it protects unprotected, so the
@@ -1323,7 +1323,7 @@ export class CopilotSessionLauncher implements ICopilotSessionLauncher {
 		const searchSubagentEnabled = this._configurationService.getRootValue(copilotCliConfigSchema, CopilotCliConfigKey.SearchSubagent) === true;
 		const copilotConnectorsEnabled = this._configurationService.getRootValue(platformRootSchema, AgentHostMcpConnectorsEnabledConfigKey) === true;
 		const stabilityOrderedPromptEnabled = this._configurationService.getRootValue(copilotCliConfigSchema, CopilotCliConfigKey.StabilityOrderedPrompt) === true;
-		// The runtime defaults CONNECTORS on, so the VS Code rollout gate must explicitly disable it.
+		// The runtime defaults CONNECTORS on, so the Sakai Code rollout gate must explicitly disable it.
 		const featureFlags = {
 			AUTO_APPROVAL: true,
 			...catalogInstallationFeatureFlags,
@@ -1333,7 +1333,7 @@ export class CopilotSessionLauncher implements ICopilotSessionLauncher {
 			// Attached long-lived services prevent the runtime from reaching session idle.
 			DETACH_LONG_LIVED_SERVICES: true,
 			// When on, the runtime uses the in-repo memory store instead of cloud memory.
-			// Always explicit so only the VS Code opt-in can switch the store.
+			// Always explicit so only the Sakai Code opt-in can switch the store.
 			[COPILOT_LOCAL_MEMORY_FEATURE_FLAG]: localMemoryEnabled,
 			...(copilotConnectorsEnabled ? { MANAGED_MCP_SERVERS: true } : {}),
 			...(hydraFusionEnabled ? { HYDRAFUSION: true, HYDRAFUSION_ROLLOUT: true } : {}),
@@ -1355,7 +1355,7 @@ export class CopilotSessionLauncher implements ICopilotSessionLauncher {
 		}
 		// Rely on the SDK to discover skills and other plugin resources from
 		// `pluginDirectories`. Agents are projected explicitly because the SDK treats an
-		// explicit `customAgents` array as the complete catalog, and VS Code always adds its
+		// explicit `customAgents` array as the complete catalog, and Sakai Code always adds its
 		// built-in agents there.
 		// Hooks without an on-disk plugin directory are projected explicitly below.
 		const pluginsWithoutDirs = plugins.filter(p => !p.pluginDir || p.pluginDir.scheme !== Schemas.file);
@@ -1568,7 +1568,7 @@ export class CopilotSessionLauncher implements ICopilotSessionLauncher {
 			onUserInputRequest: (request, invocation) => runtime.handleUserInputRequest(request, invocation),
 			askUserVariant: 'elicitation',
 			onElicitationRequest: context => runtime.handleElicitationRequest(context),
-			// VS Code owns durable MCP credentials; the runtime must not consult its keychain store.
+			// Sakai Code owns durable MCP credentials; the runtime must not consult its keychain store.
 			mcpOAuthTokenStorage: 'in-memory',
 			onMcpAuthRequest: (request, context) => runtime.handleMcpAuthRequest(request, context),
 			hooks: toSdkHooks(pluginsWithoutDirs.flatMap(p => p.hooks), {
@@ -1603,7 +1603,7 @@ export class CopilotSessionLauncher implements ICopilotSessionLauncher {
 			// it, `rpc.plan.read()` returns `path: null` and the SDK
 			// never emits `exit_plan_mode.requested`.
 			infiniteSessions: { enabled: true },
-			// Always explicit so the VS Code opt-in gates memory instead of the runtime default.
+			// Always explicit so the Sakai Code opt-in gates memory instead of the runtime default.
 			// The runtime still applies the user's GitHub Copilot Memory settings and policies.
 			memory: { enabled: memoryEnabled },
 			enableManagedSettings: true,

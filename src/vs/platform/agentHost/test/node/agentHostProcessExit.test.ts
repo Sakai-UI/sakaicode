@@ -64,7 +64,7 @@ suite('AgentHostProcessExit', () => {
 		]);
 	});
 
-	test('reduces process.exit callers to telemetry-safe package names or VS Code module names', () => {
+	test('reduces process.exit callers to telemetry-safe package names or Sakai Code module names', () => {
 		const callers = [
 			identifyAgentHostExitCaller('Error\n    at Object.<anonymous> (C:\\Users\\me\\AppData\\Roaming\\Code\\agent-host\\sdk-cache\\claude\\node_modules\\@anthropic-ai\\claude-agent-sdk\\sdk.mjs:12:3)', 'C:\\Program Files\\Code\\resources\\app'),
 			identifyAgentHostExitCaller('Error\n    at file:///Applications/Code.app/Contents/Resources/app/node_modules.asar/koffi/index.js:1:2', '/Applications/Code.app/Contents/Resources/app'),

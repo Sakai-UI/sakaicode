@@ -266,7 +266,7 @@ fn inspect_candidate<R: FileSystemEffects>(
 }
 
 /// Reads the start of a candidate once to tell whether it's another copy of this shim, by its marker, or a script
-/// shim that an earlier version of VS Code wrote.
+/// shim that an earlier version of Sakai Code wrote.
 fn other_shim<R: FileSystemEffects>(
 	runtime: &R,
 	path: &Path,

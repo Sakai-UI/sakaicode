@@ -27,7 +27,7 @@ jobs:
           artifactName: vscode_cli_alpine_$(VSCODE_ARCH)_cli
           displayName: Publish vscode_cli_alpine_$(VSCODE_ARCH)_cli artifact
           sbomBuildDropPath: $(Build.ArtifactStagingDirectory)/cli
-          sbomPackageName: "VS Code Alpine $(VSCODE_ARCH) CLI"
+          sbomPackageName: "Sakai Code Alpine $(VSCODE_ARCH) CLI"
           sbomPackageVersion: $(Build.SourceVersion)
         # The Alpine job adds the Copilot shim to the server builds.
         - output: pipelineArtifact

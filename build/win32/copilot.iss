@@ -277,7 +277,7 @@ function CopilotProductPolicyDisabled(const Product: String): Boolean;
 var
   Value: Cardinal;
 begin
-  // A machine policy takes precedence over a user policy, matching VS Code's policy service.
+  // A machine policy takes precedence over a user policy, matching Sakai Code's policy service.
   if RegQueryDWordValue(HKLM, 'SOFTWARE\Policies\Microsoft\' + Product, '{#CopilotCliPolicyName}', Value) then
     Result := Value = 0
   else if RegQueryDWordValue(HKCU, 'SOFTWARE\Policies\Microsoft\' + Product, '{#CopilotCliPolicyName}', Value) then
@@ -898,7 +898,7 @@ begin
     exit;
   end;
 
-  // The shim is always published: VS Code terminals use it even when it isn't on PATH.
+  // The shim is always published: Sakai Code terminals use it even when it isn't on PATH.
   if not CopilotPublishShim() then
     Log('Copilot: continuing without an updated shim');
 

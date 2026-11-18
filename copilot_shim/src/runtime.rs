@@ -88,7 +88,7 @@ pub(crate) trait ProcessEffects {
 }
 
 pub(crate) trait PolicyEffects {
-	/// Whether the VS Code `CopilotCliCommand` policy turns off the `copilot` command. The shim then still launches an
+	/// Whether the Sakai Code `CopilotCliCommand` policy turns off the `copilot` command. The shim then still launches an
 	/// installed Copilot CLI, but never installs or updates one.
 	fn copilot_cli_command_disabled(&self) -> bool;
 }

@@ -280,7 +280,7 @@ suite('Workbench - RunTestTool', () => {
 			const result = await invoke({});
 			assert.deepStrictEqual({
 				error: !!result.toolResultError,
-				noTests: resultText(result).includes('No tests are available to run through VS Code\'s test extensions'),
+				noTests: resultText(result).includes('No tests are available to run through Sakai Code\'s test extensions'),
 				unavailable: resultText(result).includes('discovery is unavailable'),
 				noRun: resultText(result).includes('No tests were run'),
 				passing: resultText(result).includes('<summary'),
@@ -299,7 +299,7 @@ suite('Workbench - RunTestTool', () => {
 				const result = await invoke({});
 				assert.deepStrictEqual({
 					error: !!result.toolResultError,
-					noTests: resultText(result).includes('No tests are available to run through VS Code\'s test extensions'),
+					noTests: resultText(result).includes('No tests are available to run through Sakai Code\'s test extensions'),
 					noRun: resultText(result).includes('No tests were run'),
 					limitedDiscovery: resultText(result).includes('This does not establish that the workspace contains no tests'),
 					conditionalFallback: resultText(result).includes('configured test command if one is defined'),
@@ -389,11 +389,11 @@ suite('Workbench - RunTestTool', () => {
 				assert.deepStrictEqual({ error: !!result.toolResultError, text: resultText(result) }, {
 					error: true,
 					text: [
-						'No VS Code tests matched the requested files. The request has not been validated.',
-						'Registered VS Code test controllers: 0.',
+						'No Sakai Code tests matched the requested files. The request has not been validated.',
+						'Registered Sakai Code test controllers: 0.',
 						`/workspace/a.ts: path ${exists ? 'exists' : 'is missing'}.`,
 						'No discovered test items match this file; discovery: unknown.',
-						'VS Code test discovery is unavailable without a registered test controller. Use the repository\'s configured test command instead of repeatedly checking the same paths.',
+						'Sakai Code test discovery is unavailable without a registered test controller. Use the repository\'s configured test command instead of repeatedly checking the same paths.',
 					].join('\n'),
 				});
 			});
@@ -1050,7 +1050,7 @@ suite('Workbench - RunTestTool', () => {
 
 		test('describes discovered tests, configured commands, and avoiding repeated path checks', () => {
 			assert.deepStrictEqual({
-				imperative: RunTestTool.DEFINITION.modelDescription.startsWith('Run tests discovered by VS Code'),
+				imperative: RunTestTool.DEFINITION.modelDescription.startsWith('Run tests discovered by Sakai Code'),
 				fallback: RunTestTool.DEFINITION.modelDescription.includes('configured test command'),
 				retry: RunTestTool.DEFINITION.modelDescription.includes('do not repeatedly check the same paths'),
 			}, { imperative: true, fallback: true, retry: true });

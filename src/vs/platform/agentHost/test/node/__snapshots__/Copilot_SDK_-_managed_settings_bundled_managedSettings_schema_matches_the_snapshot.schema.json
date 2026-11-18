@@ -85,13 +85,13 @@
 			}
 		},
 		"vscode": {
-			"description": "VS Code-specific managed preferences. Preserved by the shared runtime for VS Code to consume; the runtime and other clients do not interpret these preferences. Delivered through server-managed or file-based settings, not native MDM.",
+			"description": "Sakai Codeode-specific managed preferences. Preserved by the shared runtime fSakai Codei Code to consume; the runtime and other clients do not interpret these preferences. Delivered through server-managed or file-based settings, not native MDM.",
 			"type": "object",
 			"additionalProperties": false,
 			"x-mdm-delivery": false,
 			"properties": {
 				"temporaryDefaultToLocalHarness": {
-					"description": "Temporary escape hatch: true defaults new VS Code chats to the Local harness without disabling telemetry or preventing users from choosing the Copilot harness. False or absent restores normal rollout behavior. This preference must not override governance requiring the Copilot harness, including enforced sandboxing and runtime-owned permission policies.",
+					"description": "Temporary escape hatch: true defaults new Sakai Codeode chats to the Local harness without disabling telemetry or preventing users from choosing the Copilot harness. False or absent restores normal rollout behavior. This preference must not override governance requiring the Copilot harness, including enforced sandboxing and runtime-owned permission policies.",
 					"type": "boolean"
 				}
 			},
@@ -794,7 +794,7 @@
 					"format": "uri"
 				},
 				"filePath": {
-					"description": "Selects a file destination instead of the collector endpoint and automatically enables OTel unless this managed telemetry block sets enabled to false. Empty or non-string canonical policy values are validation errors. For Copilot runtime and VS Code Agent Host consumers, a relative path is resolved under COPILOT_HOME when that override is nonempty, otherwise under the exporting execution host's default <user-home>/.copilot directory; a COPILOT_HOME override must be absolute. A leading ~/ is expanded using the exporting execution host's home directory. This path-resolution contract does not claim behavior for server-side or other consumers. Parent directories are created as needed. Path-resolution and file I/O failures are logged and skipped without blocking Copilot or falling back to a network destination.",
+					"description": "Selects a file destination instead of the collector endpoint and automatically enables OTel unless this managed telemetry block sets enabled to false. Empty or non-string canonical policy values are validation errors. For Copilot runtime and Sakai Codeode Agent Host consumers, a relative path is resolved under COPILOT_HOME when that override is nonempty, otherwise under the exporting execution host's default <user-home>/.copilot directory; a COPILOT_HOME override must be absolute. A leading ~/ is expanded using the exporting execution host's home directory. This path-resolution contract does not claim behavior for server-side or other consumers. Parent directories are created as needed. Path-resolution and file I/O failures are logged and skipped without blocking Copilot or falling back to a network destination.",
 					"type": "string",
 					"minLength": 1
 				},

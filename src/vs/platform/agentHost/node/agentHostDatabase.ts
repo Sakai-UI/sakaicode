@@ -577,7 +577,7 @@ export interface IAgentHostDatabase extends IDisposable, IAgentHostSessionStateD
 	 */
 	moveChatV2(move: IAgentHostDatabaseChatV2Move): Promise<AgentHostDatabaseChatV2MoveResult>;
 	/**
-	 * Moves a session whose only visible chat is its default chat under another session (Block 4, VS Code-internal):
+	 * Moves a session whose only visible chat is its default chat under another session (Block 4, Sakai Code-internal):
 	 * like {@link moveChatV2} for that chat and its private descendants, which become peers of the target with their
 	 * storage recorded as the source's (its database), and the source session ends in the same transaction: its
 	 * registration, catalog and central state are tombstoned, never its data.

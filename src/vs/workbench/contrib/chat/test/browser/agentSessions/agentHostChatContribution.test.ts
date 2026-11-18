@@ -2071,9 +2071,9 @@ suite('AgentHostChatContribution', () => {
 		};
 		const cases: { name: string; meta?: Record<string, unknown>; expected: IChatResponseErrorDetails }[] = [
 			{ name: 'Copilot D error detail reaches the live Chat result without enabling command links', meta: copilotMeta, expected: copilotError },
-			{ name: 'VS Code forwarded errors retain their existing live presentation', meta: vscodeMeta, expected: vscodeError },
-			{ name: 'valid VS Code error detail wins when both styles are present', meta: { ...copilotMeta, ...vscodeMeta }, expected: vscodeError },
-			{ name: 'malformed VS Code error detail falls back to Copilot D', meta: { ...copilotMeta, chatError: { fetchError: {} } }, expected: copilotError },
+			{ name: 'Sakai Code forwarded errors retain their existing live presentation', meta: vscodeMeta, expected: vscodeError },
+			{ name: 'valid Sakai Code error detail wins when both styles are present', meta: { ...copilotMeta, ...vscodeMeta }, expected: vscodeError },
+			{ name: 'malformed Sakai Code error detail falls back to Copilot D', meta: { ...copilotMeta, chatError: { fetchError: {} } }, expected: copilotError },
 			{ name: 'missing optional metadata keeps the ordinary error fallback', expected: { message: 'Error: (rate_limit) Slow down' } },
 		];
 
@@ -2099,11 +2099,11 @@ suite('AgentHostChatContribution', () => {
 			});
 		}
 
-		for (const style of ['VS Code', 'Copilot D', 'Copilot D PTY'] as const) {
+		for (const style of ['Sakai Code', 'Copilot D', 'Copilot D PTY'] as const) {
 			test(`${style} tool data reaches the live invocation without mixing output with arguments`, async () => {
 				const { startRequest, fire } = await openWireSession();
 				const { turnId, progress, finish } = await startRequest();
-				const meta = style === 'VS Code' ? { toolKind: 'terminal', language: 'shellscript' } : undefined;
+				const meta = style === 'Sakai Code' ? { toolKind: 'terminal', language: 'shellscript' } : undefined;
 				const input = '{"command":"echo output"}';
 				fire({ type: ActionType.ChatToolCallStart, turnId, toolCallId: 'tool-1', toolName: 'shell', displayName: 'Shell', _meta: meta });
 				fire({ type: ActionType.ChatToolCallReady, turnId, toolCallId: 'tool-1', invocationMessage: 'Running shell', toolInput: input, confirmed: ToolCallConfirmationReason.NotNeeded, _meta: meta });
@@ -2127,7 +2127,7 @@ suite('AgentHostChatContribution', () => {
 				await finish();
 				assert.deepStrictEqual(observed, {
 					kind: style === 'Copilot D' ? 'simpleToolInvocation' : 'terminal',
-					output: style === 'VS Code' ? undefined : 'first second',
+					output: style === 'Sakai Code' ? undefined : 'first second',
 					input: style === 'Copilot D' ? input : undefined,
 					terminalUri: undefined,
 				});
@@ -2243,7 +2243,7 @@ suite('AgentHostChatContribution', () => {
 				});
 			});
 		}
-		test('explicit VS Code search metadata keeps its messages even when the tool has a Copilot app alias', async () => {
+		test('explicit Sakai Code search metadata keeps its messages even when the tool has a Copilot app alias', async () => {
 			const { startRequest, fire } = await openWireSession();
 			const { turnId, progress, finish } = await startRequest();
 			const meta = { toolKind: 'search' };
@@ -2296,9 +2296,9 @@ suite('AgentHostChatContribution', () => {
 		});
 
 		const usageCases = [
-			{ name: 'VS Code zero turn cost', meta: { cost: 0 }, credits: 0, sessionCredits: undefined, latest: undefined, attribution: undefined },
+			{ name: 'Sakai Code zero turn cost', meta: { cost: 0 }, credits: 0, sessionCredits: undefined, latest: undefined, attribution: undefined },
 			{
-				name: 'VS Code credits, quota and context attribution', meta: {
+				name: 'Sakai Code credits, quota and context attribution', meta: {
 					copilotUsage: { totalNanoAiu: 2_000_000_000, sessionTotalNanoAiu: 4_000_000_000 },
 					contextAttribution: { totalTokens: 100, entries: [{ kind: 'system', id: 'system', label: 'System prompt', tokens: 20 }] },
 					quotaSnapshots: { premium_models: { entitlementRequests: 100, usedRequests: 25, remainingPercentage: 75 } },
@@ -2308,7 +2308,7 @@ suite('AgentHostChatContribution', () => {
 				]
 			},
 			{ name: 'Copilot D latest-call diagnostics', meta: { 'copilot.usageDetail': { cost: 0.5, duration: 12 } }, credits: undefined, sessionCredits: undefined, latest: { cost: 0.5, duration: 12 }, attribution: undefined },
-			{ name: 'mixed usage preserves VS Code turn cost', meta: { cost: 0, 'copilot.usageDetail': { cost: 0.5, duration: 12 } }, credits: 0, sessionCredits: undefined, latest: undefined, attribution: undefined },
+			{ name: 'mixed usage preserves Sakai Code turn cost', meta: { cost: 0, 'copilot.usageDetail': { cost: 0.5, duration: 12 } }, credits: 0, sessionCredits: undefined, latest: undefined, attribution: undefined },
 		];
 		for (const entry of usageCases) {
 			test(`${entry.name} reaches Chat usage through the live handler`, async () => {
@@ -2365,7 +2365,7 @@ suite('AgentHostChatContribution', () => {
 				[undefined, undefined],
 			]);
 		});
-		test('VS Code context attribution wins over Copilot context during a live turn', async () => {
+		test('Sakai Code context attribution wins over Copilot context during a live turn', async () => {
 			const { startRequest, fire } = await openWireSession({ session: { _meta: { 'copilot.usageInfo': { currentTokens: 200, tokenLimit: 1_000, messagesLength: 3 } } } });
 			const { turnId, progress, finish } = await startRequest();
 			fire({ type: ActionType.ChatUsage, turnId, usage: { inputTokens: 90, outputTokens: 10, _meta: { contextAttribution: { totalTokens: 90, entries: [{ kind: 'system', id: 'system', label: 'System prompt', tokens: 9 }] } } } });
@@ -2378,7 +2378,7 @@ suite('AgentHostChatContribution', () => {
 				],
 			});
 		});
-		test('VS Code account quotas still reach the entitlement service rather than becoming context usage', async () => {
+		test('Sakai Code account quotas still reach the entitlement service rather than becoming context usage', async () => {
 			const { startRequest, fire, quotaUpdates } = await openWireSession();
 			const { turnId, finish } = await startRequest();
 			fire({
@@ -2409,7 +2409,7 @@ suite('AgentHostChatContribution', () => {
 				attachments: [{ type: MessageAttachmentKind.Simple, label: '/compact', displayKind: 'command', _meta: commandMeta }],
 			});
 		});
-		test('selection attachments retain native VS Code ranges and add captured Copilot detail on the wire', async () => {
+		test('selection attachments retain native Sakai Code ranges and add captured Copilot detail on the wire', async () => {
 			const { startRequest, modelService } = await openWireSession();
 			const uri = URI.file('/workspace/file.ts');
 			modelService.setModelContent(uri, 'first\ncaptured\nlast');
@@ -2429,11 +2429,11 @@ suite('AgentHostChatContribution', () => {
 				},
 			}]);
 		});
-		for (const style of ['VS Code', 'Copilot D'] as const) {
+		for (const style of ['Sakai Code', 'Copilot D'] as const) {
 			test(`${style} restored message and attachments survive edit and resend through the handler`, async () => {
 				const detail = { type: 'github_reference', url: 'https://github.com/o/r/issues/7', number: 7, future: { value: false } };
-				const metadata = style === 'VS Code' ? { 'vscode.chat.requestHiddenFromTranscript': false } : { 'copilot.visibility': 'internal', opaque: 0 };
-				const attachment: MessageAttachment = style === 'VS Code'
+				const metadata = style === 'Sakai Code' ? { 'vscode.chat.requestHiddenFromTranscript': false } : { 'copilot.visibility': 'internal', opaque: 0 };
+				const attachment: MessageAttachment = style === 'Sakai Code'
 					? { type: MessageAttachmentKind.Resource, uri: 'file:///workspace/file.ts', label: 'file.ts', displayKind: 'document', _meta: { opaque: false } }
 					: { type: MessageAttachmentKind.Simple, label: 'Issue', _meta: { 'copilot.attachmentDetail': detail, browserView: null } };
 				const { chatSession, startRequest } = await openWireSession({
@@ -2456,10 +2456,10 @@ suite('AgentHostChatContribution', () => {
 					attachmentMetadata: sent.action.message.attachments?.[0]._meta,
 					attachmentUri: sent.action.message.attachments?.[0].type === MessageAttachmentKind.Resource ? sent.action.message.attachments[0].uri : undefined,
 				}, {
-					restored: { text: 'display prompt', hidden: style === 'Copilot D' ? true : undefined, attachmentKind: style === 'VS Code' ? 'file' : 'generic' },
+					restored: { text: 'display prompt', hidden: style === 'Copilot D' ? true : undefined, attachmentKind: style === 'Sakai Code' ? 'file' : 'generic' },
 					text: 'display prompt edited', metadata: style === 'Copilot D' ? metadata : undefined,
 					attachmentMetadata: attachment._meta,
-					attachmentUri: style === 'VS Code' ? toAgentHostUri(URI.file('/workspace/file.ts'), agentHostAuthority('sandbox.example:443')).toString() : undefined,
+					attachmentUri: style === 'Sakai Code' ? toAgentHostUri(URI.file('/workspace/file.ts'), agentHostAuthority('sandbox.example:443')).toString() : undefined,
 				});
 			});
 		}
@@ -4747,7 +4747,7 @@ suite('AgentHostChatContribution', () => {
 			}]);
 		});
 
-		test('discovers a side chat added to the catalog with opaque advertised chat URIs and no VS Code metadata', async () => {
+		test('discovers a side chat added to the catalog with opaque advertised chat URIs and no Sakai Code metadata', async () => {
 			const { listController, agentHostService } = createContribution(disposables);
 			const session = AgentSession.uri('copilot', 'opaque-side-chat');
 			const main = 'host-chat:/conversation/main';
@@ -7918,7 +7918,7 @@ suite('AgentHostChatContribution', () => {
 			trustController.result = false;
 			const repoRoot = URI.file('/repo');
 			const outside = URI.file('/elsewhere/checkout');
-			// The base repo is trusted, but the working directory is not a VS Code
+			// The base repo is trusted, but the working directory is not a Sakai Code
 			// worktree (not under `<repo>.worktrees`), so trust must not be inherited.
 			trustController.trustedUris.add(repoRoot.toString());
 
@@ -10566,7 +10566,7 @@ suite('AgentHostChatContribution', () => {
 				markdown: collected.flat().filter(part => part.kind === 'markdownContent'),
 			}, {
 				errorDetails: {
-					message: 'This conversation is in use by another Codex app. Let any running task finish, then quit the app holding it open, such as ChatGPT, or exit the Codex CLI session. Then send your message again in VS Code. Your message has not been sent.',
+					message: 'This conversation is in use by another Codex app. Let any running task finish, then quit the app holding it open, such as ChatGPT, or exit the Codex CLI session. Then send your message again in Sakai Code. Your message has not been sent.',
 					isExpectedError: true,
 				},
 				markdown: [],
@@ -14342,7 +14342,7 @@ suite('AgentHostChatContribution', () => {
 				assert.strictEqual(pillResource(chatSession), opaqueChild);
 			});
 
-			test('an older VS Code host keeps the shaped fallback', async () => {
+			test('an older Sakai Code host keeps the shaped fallback', async () => {
 				const sessionStr = AgentSession.uri('copilot', 'restored-subagent').toString();
 				const { sessionHandler, agentHostService, resource, seedChild } = seed({ 'vscode.agentHost': true }, buildDefaultChatUri(sessionStr), undefined);
 				const shaped = buildSubagentChatUri(sessionStr, 'tc-restored');
@@ -17207,7 +17207,7 @@ suite('AgentHostChatContribution', () => {
 		});
 
 		test('handler does not clobber picker-set session config on eager-create path', () => runWithFakedTimers({ useFakeTimers: true }, async () => {
-			// Repro for the VS Code chat-input picker bug: the user picks
+			// Repro for the Sakai Code chat-input picker bug: the user picks
 			// "Worktree" via the chip, the picker dispatches
 			// SessionConfigChanged({ isolation: 'worktree' }) directly
 			// against the provisional backend, then sends a message. The
@@ -17237,7 +17237,7 @@ suite('AgentHostChatContribution', () => {
 
 			const registered = chatAgentService.registeredAgents.get('agent-host-copilot')!;
 			// No `agentHostSessionConfig` on the request — this models the
-			// VS Code workbench path where the picker dispatches directly.
+			// Sakai Code workbench path where the picker dispatches directly.
 			const turnPromise = registered.impl.invoke(
 				makeRequest({ message: 'Pick worktree and send', sessionResource }),
 				() => { }, [], CancellationToken.None,

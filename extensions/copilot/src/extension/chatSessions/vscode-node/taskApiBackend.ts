@@ -46,7 +46,7 @@ const TASK_SESSION_POLL_TIMEOUT_MS = 60_000;
 /**
  * Agent integration slugs that identify the Copilot cloud coding agent. CMC/CAPI returns
  * `copilot-developer`; the monolith uses `copilot-swe-agent` for the same agent. Tasks owned by
- * any other surface — `copilot-developer-cli` (Copilot CLI), `vscode-chat` (VS Code) or
+ * any other surface — `copilot-developer-cli` (Copilot CLI), `vscode-chat` (Sakai Code) or
  * `jetbrains-chat` (JetBrains) — are local clients mirrored into Mission Control and must not
  * appear in the cloud sessions list. Sandboxes and local AHP environments can share a cloud
  * slug, so their environment metadata must also be checked.

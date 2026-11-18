@@ -285,7 +285,7 @@ export function getPiiPathsFromEnvironment(paths: IPathEnvironment): string[] {
 }
 
 /**
- * Returns the paths that contain user content rather than VS Code owned files.
+ * Returns the paths that contain user content rather than Sakai Code owned files.
  * File paths beneath them are fully redacted instead of being kept relative to them.
  */
 export function getUserContentPathsFromEnvironment(paths: Pick<IPathEnvironment, 'userHome' | 'tmpDir'>): string[] {
@@ -329,7 +329,7 @@ function anonymizeFilePaths(stack: string, relativePathRootPatterns: RegExp[], u
 
 	// Match node_modules or node_modules.asar at any position in the path, capturing the node_modules/... suffix
 	const nodeModulesRegex = /(?:^|[\\\/])((node_modules|node_modules\.asar)[\\\/].*)$/;
-	// Match VS Code extension paths:
+	// Match Sakai Code extension paths:
 	// 1. User extensions: .vscode/extensions/, .vscode-insiders/extensions/, .vscode-server/extensions/, .vscode-server-insiders/extensions/, etc.
 	// 2. Built-in extensions: resources/app/extensions/
 	// Capture everything from the vscode folder or resources/app/extensions onwards
@@ -350,7 +350,7 @@ function anonymizeFilePaths(stack: string, relativePathRootPatterns: RegExp[], u
 		// anoynimize user file paths that do not need to be retained or cleaned up.
 		if (!overlappingRange) {
 			const isUserContent = userContentIndexes.some(([start, end]) => result.index < end && start < fileRegex.lastIndex);
-			// Check if this is a VS Code extension path - if so, preserve the .vscode*/extensions/... portion
+			// Check if this is a Sakai Code extension path - if so, preserve the .vscode*/extensions/... portion
 			const vscodeExtMatch = isUserContent ? null : vscodeExtensionsPathRegex.exec(result[0]);
 			if (vscodeExtMatch) {
 				// Keep ".vscode[-variant]/extensions/extension-name/..." but redact the parent folder

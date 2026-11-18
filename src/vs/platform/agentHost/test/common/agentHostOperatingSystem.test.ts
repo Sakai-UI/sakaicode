@@ -38,7 +38,7 @@ suite('AgentHostOperatingSystem', () => {
 	}
 
 	for (const defaultDirectory of ['file:///C:/Users/test', 'file:///d:/code', 'file://server/share/home']) {
-		test(`recognizes Windows from the standard browsing default without VS Code extensions (${defaultDirectory})`, async () => {
+		test(`recognizes Windows from the standard browsing default without Sakai Code extensions (${defaultDirectory})`, async () => {
 			const connection = createConnection(async () => { throw new Error('Method not found: getNetworkDiagnosticsInfo'); }, undefined, defaultDirectory);
 			assert.deepStrictEqual({
 				os: await getAgentHostOperatingSystem(connection),

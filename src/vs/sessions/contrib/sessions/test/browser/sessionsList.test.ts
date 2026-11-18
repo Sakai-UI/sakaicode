@@ -139,7 +139,7 @@ function createSession(id: string, opts: {
 		sessionType: 'test',
 		harness: 'copilot',
 		environment: 'local',
-		application: constObservable({ id: 'vscode', label: 'VS Code' }),
+		application: constObservable({ id: 'vscode', label: 'Sakai Code' }),
 		icon: Codicon.account,
 		createdAt,
 		workspace: observableValue(`workspace-${id}`, opts.workspaceLabel !== undefined ? {
@@ -4129,7 +4129,7 @@ suite('Sessions - SessionsList', () => {
 		});
 	});
 
-	test('session and chat hovers show non-VS Code applications without external status and open application filters', () => {
+	test('session and chat hovers show non-Sakai Code applications without external status and open application filters', () => {
 		const opened: { uri: string; options: OpenInternalOptions | OpenExternalOptions | undefined }[] = [];
 		const services = [
 			upcastPartial<ISessionsProvidersService>({ getProvider: () => undefined }),

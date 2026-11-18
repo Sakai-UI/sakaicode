@@ -55,7 +55,7 @@ suite('AgentHostBackgroundShellOutputs', () => {
 	test('subscribes to the terminal a host advertises as given, and leaves shells without one unchanged', () => {
 		const connection = store.add(new TerminalConnection());
 		const outputs = new AgentHostBackgroundShellOutputs(() => connection);
-		// Another conforming host can use any terminal URI and opaque entry IDs, without VS Code's `_meta`.
+		// Another conforming host can use any terminal URI and opaque entry IDs, without Sakai Code's `_meta`.
 		const terminal = 'remote-terminal://host-b/shells/9?token=abc';
 		const startedAt = new Date(0).toISOString();
 		const shells = outputs.project([
@@ -105,7 +105,7 @@ suite('AgentHostBackgroundShellOutputs', () => {
 			}
 		}();
 		const outputs = new AgentHostBackgroundShellOutputs(() => connection);
-		// A conforming host can use any chat URI and opaque entry IDs; only the VS Code extension offers Stop.
+		// A conforming host can use any chat URI and opaque entry IDs; only the Sakai Code extension offers Stop.
 		const chat = URI.parse('remote-chat://host-b/chats/7');
 		const startedAt = new Date(0).toISOString();
 		const work: BackgroundWork[] = [

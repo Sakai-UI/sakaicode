@@ -607,7 +607,7 @@ suite('AgentHostPullRequestOperationHandler', () => {
 			usage: undefined,
 			state: TurnState.Complete,
 		});
-		const conversations = ['Implement chat move functionality in Agent Host Protocol', 'Implement VS Code chat moves', 'Another folder conversation', 'Another session conversation'];
+		const conversations = ['Implement chat move functionality in Agent Host Protocol', 'Implement Sakai Code chat moves', 'Another folder conversation', 'Another session conversation'];
 
 		function setupSharedFolder(agentMergeAvailable = false) {
 			const gitService = new TestGitService();

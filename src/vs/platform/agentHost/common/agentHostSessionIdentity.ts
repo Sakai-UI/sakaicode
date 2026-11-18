@@ -19,7 +19,7 @@ export function newAgentHostSessionUri(provider: string, id: string, host: Initi
 /**
  * Mints the URI of a new chat of `session`. It is opaque only when the host
  * advertised an opaque default chat, an initialize result is present, and the
- * host either declared `vscode.ahpChatUris` or is not an identified VS Code host
+ * host either declared `vscode.ahpChatUris` or is not an identified Sakai Code host
  * (which may predate opaque chats and ignore the advertised default).
  */
 export function newAgentHostChatUri(session: string, advertisedDefaultChat: string | undefined, host: InitializeResult | undefined, root?: RootState): string {

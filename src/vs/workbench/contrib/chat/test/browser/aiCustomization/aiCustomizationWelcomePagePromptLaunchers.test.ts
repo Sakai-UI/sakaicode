@@ -41,7 +41,7 @@ suite('aiCustomizationWelcomePagePromptLaunchers', () => {
 		));
 		const category: ICustomizationMigrationCategorySummary = {
 			id: CustomizationMigrationCategoryId.UserData,
-			label: 'VS Code Profile Customizations',
+			label: 'Sakai Code Profile Customizations',
 			description: 'Move customizations.',
 			actionLabel: 'Migrate...',
 			actionAriaLabel: 'Migrate User Data customizations',

@@ -355,7 +355,7 @@ export class NativeHostMainService extends Disposable implements INativeHostMain
 			});
 
 			// Hand off a chat session to the opened window so it restores both the
-			// folder and the session (e.g. the Agents window "Open in VS Code" flow).
+			// folder and the session (e.g. the Agents window "Open in Sakai Code" flow).
 			// Only meaningful when exactly one window is opened so the session is
 			// not sent to an ambiguous target.
 			const chatSessionToOpen = options.chatSessionToOpen;
@@ -379,7 +379,7 @@ export class NativeHostMainService extends Disposable implements INativeHostMain
 			cli: this.environmentMainService.args,
 		}, options?.folderUri ? URI.revive(options.folderUri) : undefined, options?.reveal === 'new' ? 'new' : URI.revive(options?.reveal), options?.source, options?.folderUriIsDefault, options?.draft, options?.onboardingSessionResource ? URI.revive(options.onboardingSessionResource) : undefined);
 		if (windows.length > 0) {
-			// Transfer focus is a no-op on macOS while VS Code is hidden, e.g. when run from a system-wide keybinding
+			// Transfer focus is a no-op on macOS while Sakai Code is hidden, e.g. when run from a system-wide keybinding
 			windows[0].focus({ mode: FocusMode.Force });
 		}
 	}

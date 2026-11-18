@@ -118,7 +118,7 @@ export class AgentPrompt extends PromptElement<AgentPromptProps> {
 		const hasMemoryTool = !!this.props.promptContext.tools?.availableTools?.find(tool => tool.name === ToolName.Memory);
 		const baseAgentInstructions = <>
 			<SystemMessage>
-				You are an expert AI programming assistant, working with a user in the VS Code editor.<br />
+				You are an expert AI programming assistant, working with a user in the Sakai Code editor.<br />
 				<CopilotIdentityRules />
 				<SafetyRules />
 			</SystemMessage>

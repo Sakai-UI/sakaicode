@@ -3,7 +3,7 @@ Type: boolean
 Default: true
 Description: Add Microsoft apt repository for Sakai Code?
  The installer would like to add the Microsoft repository and signing
- key to update VS Code through apt.
+ key to update Sakai Code through apt.
 
 Template: @@NAME@@/add-copilot-command
 Type: boolean

@@ -105,7 +105,7 @@ suite('Customizations toolbar', () => {
 		});
 	});
 
-	test('keeps Canvases separate from the VS Code Extensions section', () => {
+	test('keeps Canvases separate from the Sakai Code Extensions section', () => {
 		const sections = CUSTOMIZATION_ITEMS
 			.filter(item => item.section === AICustomizationManagementSection.Extensions || item.section === AICustomizationManagementSection.Canvases)
 			.map(item => ({ id: item.id, label: item.label, section: item.section }));

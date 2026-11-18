@@ -496,7 +496,7 @@ class MockAgentHostService extends mock<IAgentHostService>() {
 
 	/**
 	 * Whether session states advertise the default chat the host minted when a
-	 * fixture leaves `defaultChat` unset, as every VS Code host's protocol client
+	 * fixture leaves `defaultChat` unset, as every Sakai Code host's protocol client
 	 * hands them to the provider.
 	 */
 	advertisesMintedDefaultChat = true;
@@ -924,7 +924,7 @@ function fireSessionAdded(agentHost: MockAgentHostService, rawId: string, opts?:
 			project: opts?.project,
 			workingDirectories: opts?.workingDirectories ? [...opts.workingDirectories] : (opts?.workingDirectory ? [opts.workingDirectory] : undefined),
 			changes: opts?.changes,
-			// A VS Code host lists and advertises the default chat it minted.
+			// A Sakai Code host lists and advertises the default chat it minted.
 			...(opts?.listsMintedDefaultChat !== false ? {
 				chats: [{ resource: buildDefaultChatUri(sessionUri), title: opts?.title ?? `Session ${rawId}`, status: opts?.status ?? ProtocolSessionStatus.Idle }],
 				defaultChat: buildDefaultChatUri(sessionUri),
@@ -2673,7 +2673,7 @@ suite('LocalAgentHostSessionsProvider', () => {
 			});
 		});
 
-		// The protocol client fills the default chat of an older VS Code host, so the provider never derives one.
+		// The protocol client fills the default chat of an older Sakai Code host, so the provider never derives one.
 		test('has no default chat for a session state that advertises none', async () => {
 			agentHost.advertisesMintedDefaultChat = false;
 			assert.deepStrictEqual(await resolveRoutedChats(undefined, [shapedDefault, peer]), {
@@ -4784,7 +4784,7 @@ suite('LocalAgentHostSessionsProvider', () => {
 			type: CustomizationType.Plugin,
 			id: 'vscode://synced-data',
 			uri: 'vscode://synced-data',
-			name: 'VS Code Synced Data',
+			name: 'Sakai Code Synced Data',
 			childEnablement: {
 				'docs-server': [{ kind: CustomizationEnablementKind.Global, enabled: true }],
 			},
@@ -4832,7 +4832,7 @@ suite('LocalAgentHostSessionsProvider', () => {
 			type: CustomizationType.Plugin,
 			id: 'vscode://synced-data',
 			uri: 'vscode://synced-data',
-			name: 'VS Code Synced Data',
+			name: 'Sakai Code Synced Data',
 			childEnablement: {
 				'docs-server': [{ kind: CustomizationEnablementKind.Global, enabled: false }],
 			},
@@ -4878,7 +4878,7 @@ suite('LocalAgentHostSessionsProvider', () => {
 					type: CustomizationType.Plugin,
 					id: 'vscode://synced-data',
 					uri: 'vscode://synced-data',
-					name: 'VS Code Synced Data',
+					name: 'Sakai Code Synced Data',
 					children: [{
 						type: CustomizationType.McpServer,
 						id: 'docs-server',

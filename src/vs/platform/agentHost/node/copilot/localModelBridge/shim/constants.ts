@@ -50,7 +50,7 @@ export const LOCAL_MODEL_METADATA = {
 /** The `modelFlavor` an eligible model publishes: llama.cpp serves GGUF only. */
 export const LOCAL_MODEL_FLAVOR = 'GGUF';
 
-/** Optional serving hints VS Code reads from Azure ML tags (string values). They never make a model eligible or change its published facts. */
+/** Optional serving hints Sakai Code reads from Azure ML tags (string values). They never make a model eligible or change its published facts. */
 export const LOCAL_MODEL_TAGS = {
 	licenseUrl: 'licenseUrl',
 	minLlamaCppBuild: 'minLlamaCppBuild',
@@ -70,7 +70,7 @@ export const AZURE_ML_PUBLIC_SEARCH_URL = 'https://api.catalog.azureml.ms/asset-
 export const AZURE_ML_FULL_CONTRACTS_HEADER = 'x-ms-use-full-service-contracts';
 export const AZURE_ML_PUBLIC_RESOLVE_URL = 'https://api.catalog.azureml.ms/modelregistry/v1.0/registry/models/nonazureaccount';
 
-/** The search's User-Agent: VS Code and its version when known, so Azure ML can tell VS Code's requests apart. */
+/** The search's User-Agent: Sakai Code and its version when known, so Azure ML can tell Sakai Code's requests apart. */
 export function getAzureMlSearchUserAgent(productVersion: string | undefined): string {
 	return productVersion ? `VSCode/${productVersion}` : 'VSCode';
 }

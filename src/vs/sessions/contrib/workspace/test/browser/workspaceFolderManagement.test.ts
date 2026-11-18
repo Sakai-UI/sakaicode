@@ -87,7 +87,7 @@ function makeActiveSession(sessionId: string, workspace: ISessionWorkspace | und
 		sessionType: 'test',
 		harness: 'copilot',
 		environment: 'local',
-		application: constObservable({ id: 'vscode', label: 'VS Code' }),
+		application: constObservable({ id: 'vscode', label: 'Sakai Code' }),
 		icon: Codicon.vm,
 		createdAt: new Date(),
 		workspace: constObservable(workspace),
@@ -461,7 +461,7 @@ suite('WorkspaceFolderManagementContribution', () => {
 	test('does not auto-trust a workTree folder outside the repository .worktrees sibling', async () => {
 		const { activeSession, workspaceEditing, workspaceTrust } = createContribution();
 		// `workTreeUri` is set but the working directory is not under `<repo>.worktrees`,
-		// so VS Code did not create it; a trusted base repo must not grant it trust
+		// so Sakai Code did not create it; a trusted base repo must not grant it trust
 		// (structural provenance guard).
 		const folder = worktreeFolder('/repo', '/elsewhere/checkout');
 		workspaceTrust.trust(folder.root);

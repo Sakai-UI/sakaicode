@@ -265,9 +265,9 @@ class MissionControlPublishTelemetry extends Disposable {
 }
 
 export function getMissionControlEnvironmentName(product: IProductService, machineName = hostname()): string {
-	const applicationName = product.quality === 'stable' ? 'VS Code'
-		: product.quality === 'insider' ? 'VS Code Insiders'
-			: product.nameShort === 'Code - OSS' || product.nameShort === 'Code - OSS Dev' ? 'VS Code OSS' : product.nameShort;
+	const applicationName = product.quality === 'stable' ? 'Sakai Code'
+		: product.quality === 'insider' ? 'Sakai Code Insiders'
+			: product.nameShort === 'Code - OSS' || product.nameShort === 'Code - OSS Dev' ? 'Sakai Code OSS' : product.nameShort;
 	return `${machineName.replace(/\.local$/i, '')} (${applicationName})`;
 }
 

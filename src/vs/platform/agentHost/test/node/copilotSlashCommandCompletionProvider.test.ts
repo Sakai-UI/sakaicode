@@ -560,7 +560,7 @@ suite('CopilotSlashCommandCompletionProvider', () => {
 					type: CustomizationType.Plugin,
 					id: `${SYNCED_CUSTOMIZATION_SCHEME}:/plugins/vscode-synced`,
 					uri: `${SYNCED_CUSTOMIZATION_SCHEME}:/plugins/vscode-synced`,
-					name: 'VS Code Synced Data',
+					name: 'Sakai Code Synced Data',
 					load: { kind: CustomizationLoadStatus.Loaded },
 				}],
 				getInstalledPlugins: async sessionId => {
@@ -569,8 +569,8 @@ suite('CopilotSlashCommandCompletionProvider', () => {
 						{ name: 'elasticsearch', marketplace: 'awesome-copilot', enabled: true },
 						{ name: 'azure', marketplace: 'awesome-copilot', enabled: false },
 						{ name: 'builtin-plugin', marketplace: '', enabled: true, source: 'builtin' },
-						{ name: 'VS Code Synced Data', marketplace: '', enabled: true, source: 'builtin' },
-						{ name: 'VS Code Synced Data', marketplace: '', enabled: true },
+						{ name: 'Sakai Code Synced Data', marketplace: '', enabled: true, source: 'builtin' },
+						{ name: 'Sakai Code Synced Data', marketplace: '', enabled: true },
 						{ name: 'managed-plugin', marketplace: 'enterprise', enabled: true, managed: true },
 						{ name: 'missing-plugin', marketplace: 'enterprise', enabled: false, installed: false },
 						{ name: 'direct-plugin', marketplace: '', enabled: true, directSourceId: 'direct-plugin-source' },
@@ -1209,8 +1209,8 @@ suite('CopilotSlashCommandCompletionProvider', () => {
 			// generic provider lists it bare — so the prefixed runtime item is a
 			// duplicate and must be dropped.
 			const provider = createProvider(
-				[{ name: 'VS Code Synced Data:update-pr', description: 'Runtime skill', kind: 'skill', allowDuringAgentExecution: true }],
-				[syncedPlugin('VS Code Synced Data', [skill('update-pr')])],
+				[{ name: 'Sakai Code Synced Data:update-pr', description: 'Runtime skill', kind: 'skill', allowDuringAgentExecution: true }],
+				[syncedPlugin('Sakai Code Synced Data', [skill('update-pr')])],
 			);
 			const items = await run(provider, '/');
 			assert.deepStrictEqual(runtimeOnly(items), []);
@@ -1220,11 +1220,11 @@ suite('CopilotSlashCommandCompletionProvider', () => {
 			// Bare `/plan` is a config action, so it would not reach the bundled
 			// `plan` skill; the prefixed item is kept so the skill stays reachable.
 			const provider = createProvider(
-				[{ name: 'VS Code Synced Data:plan', description: 'Runtime skill', kind: 'skill', allowDuringAgentExecution: true }],
-				[syncedPlugin('VS Code Synced Data', [skill('plan')])],
+				[{ name: 'Sakai Code Synced Data:plan', description: 'Runtime skill', kind: 'skill', allowDuringAgentExecution: true }],
+				[syncedPlugin('Sakai Code Synced Data', [skill('plan')])],
 			);
 			const items = await run(provider, '/');
-			assert.deepStrictEqual(runtimeOnly(items).map(i => i.insertText), ['/VS Code Synced Data:plan ']);
+			assert.deepStrictEqual(runtimeOnly(items).map(i => i.insertText), ['/Sakai Code Synced Data:plan ']);
 		});
 
 		test('keeps a prefixed synced-bundle skill whose bare name collides with a non-skill runtime command', async () => {
@@ -1233,12 +1233,12 @@ suite('CopilotSlashCommandCompletionProvider', () => {
 			const provider = createProvider(
 				[
 					{ name: 'triage', description: 'Built-in', kind: 'builtin', allowDuringAgentExecution: true },
-					{ name: 'VS Code Synced Data:triage', description: 'Runtime skill', kind: 'skill', allowDuringAgentExecution: true },
+					{ name: 'Sakai Code Synced Data:triage', description: 'Runtime skill', kind: 'skill', allowDuringAgentExecution: true },
 				],
-				[syncedPlugin('VS Code Synced Data', [skill('triage')])],
+				[syncedPlugin('Sakai Code Synced Data', [skill('triage')])],
 			);
 			const items = await run(provider, '/');
-			assert.ok(runtimeOnly(items).some(i => i.insertText === '/VS Code Synced Data:triage '), 'bundled triage skill should remain reachable');
+			assert.ok(runtimeOnly(items).some(i => i.insertText === '/Sakai Code Synced Data:triage '), 'bundled triage skill should remain reachable');
 		});
 
 		test('does not strip real (non-synced) plugin prefixes when a synced bundle is present', async () => {
@@ -1246,7 +1246,7 @@ suite('CopilotSlashCommandCompletionProvider', () => {
 			// strip must not apply to it. It is dropped only via the exact match.
 			const provider = createProvider(
 				[{ name: 'my-plugin:my-skill', description: 'Runtime skill', kind: 'skill', allowDuringAgentExecution: true }],
-				[syncedPlugin('VS Code Synced Data', [skill('update-pr')]), plugin('my-plugin', [skill('my-skill')])],
+				[syncedPlugin('Sakai Code Synced Data', [skill('update-pr')]), plugin('my-plugin', [skill('my-skill')])],
 			);
 			const items = await run(provider, '/');
 			assert.deepStrictEqual(runtimeOnly(items), []);

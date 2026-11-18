@@ -88,7 +88,7 @@ export interface ILocalModelProvider extends IDisposable {
 	setUp(familyId: string, consent: ILocalModelConsent, token: CancellationToken): Promise<void>;
 	/** Channel-local update of an installed family. */
 	update(familyId: string, consent: ILocalModelConsent | undefined, token: CancellationToken): Promise<void>;
-	/** Remove VS Code-owned versions; drains first when the family is active. */
+	/** Remove Sakai Code-owned versions; drains first when the family is active. */
 	remove(familyId: string): Promise<void>;
 	/** Cancel an operation immediately, keeping partial files for resume. Never queued. */
 	cancel(operationId: string): void;

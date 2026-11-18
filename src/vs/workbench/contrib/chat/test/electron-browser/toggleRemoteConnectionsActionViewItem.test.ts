@@ -205,7 +205,7 @@ suite('RemoteConnectionsActionViewItem', () => {
 		const quickInput = new TestQuickInputService();
 		instantiation.stub(IQuickInputService, quickInput);
 		instantiation.stub(IAgentHostService, new class extends mock<IAgentHostService>() {
-			override async getMissionControlEnvironmentName() { return 'Test Machine (VS Code Insiders)'; }
+			override async getMissionControlEnvironmentName() { return 'Test Machine (Sakai Code Insiders)'; }
 		}());
 		instantiation.stub(IProductService, new class extends mock<IProductService>() {
 			override readonly quality = options.quality;
@@ -256,8 +256,8 @@ suite('RemoteConnectionsActionViewItem', () => {
 		openMenu();
 		assert.deepStrictEqual(menuItems(), [
 			{ label: 'Off', detail: undefined, badge: undefined, role: 'menuitemcheckbox' },
-			{ label: 'Dev Tunnels', detail: 'Access workspaces and agents on this machine from VS Code or vscode.dev/agents.', badge: undefined, role: 'menuitemcheckbox' },
-			{ label: 'GitHub Environments', detail: 'Access agents on this machine from VS Code, vscode.dev/agents, GitHub apps, or github.com/copilot.', badge: 'Preview', role: 'menuitemcheckbox' },
+			{ label: 'Dev Tunnels', detail: 'Access workspaces and agents on this machine from Sakai Code or vscode.dev/agents.', badge: undefined, role: 'menuitemcheckbox' },
+			{ label: 'GitHub Environments', detail: 'Access agents on this machine from Sakai Code, vscode.dev/agents, GitHub apps, or github.com/copilot.', badge: 'Preview', role: 'menuitemcheckbox' },
 		]);
 	});
 
@@ -659,8 +659,8 @@ suite('RemoteConnectionsActionViewItem', () => {
 			enabled: listOptions()?.footerText,
 		}, {
 			minWidth: 300, maxWidth: 320, wrap: true,
-			disabled: 'Will be shared as: Test Machine (VS Code Insiders)',
-			enabled: 'Registered as GitHub environment: Test Machine (VS Code Insiders)',
+			disabled: 'Will be shared as: Test Machine (Sakai Code Insiders)',
+			enabled: 'Registered as GitHub environment: Test Machine (Sakai Code Insiders)',
 		});
 	});
 
@@ -683,7 +683,7 @@ suite('RemoteConnectionsActionViewItem', () => {
 			footer: listOptions()?.footerText,
 			state: sharing.state.get(),
 		}, {
-			title: 'Rename Remote Environment', value: 'Test Machine (VS Code Insiders)',
+			title: 'Rename Remote Environment', value: 'Test Machine (Sakai Code Insiders)',
 			empty: 'Enter an environment name without control characters.',
 			control: 'Enter an environment name without control characters.',
 			valid: undefined,
@@ -797,7 +797,7 @@ suite('ToggleRemoteConnectionsActionViewItem', () => {
 			_usesMissionControl: () => true,
 			getAriaLabel: () => 'Allow Remote Connections via GitHub environment',
 		}) as { _getHoverContent(): string };
-		assert.strictEqual(viewItem._getHoverContent(), 'Allow Remote Connections via GitHub environment\n\nAccess agents on this machine from VS Code, vscode.dev/agents, GitHub apps, or github.com/copilot.');
+		assert.strictEqual(viewItem._getHoverContent(), 'Allow Remote Connections via GitHub environment\n\nAccess agents on this machine from Sakai Code, vscode.dev/agents, GitHub apps, or github.com/copilot.');
 	});
 
 	function backendConfiguration(backend: AgentHostRemoteConnectionsBackend = 'devTunnel') {

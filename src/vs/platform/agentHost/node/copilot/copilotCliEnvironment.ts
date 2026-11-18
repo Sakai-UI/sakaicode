@@ -9,7 +9,7 @@ import { DEFAULT_COPILOT_EXECUTION_SUBAGENT_MODEL, DEFAULT_COPILOT_SKILL_CHAR_BU
 import { DynamicAutoTiersFeatureFlag } from '../../common/autoModeTiers.js';
 
 const HYDRAFUSION_ENV_KEYS = new Set(['HYDRAFUSION', 'HYDRAFUSION_ROLLOUT', 'HYDRAFUSION_PLAN_V2', 'HYDRAFUSION_STICKY_ROOT']);
-/** Copilot CLI runtime flags that would make it declare on-device models to Auto and start its own `llama-server`; VS Code serves them itself, so they are forced off. */
+/** Copilot CLI runtime flags that would make it declare on-device models to Auto and start its own `llama-server`; Sakai Code serves them itself, so they are forced off. */
 const RUNTIME_LOCAL_MODEL_FLAG_KEYS = ['AUTO_LOCAL_ROUTING', 'WINML_LOCAL_MODELS'] as const;
 /** An environment declaration of on-device Auto models the Copilot CLI runtime reads; never inherited. */
 const RUNTIME_LOCAL_MODELS_ENV_KEY = 'COPILOT_LOCAL_MODELS';
@@ -69,7 +69,7 @@ export function createCopilotCliEnvironment(environment: NodeJS.ProcessEnv = pro
 	if (searchSubagentModel) {
 		env['SEARCH_SUBAGENT_MODEL'] = searchSubagentModel;
 	}
-	// Supply VS Code's defaults through ExP, so runtime assignments can override
+	// Supply Sakai Code's defaults through ExP, so runtime assignments can override
 	// either setting. Do not inherit the direct model override, which bypasses ExP.
 	env['COPILOT_EXP_COPILOT_CLI_EXECUTION_SUBAGENT'] = String(executionSubagent.enabled);
 	const executionSubagentModel = executionSubagent.model.trim();

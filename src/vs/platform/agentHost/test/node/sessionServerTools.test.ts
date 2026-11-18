@@ -65,7 +65,7 @@ suite('SessionServerTools', () => {
 	const model: IAgentModelInfo = { provider: 'copilot', id: 'gpt-4o', name: 'GPT-4o', supportsVision: false };
 
 	/** Defaults to read; tests that care about unread clear the `IsRead` bit. */
-	/** A session's recorded default chat: the default-shaped chat VS Code mints. */
+	/** A session's recorded default chat: the default-shaped chat Sakai Code mints. */
 	const recordedDefaultChat = (session: string) => buildDefaultChatUri(session);
 
 	function sessionMeta(id: string, status: SessionStatus, dir: URI): IAgentSessionMetadata {

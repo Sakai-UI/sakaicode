@@ -1354,7 +1354,7 @@ suite('localModel shim provider (§5.11, §5.12, §5.8.1)', () => {
 		const runtime = new FakeRuntime();
 		runtime.architectureSupport.set('qwen9', 'unsupported');
 		const harness = createHarness({ runtime, models: [mai, EXAMPLE] });
-		// The interrupted download was VS Code's own: the version is recorded as owned, its partial and identity sidecar are there.
+		// The interrupted download was Sakai Code's own: the version is recorded as owned, its partial and identity sidecar are there.
 		const versionDir = await new LocalModelStore({ copilotHome: harness.persistent.home }).beginVersion('azureml', 'MAI-Code-1.1-Flash', '1', mai.profile.capiId);
 		const primary = mai.resolved.files.find(file => file.relativePath === 'model.gguf')!;
 		const partial = path.join(versionDir, 'model.gguf.vscode.partial');
@@ -2043,7 +2043,7 @@ suite('localModel shim provider (§5.11, §5.12, §5.8.1)', () => {
 		});
 	});
 
-	test('model files VS Code recorded identical to a production build, in another registry folder, are used as that build without a download; unrecorded files there are neither listed nor touched', async () => {
+	test('model files Sakai Code recorded identical to a production build, in another registry folder, are used as that build without a download; unrecorded files there are neither listed nor touched', async () => {
 		const persistent = createPersistent();
 		const writeElsewhere = async (model: ITestModel, promotedTo: object | undefined) => {
 			const familyDir = path.join(persistent.home, 'azureml-models', 'example-registry', model.profile.assetName);

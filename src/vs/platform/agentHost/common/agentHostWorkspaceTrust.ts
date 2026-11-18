@@ -33,7 +33,7 @@ export function isAgentHostWorkspaceTrusted(resource: URI, trust: IAgentHostWork
 	});
 }
 
-/** Resolves persisted trust roots; VS Code-created worktrees inherit the trust of their repository when the session has it. */
+/** Resolves persisted trust roots; Sakai Code-created worktrees inherit the trust of their repository when the session has it. */
 export async function resolveAgentHostSessionTrustFolders(
 	state: SessionState,
 	workspaceTrustService: IWorkspaceTrustManagementService,
@@ -61,7 +61,7 @@ export async function resolveAgentHostSessionTrustFolders(
 			return undefined;
 		}
 	}
-	// A VS Code-created worktree inherits the trust of its repository: the session's project when
+	// A Sakai Code-created worktree inherits the trust of its repository: the session's project when
 	// the session is isolated in a worktree, and any repository folder of the session, whose chats
 	// may have worktrees of their own.
 	const repositoryRoots: URI[] = folders.filter(folder => !folders!.some(other => isWorktreeUnderRepository(folder, other)));

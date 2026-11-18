@@ -140,7 +140,7 @@ export function chatSubtree(stateManager: AgentHostStateManager, session: Protoc
  * (see {@link isChatMovable}). It is recomputed, from in-memory state only, on registration, when a chat changes owner
  * or role, when moving chats is enabled or disabled, and when an input of its session changes: archiving, workspace
  * markers, folders, config (Agent Merge), workspace changes and their quarantine, recorded worktrees and catalog parking.
- * Also keeps each session's VS Code-only `vscode.movable` flag (Block 4): the session can move under another session
+ * Also keeps each session's Sakai Code-only `vscode.movable` flag (Block 4): the session can move under another session
  * while moving chats is enabled and its default chat is its only chat (with that chat's subagents).
  */
 export class AgentHostChatMovability extends Disposable {

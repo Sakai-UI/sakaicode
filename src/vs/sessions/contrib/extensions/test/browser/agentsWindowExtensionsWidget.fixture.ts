@@ -35,8 +35,8 @@ const fixtureExtensions: readonly IFixtureExtension[] = [
 	{ name: 'one-dark', displayName: 'One Dark Pro', publisher: 'binaryify', description: 'Atom\'s iconic One Dark theme for Sakai Code', supported: true, enablementState: EnablementState.EnabledGlobally },
 	{ name: 'material-icons', displayName: 'Material Icon Theme', publisher: 'Philipp Kief', description: 'Material Design Icons for Sakai Code', supported: true, enablementState: EnablementState.DisabledWorkspace },
 	{ name: 'python', displayName: 'Python', publisher: 'Microsoft', description: 'Python language support with extension access points for IntelliSense, debugging, and more.', supported: false, enablementState: EnablementState.EnabledWorkspace, runtimeState: { action: ExtensionRuntimeActionType.RestartExtensions, reason: 'Please restart extensions to enable this extension.' }, suggested: true },
-	{ name: 'eslint', displayName: 'ESLint', publisher: 'Microsoft', description: 'Integrates ESLint JavaScript into VS Code.', supported: false, enablementState: EnablementState.DisabledWorkspace },
-	{ name: 'gitlens', displayName: 'GitLens — Git supercharged', publisher: 'GitKraken', description: 'Supercharge Git within VS Code — Visualize code authorship at a glance via Git blame annotations and CodeLens.', supported: false, enablementState: EnablementState.DisabledWorkspace, suggested: true },
+	{ name: 'eslint', displayName: 'ESLint', publisher: 'Microsoft', description: 'Integrates ESLint JavaScript into Sakai Code.', supported: false, enablementState: EnablementState.DisabledWorkspace },
+	{ name: 'gitlens', displayName: 'GitLens — Git supercharged', publisher: 'GitKraken', description: 'Supercharge Git within Sakai Code — Visualize code authorship at a glance via Git blame annotations and CodeLens.', supported: false, enablementState: EnablementState.DisabledWorkspace, suggested: true },
 	{ name: 'prettier', displayName: 'Prettier - Code formatter', publisher: 'Prettier', description: 'Code formatter using prettier', supported: false, enablementState: EnablementState.DisabledGlobally },
 ];
 

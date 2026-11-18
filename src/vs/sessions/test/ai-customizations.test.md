@@ -41,13 +41,13 @@ In the treatment, Automations and Customizations are the first rows in the Sessi
 9. Open a resource or repository. It opens externally; browsing alone never installs or enables anything. Use **Import > New Agent/Skill/Instructions/Prompt** and verify the Customizations editor closes before the creation flow opens in Chat. Switch between Local and Copilot: Discover remains usable, but GitHub Feed appears only for Copilot while existing registries remain in both.
 10. Disable AI features. Discover is hidden and does not make catalog or image requests. Unrelated setup or entitlement changes must preserve the search, loaded pages, and scroll position.
 11. Check narrow editor widths, dark/light themes, and high-contrast focus/borders. Move the editor to an auxiliary window and verify layout responds to resizing there.
-12. In Copilot, install an SDK Skill result. Confirm the provider inventory becomes authoritative immediately, survives a window reload, and supplies repair and uninstall actions without a VS Code installation record. Its catalog icon may enrich the row while observed; after restart, the provider receipt remains installed with a fallback type icon if catalog metadata is unavailable.
-13. Cancel SDK sign-in or installation, disable the GitHub Feed, or switch harness/session while an SDK operation is pending. No Retry state or partial VS Code-owned installation appears, and a late provider response cannot update the new context.
+12. In Copilot, install an SDK Skill result. Confirm the provider inventory becomes authoritative immediately, survives a window reload, and supplies repair and uninstall actions without a Sakai Code installation record. Its catalog icon may enrich the row while observed; after restart, the provider receipt remains installed with a fallback type icon if catalog metadata is unavailable.
+13. Cancel SDK sign-in or installation, disable the GitHub Feed, or switch harness/session while an SDK operation is pending. No Retry state or partial Sakai Code-owned installation appears, and a late provider response cannot update the new context.
 14. Verify direct SDK Plugin candidates remain hidden until exact-revision SDK installation is supported. Configured Plugin marketplace entries remain available through their existing trust and managed-marketplace flow.
 15. In Copilot, install an actionable SDK MCP result and verify install, inventory, repair, and uninstall route through the provider. Local must not expose or install the same direct SDK result. MCP Gallery entries in either harness continue through the existing validated registry and MCP policy flow.
 16. Check that installation errors allow retry without losing search results. Cancellations do not announce success, and resources without validated installation provenance explain why installation is unavailable. Cursor-format plugins must not appear in browse or search, even when the first native page contains only Cursor plugins or they precede supported entries in a configured Plugin marketplace.
 17. With Marketplace visibility unset or false, verify the original Overview cards and migration guidance appear instead of Discover. The legacy MCP and Plugin Available sections retain their configured content. No Discover catalog or installation work starts. Former settings `chat.agentFinder.enabled`, `chat.customizations.unifiedMarketplace.enabled`, `chat.customizations.marketplace.sources.agentFinderPublicFeed.enabled`, and `chat.customizations.marketplace.sources.publicGitHubFeed.enabled` must not enable a source.
-18. Enable Marketplace visibility and verify Discover replaces Overview. Disable Marketplace visibility during a query or installation: catalog requests and workbench-owned operations must be cancelled, the home button returns to Overview, and both legacy Available sections return without stale Discover results. Re-enabling either setting must not revive cancelled work. SDK provider inventory and existing registry owners retain their authoritative state without a parallel VS Code installation record.
+18. Enable Marketplace visibility and verify Discover replaces Overview. Disable Marketplace visibility during a query or installation: catalog requests and workbench-owned operations must be cancelled, the home button returns to Overview, and both legacy Available sections return without stale Discover results. Re-enabling either setting must not revive cancelled work. SDK provider inventory and existing registry owners retain their authoritative state without a parallel Sakai Code installation record.
 19. With an additional test source and an independent enablement setting, verify each window requests only its enabled sources. A disabled source must not be initialized or queried, even when another source is active. Disabling one source resets discovery, does not cancel another source's install, and does not clear that other source's installation records. Installation and repair from disabled or unknown sources remain unavailable.
 20. Have the sources return overlapping identifiers, multiple versions, and different continuation tokens. All distinct source/identifier/version entries remain visible, each continuation goes only to its owning source, exhausted sources stop querying, and installation state/actions do not collide. Continuation after a source-set change requires a new search.
 21. Supply independently ranked test sources and search. Each combined page contains at most 24 entries in descending relevance order, including across automatically loaded page boundaries. Short native pages are backfilled, undisplayed entries are retained, and a failed or cancelled continuation can be retried without losing entries. Unscored entries rank as zero; adapter-assigned priority breaks equal relevance scores. Queryless browsing places higher-priority custom entries before defaults, interleaves equal-priority entries round-robin, preserves each feed's native order and rotation across page boundaries, and fills remaining slots when one feed exhausts. Scores and priority are internal ordering signals, not displayed quality or trust ratings.
@@ -72,7 +72,7 @@ In the treatment, Automations and Customizations are the first rows in the Sessi
 #### Actions and Expected Results
 
 1. Search Discover for a Copilot connector. It appears as an MCP resource with GitHub Copilot provenance and offers **Connect**. Connecting explicitly requests any missing Connector permission.
-2. Connect the connector and finish browser authorization. The action remains pending until the connected catalog confirms success; **Cancel**, experiment disablement, and hidden AI features stop polling without announcing success. Restart VS Code and confirm the account-scoped installation record first remains checking, then restores the connector under `@installed` after connection status is known. Remove it from an authoritative current catalog and verify the recorded connector remains visible as disconnected with an unavailable-reconnect explanation; restore it as disconnected and verify **Reconnect** reconnects it. Switching accounts hides the record, switching back restores it, and explicit disconnect removes it. Disconnecting a connector already known absent, or receiving HTTP 404 while disconnecting it, also removes the stale local record.
+2. Connect the connector and finish browser authorization. The action remains pending until the connected catalog confirms success; **Cancel**, experiment disablement, and hidden AI features stop polling without announcing success. Restart Sakai Code and confirm the account-scoped installation record first remains checking, then restores the connector under `@installed` after connection status is known. Remove it from an authoritative current catalog and verify the recorded connector remains visible as disconnected with an unavailable-reconnect explanation; restore it as disconnected and verify **Reconnect** reconnects it. Switching accounts hides the record, switching back restores it, and explicit disconnect removes it. Disconnecting a connector already known absent, or receiving HTTP 404 while disconnecting it, also removes the stale local record.
 3. Open MCP Servers. Only connected connector MCP servers appear under Installed; disconnected and otherwise available connectors remain exclusively in Discover. Each connected Connector row exposes its Connector lifecycle actions rather than a local MCP enablement toggle.
 4. Open a connected Connector MCP row. Its detail shows status, metadata, contained MCP servers, external information, and connection lifecycle actions instead of a raw editable MCP configuration.
 5. Start a Copilot chat before connecting a connector and verify its tool is unavailable. Connect the connector while that chat remains open; without creating a new chat, the next turn can use the connector tool. Repeat while a turn is active: the active turn finishes against its original tool set and the following turn sees the connector. Disconnect it and verify the same open chat no longer exposes the tool on its next turn.
@@ -218,7 +218,7 @@ This tests the transition from the empty state to having an active workspace sel
 3. Select a name `<name>` when the quickpick appears and confirm
 4. Verify the file opens in the embedded editor
 5. Verify the file path shown in the editor header is `~/.copilot/instructions/<name>.instructions.md`
-6. Confirm the path is NOT the VS Code profile folder (e.g., NOT `~/.vscode-oss-sessions-dev/User/...`)
+6. Confirm the path is NOT the Sakai Code profile folder (e.g., NOT `~/.vscode-oss-sessions-dev/User/...`)
 7. Press the back button to return to the list
 8. Observe the new instruction appears in the "User" group
 9. Observe the sidebar badge count reflects the new user instruction
@@ -227,7 +227,7 @@ This tests the transition from the empty state to having an active workspace sel
 
 #### Expected Results
 
-- User file is created under `~/.copilot/instructions/` (not the VS Code profile folder)
+- User file is created under `~/.copilot/instructions/` (not the Sakai Code profile folder)
 - The file appears in the "User" group in the list
 - Sidebar badge count includes the new user file
 - Debug report confirms the user creation target is `~/.copilot/instructions`
@@ -235,7 +235,7 @@ This tests the transition from the empty state to having an active workspace sel
 #### Notes
 
 - This validates that `AgenticPromptsService.getSourceFolders()` correctly redirects user creation to `~/.copilot/`
-- The VS Code profile folder should never be used for user creation in sessions
+- The Sakai Code profile folder should never be used for user creation in sessions
 
 ---
 
@@ -300,7 +300,7 @@ This tests the transition from the empty state to having an active workspace sel
 5. Skip the workspace. Its rows are hidden and its items are excluded from the sidebar count, but **Include Workspace** remains reachable. Including it restores the rows without changing files.
 6. Change profile destinations. The picker offers only profile file destinations; workspace destinations stay unchanged. MCP destinations remain fixed at the workspace root `.mcp.json`.
 7. Complete a migration, then return to Migrations. Expand its activity entry and verify the source and actual destination paths. Only successful writes appear, including when another item fails.
-8. Close and reopen the editor and restart VS Code. Activity remains local to the profile and initiating workspace. Switching workspaces does not show another workspace's activity.
+8. Close and reopen the editor and restart Sakai Code. Activity remains local to the profile and initiating workspace. Switching workspaces does not show another workspace's activity.
 9. Dismiss an activity entry. Its record disappears; migrated files remain untouched.
 10. Navigate with Tab and Shift+Tab, expand activity with Enter or Space, and open Accessibility Help and Accessible View. Focus returns to the invoking control on dismissal.
 11. Verify dark, light, high-contrast, and narrow layouts. No Chat Participants, agent verification, issue creation, or optional multi-root controls are present.

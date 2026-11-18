@@ -20,7 +20,7 @@ import { NodeProcessRunner, type IProcessRunner, type IProcessRunResult } from '
 import { parseListDevicesOutput, type ILlamaDevice } from './servingProfile.js';
 
 /*
- * llama.cpp runtime. VS Code never downloads, installs or redistributes llama.cpp: it runs only the qualified
+ * llama.cpp runtime. Sakai Code never downloads, installs or redistributes llama.cpp: it runs only the qualified
  * `llama-server` named in `chat.copilot.localModel.llamaServerPath` (a machine setting, so a workspace can't set it).
  */
 
@@ -160,12 +160,12 @@ export function classifyLlamaProbeFailure(result: IProcessRunResult, platform: N
 /** The fixes of errors a user-provided llama.cpp build resolves: Get llama.cpp, Open Settings, then Retry. */
 export const LLAMA_CPP_DIRECTIONS_ACTIONS: readonly LocalModelErrorAction[] = ['getLlamaCpp', 'openSettings', 'retry'];
 
-/** The setting's name as Settings shows it, with its id: where to point VS Code at a `llama-server`. */
+/** The setting's name as Settings shows it, with its id: where to point Sakai Code at a `llama-server`. */
 function serverPathSettingLabel(): string {
 	return localize('localModel.llamaServerPathSetting', "Chat \u203a Copilot \u203a Local Model: Llama Server Path ({0})", LocalModelLlamaServerPathSettingId);
 }
 
-/** `runtimeNotFound`: a model is loaded but no `llama-server` is set, so the error says how to get one and where to point VS Code at it. */
+/** `runtimeNotFound`: a model is loaded but no `llama-server` is set, so the error says how to get one and where to point Sakai Code at it. */
 export function createLlamaRuntimeMissingError(displayName: string): ILocalModelErrorV1 {
 	return {
 		code: 'runtimeNotFound',
@@ -185,7 +185,7 @@ export function createLlamaRuntimeError(failure: ILlamaProbeFailure, details: { 
 			actions.push('openSettings');
 			break;
 		case 'runtimeTooOld':
-			message = localize('localModel.runtimeTooOld', "The llama-server at {0} is missing features VS Code needs ({1}). Install a newer llama.cpp build, then set {2} to its llama-server and select Retry.", details.path ?? '', (details.missingFlags ?? []).join(', '), serverPathSettingLabel());
+			message = localize('localModel.runtimeTooOld', "The llama-server at {0} is missing features Sakai Code needs ({1}). Install a newer llama.cpp build, then set {2} to its llama-server and select Retry.", details.path ?? '', (details.missingFlags ?? []).join(', '), serverPathSettingLabel());
 			actions.push(...LLAMA_CPP_DIRECTIONS_ACTIONS);
 			break;
 		case 'runtimeLibraryMissing':
@@ -255,7 +255,7 @@ export function llamaArchitectureFirstBuild(architecture: string | undefined): n
 	return name !== undefined && Object.prototype.hasOwnProperty.call(LLAMA_ARCHITECTURE_FIRST_BUILDS, name) ? LLAMA_ARCHITECTURE_FIRST_BUILDS[name] : undefined;
 }
 
-/** `runtimeUnsupportedModel`: the llama.cpp can't load the model's architecture; says how to get a build that can and where to point VS Code at it. */
+/** `runtimeUnsupportedModel`: the llama.cpp can't load the model's architecture; says how to get a build that can and where to point Sakai Code at it. */
 export function createRuntimeUnsupportedModelError(version: string | undefined, displayName: string, architecture?: string): ILocalModelErrorV1 {
 	const firstBuild = llamaArchitectureFirstBuild(architecture);
 	const setting = serverPathSettingLabel();
@@ -381,7 +381,7 @@ export interface ILlamaCppRuntimeOptions {
 	readonly runner?: IProcessRunner;
 	readonly platform?: NodeJS.Platform;
 	readonly env?: Readonly<Record<string, string | undefined>>;
-	/** Probe working directory root (a VS Code temp directory, never a workspace). */
+	/** Probe working directory root (a Sakai Code temp directory, never a workspace). */
 	readonly tempDir?: string;
 	/** The real path, size, modification time and libraries of a path, `undefined` unless it is an existing regular file; injectable. */
 	readonly resolveFile?: (path: string) => Promise<LlamaServerFile | undefined>;
@@ -399,7 +399,7 @@ export interface ILlamaResolveOptions {
 	readonly signal?: AbortSignal;
 }
 
-/** Qualifies and probes the `llama-server` of the setting. VS Code never installs or upgrades it. */
+/** Qualifies and probes the `llama-server` of the setting. Sakai Code never installs or upgrades it. */
 export class LlamaCppRuntime {
 
 	private readonly _runner: IProcessRunner;

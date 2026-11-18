@@ -88,7 +88,7 @@ suite('AgentHostSteeringMessageHandoff', () => {
 		});
 	}));
 
-	test('does not buffer the normal atomic VS Code host handoff', () => {
+	test('does not buffer the normal atomic Sakai Code host handoff', () => {
 		const h = setupHandoff();
 		h.addPending();
 		h.start('next', message, 'steer');

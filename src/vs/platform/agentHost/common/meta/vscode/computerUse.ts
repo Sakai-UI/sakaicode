@@ -28,7 +28,7 @@ import {
 import { ChatInputAnswerState, ChatInputAnswerValueKind, ChatInputResponseKind, type ChatInputAnswer, type ChatInputRequest } from '../../state/protocol/channels-chat/state.js';
 
 /*
- * Validating readers for the VS Code Computer Use extension values: every field is checked, unknown keys are ignored,
+ * Validating readers for the Sakai Code Computer Use extension values: every field is checked, unknown keys are ignored,
  * malformed optional parts and entries without identity are dropped, and lists are bounded.
  */
 

@@ -112,7 +112,7 @@ suite('AgentHostDownloadProgress', () => {
 		controller.handleProgress({ channel: 'ahp-root://root', ...withAgentHostDebugLogsProgress({ progressToken: 'export', progress: 10, total: 100, message: 'Compressing logs' }) });
 		assert.deepStrictEqual(progressService.opened, []);
 	});
-	test('host messages, tokens and non-VS Code channel URIs never determine telemetry identity', () => {
+	test('host messages, tokens and non-Sakai Code channel URIs never determine telemetry identity', () => {
 		const { controller, progressService } = create();
 		controller.handleProgress({ channel: 'custom-host:/root', progressToken: '/private/download', progress: 0, message: 'private title' });
 		controller.handleProgress({ channel: 'custom-host:/root', progressToken: '/private/download', progress: 1, message: 'changed private title' });

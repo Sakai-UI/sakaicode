@@ -210,9 +210,9 @@ export const enum McpServerCustomizationMigrationFailureReason {
 	UnsupportedVariable = 'unsupportedVariable',
 	/** An input's default cannot be written to the destination, or a `pickString` default is not one of its options. */
 	UnsupportedInputDefault = 'unsupportedInputDefault',
-	/** The server uses enterprise-managed OAuth, which relies on a VS Code setting that the destination does not have. */
+	/** The server uses enterprise-managed OAuth, which relies on a Sakai Code setting that the destination does not have. */
 	EnterpriseManagedOAuth = 'enterpriseManagedOAuth',
-	/** VS Code stores a client secret for the server's OAuth client, which the destination cannot use. */
+	/** Sakai Code stores a client secret for the server's OAuth client, which the destination cannot use. */
 	OAuthClientSecret = 'oauthClientSecret',
 	/** The source entry or file no longer matches what was validated for migration. */
 	SourceChanged = 'sourceChanged',
@@ -251,7 +251,7 @@ export interface IMcpServerCustomizationMigrationResult {
 	readonly failures: readonly IMcpServerCustomizationMigrationFailure[];
 }
 
-/** A legacy VS Code plugin marketplace that can move to provider-owned settings. */
+/** A legacy Sakai Code plugin marketplace that can move to provider-owned settings. */
 export interface IPluginMarketplaceCustomizationMigrationCandidate {
 	readonly type: CustomizationMigrationType.PluginMarketplaces;
 	readonly storage: PromptsStorage.user;

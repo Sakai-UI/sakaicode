@@ -1,6 +1,6 @@
 ---
 name: migrate-customizations
-description: Guide a safe, reversible migration of VS Code agent customizations when launched from the Agent Customizations Migrations page with VS Code-generated migration context.
+description: Guide a safe, reversible migration of Sakai Code agent customizations when launched from the Agent Customizations Migrations page with Sakai Code-generated migration context.
 argument-hint: Launch from Agent Customizations > Migrations > Migrate with Agent
 user-invocable: true
 disable-model-invocation: true
@@ -12,7 +12,7 @@ Guide the user through migrating the inventory included in the invoking prompt. 
 
 ## Required Migration Context
 
-Before doing anything else, verify that the invoking prompt includes all of the following VS Code-generated values:
+Before doing anything else, verify that the invoking prompt includes all of the following Sakai Code-generated values:
 
 - Selected harness
 - Migration telemetry flow
@@ -25,7 +25,7 @@ Read [migration techniques](./references/migration-techniques.md) before proposi
 
 ## Safety Contract
 
-1. VS Code created and verified a private recovery bundle before starting this workflow. Do not search for, inspect, modify, move, or replace its manifest or backups.
+1. Sakai Code created and verified a private recovery bundle before starting this workflow. Do not search for, inspect, modify, move, or replace its manifest or backups.
 2. The recovery bundle restores original sources only. It does not remove or revert destination files created or changed during migration.
 3. Call `report_customization_migration` exactly once using the privacy-safe aggregate schema described in Finish. This internal tool is available only in the migration chat and does not require filesystem access.
 4. Approval to migrate a group authorizes destination writes only; it does not authorize deleting source files, removing source MCP entries, or clearing location settings. Preserve sources by default. After the destination is validated, ask separately for explicit approval for each kind of cleanup. If runtime validation is not possible, explain what was and was not verified, keep the source, and ask whether to defer cleanup.
@@ -53,7 +53,7 @@ If workspace customizations are selected, ask whether the user wants a pull requ
 Classify the supplied inventory by its reported category and scope, then handle applicable items in this order:
 
 1. prompt files that should become skills;
-2. VS Code profile user-data agents, instructions, and skills;
+2. Sakai Code profile user-data agents, instructions, and skills;
 3. MCP servers;
 4. workspace or user customizations at locations defined by settings `chat.agentSkillsLocations`, `chat.instructionsFilesLocations`, and `chat.agentFilesLocations`.
 
@@ -77,8 +77,8 @@ Validate that each skill has valid frontmatter, a meaningful description, and a 
 
 ### 4. Migrate User Data
 
-Explain that Agent Host doesn't read the VS Code profile user data folder. It only reads the harness's user folders. Copy selected agents, instructions, and skills to a compatible listed destination without silently changing their contents.
-Keep user-scope items in user scope. Explain that approval to copy does not authorize deleting the VS Code source or changing sync/location settings; ask for those separately after validation.
+Explain that Agent Host doesn't read the Sakai Code profile user data folder. It only reads the harness's user folders. Copy selected agents, instructions, and skills to a compatible listed destination without silently changing their contents.
+Keep user-scope items in user scope. Explain that approval to copy does not authorize deleting the Sakai Code source or changing sync/location settings; ask for those separately after validation.
 
 ### 5. Migrate MCP Servers
 
@@ -90,7 +90,7 @@ Approval for this group authorizes destination writes only. After successful des
 
 ### 6. Customizations at Custom Locations
 
-Files in custom locations defined by `chat.agentSkillsLocations`, `chat.instructionsFilesLocations`, and `chat.agentFilesLocations` can continue to work when the selected harness is connected to VS Code. Moving them to a harness-reported standard location may improve portability or consistency, but is not automatically required for compatibility. Explain this trade-off before asking whether to migrate.
+Files in custom locations defined by `chat.agentSkillsLocations`, `chat.instructionsFilesLocations`, and `chat.agentFilesLocations` can continue to work when the selected harness is connected to Sakai Code. Moving them to a harness-reported standard location may improve portability or consistency, but is not automatically required for compatibility. Explain this trade-off before asking whether to migrate.
 
 Handle only items reported as `configuredLocations` and not already handled in another group. Do not re-offer files the user explicitly skipped. Treat moving a file, deleting its old copy, and clearing or changing the location setting as separate actions; obtain explicit approval for each cleanup action after validating the destination.
 
@@ -122,9 +122,9 @@ Aggregate results by:
 - customization type: `agent`, `instructions`, `skill`, or `mcpServer`;
 - outcome: `migrated`, `skipped`, or `failed`.
 
-The total reported for each category, scope, and customization type must not exceed the inventory supplied by VS Code. The tool input must never include names, paths, contents, configuration values, error messages, or other user data.
+The total reported for each category, scope, and customization type must not exceed the inventory supplied by Sakai Code. The tool input must never include names, paths, contents, configuration values, error messages, or other user data.
 
-Do not print this payload in the chat response and do not write it to a file. If the tool call fails, explain the failure and retry once with a corrected payload. Do not claim that VS Code recorded the outcome unless the tool succeeds. Do not call the tool when no migration telemetry flow was supplied.
+Do not print this payload in the chat response and do not write it to a file. If the tool call fails, explain the failure and retry once with a corrected payload. Do not claim that Sakai Code recorded the outcome unless the tool succeeds. Do not call the tool when no migration telemetry flow was supplied.
 
 If the user stops the workflow, set `cancelled` to `true`, record completed work with its actual outcome, mark the remaining inventory as `skipped`, and still call the tool before the final cancellation summary.
 
@@ -134,7 +134,7 @@ Summarize:
 - created, modified, deleted, and retained files;
 - validation performed;
 - cleanup still pending;
-- recovery bundle, noting that VS Code can restore original sources but does not revert destination files;
+- recovery bundle, noting that Sakai Code can restore original sources but does not revert destination files;
 - pull request URL when one was requested.
 
 Keep the recovery bundle until the user confirms the migrated customizations work.

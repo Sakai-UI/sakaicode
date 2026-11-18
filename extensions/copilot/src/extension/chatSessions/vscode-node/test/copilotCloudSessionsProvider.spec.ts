@@ -282,7 +282,7 @@ describe('cloud session visibility', () => {
 		}).toEqual({ visible: ['boundary', 'newer'], expiresAt: now });
 	});
 
-	it('always shows sessions started or adopted from VS Code and hides external ones under none', () => {
+	it('always shows sessions started or adopted from Sakai Code and hides external ones under none', () => {
 		const sessions = [session('owned-old', now - 365 * day), session('external', now)];
 		expect(filterCloudSessions(sessions, visibility('none', ownedTasks('owned-old')), logService, now))
 			.toEqual({ sessions: [sessions[0]], expiresAt: Infinity });
@@ -301,7 +301,7 @@ describe('cloud session visibility', () => {
 			.toEqual(['first', 'tied-a', 'owned']);
 	});
 
-	it('hides external sessions superseded by the two most recent sessions started from VS Code under recent', () => {
+	it('hides external sessions superseded by the two most recent sessions started from Sakai Code under recent', () => {
 		const sessions = [session('newest-owned', now), session('second-owned', now - 2 * day), session('superseded', now - 3 * day), session('recent', now - day)];
 		const isExternal = ownedTasks('newest-owned', 'second-owned');
 		const cutoff = getRecentInternalActivityCutoff(sessions, isExternal);
@@ -316,7 +316,7 @@ describe('cloud session visibility', () => {
 		});
 	});
 
-	it('records tasks started or adopted from VS Code and evicts the least recently recorded ones', async () => {
+	it('records tasks started or adopted from Sakai Code and evicts the least recently recorded ones', async () => {
 		const ownership = new CloudTaskOwnership(new MockExtensionContext().globalState, 2);
 		const results = [
 			await ownership.record('oldest', 1),
@@ -1653,7 +1653,7 @@ describe('TaskApiBackend', () => {
 		]);
 	});
 
-	it('fetchSessionList shows only cloud coding agent tasks and excludes local-client tasks (CLI / VS Code / JetBrains)', async () => {
+	it('fetchSessionList shows only cloud coding agent tasks and excludes local-client tasks (CLI / Sakai Code / JetBrains)', async () => {
 		const repoTasks = [
 			{ id: 'cloud-dev', state: 'idle', created_at: '2026-03-27T00:00:00Z', creator: { id: 4242 }, agent_collaborators: [{ slug: 'copilot-developer' }] },
 			{ id: 'cloud-swe', state: 'idle', created_at: '2026-03-27T00:00:00Z', creator: { id: 4242 }, agent_collaborators: [{ slug: 'copilot-swe-agent' }] },

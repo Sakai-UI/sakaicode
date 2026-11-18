@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-//! Embeds a Windows version resource in `copilot.exe`. VS Code setup compares its file version with the published
+//! Embeds a Windows version resource in `copilot.exe`. Sakai Code setup compares its file version with the published
 //! shim's and replaces the shim only when they differ, because signing makes every build's bytes different. Bump the
 //! package version whenever the shim changes.
 //!

@@ -1,6 +1,6 @@
 # Pre-1.133 Permission-Policy Migration
 
-This is a temporary compatibility path for existing permission policies introduced before VS Code 1.133.0. The migration remains in progress.
+This is a temporary compatibility path for existing permission policies introduced before Sakai Code 1.133.0. The migration remains in progress.
 
 Do not use this path for new controls.
 
@@ -9,7 +9,7 @@ Do not use this path for new controls.
 There are two related but distinct bounded migrations:
 
 - **Legacy permission policy translation** reads only an exact enterprise `policyValue` and maps the old policy to its runtime equivalent.
-- **Legacy VS Code setting translation** contributes equivalent restrictions through the declarative Agent Host bridge. Approval settings translate only enterprise `policyValue`; personal user/application approval preferences remain overridable by Allow All and are not an administrator enforcement boundary. The network-domain composite retains global-layer precedence (policy, user, then application) and registered defaults. See the [bridge contract](./sdk-runtime-policy.md#vs-code-legacy-setting-bridge).
+- **Legacy Sakai Code setting translation** contributes equivalent restrictions through the declarative Agent Host bridge. Approval settings translate only enterprise `policyValue`; personal user/application approval preferences remain overridable by Allow All and are not an administrator enforcement boundary. The network-domain composite retains global-layer precedence (policy, user, then application) and registered defaults. See the [bridge contract](./sdk-runtime-policy.md#vs-code-legacy-setting-bridge).
 
 Neither path is open to newly designed settings or controls. Put new runtime-owned controls directly in the shared managed-settings schema and SDK contract. The legacy-setting bridge is unconditional; its former staged-adoption gate has been retired.
 

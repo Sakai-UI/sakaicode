@@ -56,7 +56,7 @@ suite('Agent session GitHub references', () => {
 		assert.deepStrictEqual([undefined, null, {}, [], 'invalid'].map(value => readAgentHeadBranchPullRequest({ _meta: { 'copilot.githubReferences': value } })), Array(5).fill(undefined));
 	});
 
-	test('VS Code folder metadata takes precedence, including an empty map', () => {
+	test('Sakai Code folder metadata takes precedence, including an empty map', () => {
 		assert.strictEqual(readAgentHeadBranchPullRequest({ _meta: { [SESSION_META_GITHUB_DATA_KEY]: {}, 'copilot.githubReferences': [reference] } }), undefined);
 	});
 

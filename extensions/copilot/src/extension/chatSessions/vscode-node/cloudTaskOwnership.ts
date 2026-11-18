@@ -30,7 +30,7 @@ export class CloudTaskOwnership {
 	}
 
 	/**
-	 * Records that the task was started or adopted from VS Code.
+	 * Records that the task was started or adopted from Sakai Code.
 	 * @returns whether the task was external before this call.
 	 */
 	async record(taskId: string, now = Date.now(), application?: string): Promise<boolean> {

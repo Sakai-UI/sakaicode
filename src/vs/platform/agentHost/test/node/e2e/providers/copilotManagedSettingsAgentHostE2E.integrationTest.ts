@@ -378,7 +378,7 @@ suite('Agent Host E2E — Copilot customization lockdown', function () {
 		return {
 			workspace,
 			plugin: toCustomization(pluginDirectory, 'Lockdown Plugin'),
-			// Mirrors the standalone bundle VS Code publishes for user and workspace customizations.
+			// Mirrors the standalone bundle Sakai Code publishes for user and workspace customizations.
 			standalone: toCustomization(standaloneDirectory, 'Standalone Customizations', {
 				...toClientPluginStandaloneMeta(),
 				...toClientPluginMcpDefaultCwdsMeta({ 'lockdown-standalone-server': null }),

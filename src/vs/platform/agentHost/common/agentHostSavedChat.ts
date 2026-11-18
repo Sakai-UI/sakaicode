@@ -48,7 +48,7 @@ export interface IAgentHostSavedChatContinuationResult {
 	readonly archived: boolean;
 }
 
-/** URI strings on the VS Code extension protocol, with protocol-native turns and draft. */
+/** URI strings on the Sakai Code extension protocol, with protocol-native turns and draft. */
 export interface IAgentHostSavedChatDto extends Omit<IAgentHostSavedChat, 'session' | 'chat' | 'workspace' | 'availability'> {
 	readonly session: string;
 	readonly chat: string;

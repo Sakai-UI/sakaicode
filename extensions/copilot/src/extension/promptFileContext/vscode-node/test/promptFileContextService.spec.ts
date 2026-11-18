@@ -31,7 +31,7 @@ suite('PromptFileContextContribution', () => {
 		], ['vscode', 'github-copilot', undefined, undefined]);
 	});
 
-	test('provides VS Code-specific agent context', () => {
+	test('provides Sakai Code-specific agent context', () => {
 		const context = getAgentFileContext('vscode', models, modelIds);
 		const values = context.map(item => 'value' in item ? item.value : '').join('\n');
 

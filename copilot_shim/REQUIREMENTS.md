@@ -18,7 +18,7 @@ The executable name is:
 - `copilot` on macOS and Linux.
 - `copilot.exe` on Windows.
 
-VS Code ships the shim in a `copilot-shim` folder inside the `bin` folder that
+Sakai Code ships the shim in a `copilot-shim` folder inside the `bin` folder that
 contains the `code` command, in both client and server builds (see
 [Product integration](#product-integration)).
 
@@ -26,7 +26,7 @@ contains the `code` command, in both client and server builds (see
 
 The shim is invoked from a terminal. It finds and launches a real
 GitHub Copilot CLI already available through `PATH`, while preventing recursion
-through itself or the legacy VS Code shims.
+through itself or the legacy Sakai Code shims.
 
 When no usable CLI is available, the shim offers interactive installation on
 supported installer targets. It then repeats discovery before launching. Other
@@ -46,9 +46,9 @@ The implementation includes:
 - Argument, terminal I/O, and exit-status forwarding.
 - The `--vscode-shim` option namespace, including the setup commands that the
   Windows installer runs.
-- Builds for the complete VS Code CLI target matrix, inside the VS Code CLI
+- Builds for the complete Sakai Code CLI target matrix, inside the Sakai Code CLI
   build jobs.
-- Placement in VS Code client and server builds, which sign it.
+- Placement in Sakai Code client and server builds, which sign it.
 
 ## Product integration
 
@@ -133,11 +133,11 @@ contribution is applied.
 
 ### Ownership
 
-VS Code owns only the shim, the launcher that gets Copilot CLI onto the device.
+Sakai Code owns only the shim, the launcher that gets Copilot CLI onto the device.
 Everything else belongs to Copilot CLI and the method that installed it: the
 CLI's files, its `PATH` entry, its updates, its uninstallation, and its data.
 The shim installs Copilot CLI only when there is none, never updates it, and
-uninstalling VS Code never removes it or its data (`~/.copilot`).
+uninstalling Sakai Code never removes it or its data (`~/.copilot`).
 
 ### `copilot` on PATH in Linux DEB/RPM packages
 
@@ -146,8 +146,8 @@ Stable and Insiders packages expose their existing `bin/copilot-shim/copilot` th
 The shared link is not an ordinary package payload file or an RPM `%ghost` entry. Each edition owns its nested shim, while the [shared lifecycle helper](../resources/linux/copilot-link.sh) guards changes to the shared command:
 
 - With no command entry, installation creates a link to its own usable shim.
-- Only links whose literal targets are `/usr/share/code/bin/copilot-shim/copilot` or `/usr/share/code-insiders/bin/copilot-shim/copilot` are recognized as VS Code-owned. An installation or upgrade takes over either recognized link, including a dangling one. The last processed installation/upgrade wins, not necessarily the newest shim version.
-- Foreign executables, directories, unknown links, and relative or indirect links remain unchanged, even when a relative or indirect link ultimately resolves to a VS Code shim.
+- Only links whose literal targets are `/usr/share/code/bin/copilot-shim/copilot` or `/usr/share/code-insiders/bin/copilot-shim/copilot` are recognized as Sakai Code-owned. An installation or upgrade takes over either recognized link, including a dangling one. The last processed installation/upgrade wins, not necessarily the newest shim version.
+- Foreign executables, directories, unknown links, and relative or indirect links remain unchanged, even when a relative or indirect link ultimately resolves to a Sakai Code shim.
 - Removing the owning edition repoints to the other edition's regular executable shim when available; otherwise it removes only its own link. Removing a non-owner leaves the entry alone. Old-version removal during an upgrade must not undo the new selection.
 - Inspection or mutation failures produce a warning without failing the editor package operation. A failed final removal may leave a broken recognized link; a later installation can repair it. This is not a successful-cleanup result.
 
@@ -167,13 +167,13 @@ This command ownership applies only to `code` and `code-insiders`, not OSS or Ex
 
 On macOS, the Shell Command action in the Command Palette offers a localized Yes/No choice to also install GitHub Copilot CLI, with Yes initially active:
 
-- **Yes** starts the packaged shim's [interactive install-only mode](#install) in a visible local transient terminal, then continues the existing code-command installation without waiting for that terminal. Each Yes starts an independent terminal. After that shim process succeeds, fails, or handles cancellation, the dedicated VS Code terminal uses its localized `waitOnExit` message, `Press any key to close this terminal.`, with standard product-message formatting; the Rust shim does not print this hint or wait for input.
+- **Yes** starts the packaged shim's [interactive install-only mode](#install) in a visible local transient terminal, then continues the existing code-command installation without waiting for that terminal. Each Yes starts an independent terminal. After that shim process succeeds, fails, or handles cancellation, the dedicated Sakai Code terminal uses its localized `waitOnExit` message, `Press any key to close this terminal.`, with standard product-message formatting; the Rust shim does not print this hint or wait for input.
 - **No** keeps the existing code-command flow.
 - Dismissing the picker cancels both flows.
 
 Startup failures are shown explicitly but still continue the code-command installation; its success dialog confirms only that command, not Copilot CLI completion.
 
-The Copilot choice is offered only while the effective `chat.copilotCliCommand.enabled` setting allows it and Copilot is not hidden; otherwise the original code-only title and flow remain. The action does not create a VS Code-owned `/usr/local/bin/copilot` link. Copilot's installer owns PATH/profile changes; see [post-install behavior](./SHIM_POST_INSTALL.md#macos-workbench-install-only-flow).
+The Copilot choice is offered only while the effective `chat.copilotCliCommand.enabled` setting allows it and Copilot is not hidden; otherwise the original code-only title and flow remain. The action does not create a Sakai Code-owned `/usr/local/bin/copilot` link. Copilot's installer owns PATH/profile changes; see [post-install behavior](./SHIM_POST_INSTALL.md#macos-workbench-install-only-flow).
 
 ### `copilot` on PATH on Windows
 
@@ -223,7 +223,7 @@ the shim never makes an install or update fail:
 Each copy and rename is retried up to 11 times, waiting `attempt² × 50` ms after
 each failure, to ride out transient locks such as antivirus scans.
 
-Uninstalling VS Code deletes `bin`, including the shim folder. A shim that a
+Uninstalling Sakai Code deletes `bin`, including the shim folder. A shim that a
 Copilot session is still running, and any `old_*` copies it holds, stay behind
 until they're deleted manually.
 
@@ -237,7 +237,7 @@ only run files with a `PATHEXT` extension, and the Windows shim never launches
 an extensionless `copilot`.
 
 - In WSL, detected through `WSL_DISTRO_NAME` or a Microsoft kernel release, the
-  launcher runs the Linux shim of the VS Code Server installed in the
+  launcher runs the Linux shim of the Sakai Code Server installed in the
   distribution, as the `code` launcher uses the server for `code`. It prefers
   the server for its own commit, in one of these layouts:
   - Remote - WSL: `<server data>/bin/<commit>`;
@@ -251,7 +251,7 @@ an extensionless `copilot`.
   any installed server, including those in the `~/.vscode*` folders of other
   qualities, because every shim version works the same way. It doesn't
   download or install a server. Without one, it explains that opening a folder
-  from WSL in VS Code installs it, and exits with `127`.
+  from WSL in Sakai Code installs it, and exits with `127`.
 - Before running the shim, the launcher removes from `PATH` every folder whose
   `copilot` is such a launcher, recognized by the `vscode-copilot-launcher`
   marker in its first 512 bytes. It reads only those bytes, so a Copilot CLI
@@ -273,7 +273,7 @@ started.
 
 The implementation does not:
 
-- register a VS Code terminal profile.
+- register a Sakai Code terminal profile.
 - replace `CopilotCLITerminalLinkProvider`.
 - modify the existing `cli/` Cargo package.
 - add the shim to `PATH` outside integrated terminals on macOS.
@@ -292,7 +292,7 @@ One invocation follows this sequence:
    without the rest of this flow; `clear` and `verbose` modifiers are consumed.
 2. Resolve and identify the running shim executable.
 3. Discover eligible Copilot CLI candidates from the current `PATH`.
-4. Reject the running shim, other Rust-shim copies, and legacy VS Code shims.
+4. Reject the running shim, other Rust-shim copies, and legacy Sakai Code shims.
 5. Select the first eligible candidate whose interpreter is available, using
    the deterministic platform rules in this document. Selection MUST NOT run
    any candidate.
@@ -317,7 +317,7 @@ version, and it runs PowerShell only to find a host for a `.ps1` candidate.
 
 ### `--vscode-shim` options
 
-VS Code passes options to the shim through a reserved prefix, so the shim never
+Sakai Code passes options to the shim through a reserved prefix, so the shim never
 consumes an argument meant for the Copilot CLI:
 
 ```text
@@ -585,7 +585,7 @@ Tests MUST cover:
 - a broken symlink; and
 - a rejected shim followed by a valid later candidate.
 
-## Legacy VS Code shim exclusion
+## Legacy Sakai Code shim exclusion
 
 Legacy detection is content-based. File extension or parent-directory name
 alone MUST NOT classify a candidate as legacy.
@@ -614,7 +614,7 @@ A candidate is legacy only when every marker in one applicable row is present.
 | Windows batch/cmd wrapper | Starts with `@echo off`; contains `powershell`; contains `-ExecutionPolicy Bypass`; contains `-File`; references `copilot.ps1` or `copilotCLIShim.ps1`. |
 | Windows Git Bash wrapper | Starts with `#!/bin/sh`; contains `exec`; references `copilot.bat`; contains `"$@"`. |
 
-The current VS Code integration generates `.ps1` and `.bat`, not `.cmd`.
+The current Sakai Code integration generates `.ps1` and `.bat`, not `.cmd`.
 A `.cmd` candidate is checked only to cover historical or renamed copies.
 
 Legitimate npm-generated `copilot.cmd` and `copilot.ps1` wrappers MUST remain
@@ -855,9 +855,9 @@ On macOS only the Bash command executing the script receives a PATH with every p
 
 Leave the parent environment, downloader commands, Homebrew, Windows MSI, host probes, and final CLI environment unchanged on both platforms. Do not add the predicted installation directory to the script's child PATH.
 
-On Linux a visible shim may cause the script to skip its profile prompt. The shim must still find a successfully installed real CLI through the official-install-directory fallback, immediately and on subsequent invocations. Uninstalling VS Code can remove this route while leaving the real CLI installed; that CLI may then need its own PATH entry. A custom prefix must remain discoverable through PATH or the applicable fallback environment on later invocations.
+On Linux a visible shim may cause the script to skip its profile prompt. The shim must still find a successfully installed real CLI through the official-install-directory fallback, immediately and on subsequent invocations. Uninstalling Sakai Code can remove this route while leaving the real CLI installed; that CLI may then need its own PATH entry. A custom prefix must remain discoverable through PATH or the applicable fallback environment on later invocations.
 
-When the script does offer a profile update, it selects the profile from SHELL and existing configuration (for example `.profile`, `.bash_profile`, `.zprofile`, or fish configuration). Neither Rust nor VS Code duplicates this prompt or edits/sources profiles itself. The directory persisted on consent is the real CLI's installation directory, not extension global storage.
+When the script does offer a profile update, it selects the profile from SHELL and existing configuration (for example `.profile`, `.bash_profile`, `.zprofile`, or fish configuration). Neither Rust nor Sakai Code duplicates this prompt or edits/sources profiles itself. The directory persisted on consent is the real CLI's installation directory, not extension global storage.
 
 Profile updates affect future shells that read that profile. They do not
 change the running terminal's or shim's PATH. Declining the profile edit does
@@ -942,7 +942,7 @@ Shim output on stderr is either a message or a diagnostic:
 - A **message** explains why `copilot` stopped without running the Copilot
   CLI, in one line, and is always printed. Every outcome above that ends the
   command with a nonzero exit prints one, except a malformed `--vscode-shim`
-  option: only VS Code passes those options, and VS Code setup reads the
+  option: only Sakai Code passes those options, and Sakai Code setup reads the
   result files instead.
 - A **diagnostic** is detail for troubleshooting, printed only in verbose mode:
   discovery errors, skipped candidates and interpreters, PowerShell probes,
@@ -953,12 +953,12 @@ own output are neither, and are always visible.
 
 ## Enterprise policy
 
-The VS Code policy `CopilotCliCommand` controls the core setting `chat.copilotCliCommand.enabled`. The native shim discovers an eligible installed CLI, including its supported installation-directory fallback, before evaluating installation policy. When the policy is disabled:
+The Sakai Code policy `CopilotCliCommand` controls the core setting `chat.copilotCliCommand.enabled`. The native shim discovers an eligible installed CLI, including its supported installation-directory fallback, before evaluating installation policy. When the policy is disabled:
 
 - an already-installed eligible CLI still launches; when no CLI is available, the shim prints a message naming the policy and exits with `10` without offering installation;
 - `probe` reports `policy=disabled` and skips its network check, and `install`
   reports the `policy` status;
-- VS Code setup on Windows doesn't show its Copilot CLI page, doesn't publish
+- Sakai Code setup on Windows doesn't show its Copilot CLI page, doesn't publish
   the shim, and removes the `PATH` entry it added;
 - the Linux DEB/RPM scripts don't create `/usr/bin/copilot` and remove a link
   to either edition's shim (see [`copilot` on PATH in Linux DEB/RPM packages](#copilot-on-path-in-linux-debrpm-packages)); and
@@ -969,15 +969,15 @@ On Windows the shim reads the policy from the registry: a `REG_DWORD`
 `CopilotCliCommand` value of `0` under
 `SOFTWARE\Policies\Microsoft\<quality key>` disables it. Quality keys are
 `VSCode`, `VSCodeInsiders`, `VSCodeExploration`, and `CodeOSS`. For each
-quality, the `HKLM` value takes precedence over the `HKCU` value, as in VS Code.
+quality, the `HKLM` value takes precedence over the `HKCU` value, as in Sakai Code.
 A disabled policy in any quality wins, because the shim of any installed quality
-can be the one on `PATH`; VS Code setup applies the same rule.
+can be the one on `PATH`; Sakai Code setup applies the same rule.
 
 On Linux the native shim reads `/etc/vscode/policy.json`. Only an object member named `CopilotCliCommand` with the JSON boolean value `false` disables installation. Missing or unreadable files, invalid JSON, non-object roots, missing members, `true`, and other value types are non-disabling. The reader is used on each fresh invocation that needs an installation decision, with no cache or production policy-path override. The setup `probe`, `install`, and `policy` commands consume the same result.
 
-The Linux shim doesn't read an ordinary per-user VS Code setting. The DEB/RPM scripts use its `policy` command to manage the system link; a link that predates the policy remains until the next upgrade or reconfiguration, and the shim then still refuses installation. The Copilot extension still controls integrated-terminal exposure through the setting.
+The Linux shim doesn't read an ordinary per-user Sakai Code setting. The DEB/RPM scripts use its `policy` command to manage the system link; a link that predates the policy remains until the next upgrade or reconfiguration, and the shim then still refuses installation. The Copilot extension still controls integrated-terminal exposure through the setting.
 
-On macOS the native shim reads the effective `CopilotCliCommand` preference with `CFPreferencesCopyAppValue` in the `com.microsoft.VSCode`, `com.microsoft.VSCodeInsiders`, `com.microsoft.VSCodeExploration`, and `com.visualstudio.code.oss` domains, which configuration profiles manage. Only a `CFBoolean` `false` disables installation; missing values and other types are non-disabling. As on Windows, a disabled policy in any quality wins. The reader matches VS Code's scalar policy semantics and doesn't require `CFPreferencesAppValueIsForced`. The Copilot extension also applies the policy through the effective setting for integrated terminals, and the macOS workbench Shell Command action applies that setting before advertising or invoking its install-only shim route; the shim enforces the policy again when that route runs.
+On macOS the native shim reads the effective `CopilotCliCommand` preference with `CFPreferencesCopyAppValue` in the `com.microsoft.VSCode`, `com.microsoft.VSCodeInsiders`, `com.microsoft.VSCodeExploration`, and `com.visualstudio.code.oss` domains, which configuration profiles manage. Only a `CFBoolean` `false` disables installation; missing values and other types are non-disabling. As on Windows, a disabled policy in any quality wins. The reader matches Sakai Code's scalar policy semantics and doesn't require `CFPreferencesAppValueIsForced`. The Copilot extension also applies the policy through the effective setting for integrated terminals, and the macOS workbench Shell Command action applies that setting before advertising or invoking its install-only shim route; the shim enforces the policy again when that route runs.
 
 `CopilotCliCommand` is the only local control over the shim and installation.
 It doesn't turn Copilot CLI itself on or off: that's a GitHub organization or
@@ -1079,7 +1079,7 @@ and doesn't read standard input. Callers treat any other exit code, including
 CI builds MUST use `--locked`.
 
 On Windows, `build.rs` embeds a version resource whose file and product
-versions are the package version. VS Code setup replaces a published shim only
+versions are the package version. Sakai Code setup replaces a published shim only
 when this version differs, so the package version MUST be bumped whenever the
 shim changes. It MUST be `major.minor.patch` without a pre-release or build
 suffix, which a file version can't carry; `build.rs` rejects one. `build.rs`
@@ -1096,7 +1096,7 @@ added by the package.
 
 ## Build target matrix
 
-The shim must match the complete current VS Code CLI target matrix.
+The shim must match the complete current Sakai Code CLI target matrix.
 
 | Product | Rust target | Archive |
 |---|---|---|
@@ -1125,7 +1125,7 @@ The shim must match the complete current VS Code CLI target matrix.
 ## Build pipeline architecture
 
 The shim MUST NOT be added as another binary inside the existing `cli/` crate
-or CLI artifact. It is built by the existing VS Code CLI jobs
+or CLI artifact. It is built by the existing Sakai Code CLI jobs
 (`product-build-<os>-cli.yml`), after the CLI:
 
 - `copilot-shim-compile.yml` builds and stages one target. It reuses the CLI
@@ -1175,7 +1175,7 @@ published to the symbol service but MUST NOT be included in the archive.
 
 ## Signing and notarization
 
-The shim is signed with the build that contains it, like the VS Code CLI:
+The shim is signed with the build that contains it, like the Sakai Code CLI:
 
 - Windows: the ESRP `sign-windows` pass of `codesign.ts` over the client and
   server builds; the setup packages are built from the signed client.

@@ -91,7 +91,7 @@ jobs:
             condition: and(succeeded(), ne(variables['CLIENT_ARCHIVE_PUBLISHED'], 'true'))
             displayName: Publish client archive
             sbomBuildDropPath: $(Build.ArtifactStagingDirectory)/VSCode-darwin-$(VSCODE_ARCH)
-            sbomPackageName: "VS Code macOS $(VSCODE_ARCH)"
+            sbomPackageName: "Sakai Code macOS $(VSCODE_ARCH)"
             sbomPackageVersion: $(Build.SourceVersion)
           - output: pipelineArtifact
             targetPath: $(Build.ArtifactStagingDirectory)/out/vscode_server_darwin_$(VSCODE_ARCH)_archive/vscode-server-darwin-$(VSCODE_ARCH).zip
@@ -99,7 +99,7 @@ jobs:
             condition: and(succeeded(), ne(variables['SERVER_ARCHIVE_PUBLISHED'], 'true'))
             displayName: Publish server archive
             sbomBuildDropPath: $(Agent.BuildDirectory)/vscode-server-darwin-$(VSCODE_ARCH)
-            sbomPackageName: "VS Code macOS $(VSCODE_ARCH) Server"
+            sbomPackageName: "Sakai Code macOS $(VSCODE_ARCH) Server"
             sbomPackageVersion: $(Build.SourceVersion)
           - output: pipelineArtifact
             targetPath: $(Build.ArtifactStagingDirectory)/out/vscode_web_darwin_$(VSCODE_ARCH)_archive/vscode-server-darwin-$(VSCODE_ARCH)-web.zip
@@ -107,7 +107,7 @@ jobs:
             condition: and(succeeded(), ne(variables['WEB_ARCHIVE_PUBLISHED'], 'true'))
             displayName: Publish web server archive
             sbomBuildDropPath: $(Agent.BuildDirectory)/vscode-server-darwin-$(VSCODE_ARCH)-web
-            sbomPackageName: "VS Code macOS $(VSCODE_ARCH) Web"
+            sbomPackageName: "Sakai Code macOS $(VSCODE_ARCH) Web"
             sbomPackageVersion: $(Build.SourceVersion)
           - output: pipelineArtifact
             targetPath: $(Build.ArtifactStagingDirectory)/out/vscode_client_darwin_$(VSCODE_ARCH)_dmg/VSCode-darwin-$(VSCODE_ARCH).dmg
@@ -115,7 +115,7 @@ jobs:
             condition: and(succeeded(), ne(variables['CLIENT_DMG_PUBLISHED'], 'true'))
             displayName: Publish client DMG
             sbomBuildDropPath: $(Build.ArtifactStagingDirectory)/VSCode-darwin-$(VSCODE_ARCH)
-            sbomPackageName: "VS Code macOS $(VSCODE_ARCH)"
+            sbomPackageName: "Sakai Code macOS $(VSCODE_ARCH)"
             sbomPackageVersion: $(Build.SourceVersion)
       steps:
         - template: ./steps/product-build-darwin-setup.yml@self

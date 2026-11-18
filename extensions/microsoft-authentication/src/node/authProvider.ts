@@ -20,10 +20,10 @@ import { Config } from '../common/config';
 import { isSupportedClient } from '../common/env';
 
 /**
- * A session option only the workbench can set: VS Code strips every `_workbench` option from
+ * A session option only the workbench can set: Sakai Code strips every `_workbench` option from
  * extension requests before they reach a provider. When it is set, silent tokens are returned for
  * the work or school accounts the native broker knows about, including accounts the user has not
- * yet allowed VS Code to use. The workbench uses it to decide which sign-in options to offer
+ * yet allowed Sakai Code to use. The workbench uses it to decide which sign-in options to offer
  * without asking the user first. Must match `INCLUDE_UNAPPROVED_ACCOUNTS_OPTION` in
  * `chatSetupMicrosoftProbe.ts`.
  */

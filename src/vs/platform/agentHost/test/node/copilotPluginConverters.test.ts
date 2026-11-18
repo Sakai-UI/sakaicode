@@ -911,7 +911,7 @@ suite('copilotPluginConverters', () => {
 			}
 		});
 
-		test('onPostToolUse returns VS Code\'s own result change without plugin hooks', async () => {
+		test('onPostToolUse returns Sakai Code\'s own result change without plugin hooks', async () => {
 			const modifiedResult = { textResultForLlm: 'ok\npath: /images/image.png', resultType: 'success' as const };
 			const hooks = toSdkHooks([], { onPreToolUse: async () => { }, onPostToolUse: async () => ({ modifiedResult }) });
 			const toolResult = { textResultForLlm: 'ok', resultType: 'success' as const };
@@ -921,7 +921,7 @@ suite('copilotPluginConverters', () => {
 			assert.deepStrictEqual(result, { modifiedResult });
 		});
 
-		test('onPostToolUse shows plugin hooks the result VS Code changed and keeps both outputs', async () => {
+		test('onPostToolUse shows plugin hooks the result Sakai Code changed and keeps both outputs', async () => {
 			// Answers with the result text it received, so the test sees what the plugin hook saw.
 			const dir = fileURLToPath(new URL('.', import.meta.url)).replace(/[\\/]$/, '');
 			const filePath = `${dir}/vscode-test-hook-echo-result-${Date.now()}.js`;
@@ -930,13 +930,13 @@ suite('copilotPluginConverters', () => {
 				const modifiedResult = { textResultForLlm: 'ok\npath: /images/image.png', resultType: 'success' as const };
 				const hooks = toSdkHooks([makeHookGroup('PostToolUse', `node ${filePath}`)], {
 					onPreToolUse: async () => { },
-					onPostToolUse: async () => ({ modifiedResult, additionalContext: 'from VS Code' }),
+					onPostToolUse: async () => ({ modifiedResult, additionalContext: 'from Sakai Code' }),
 				});
 				const toolResult = { textResultForLlm: 'ok', resultType: 'success' as const };
 
 				const result = await hooks.onPostToolUse!({ toolName: 'image_generation', toolArgs: {}, toolResult, timestamp: new Date(0), workingDirectory: '/', sessionId: 'test' }, { sessionId: 'test' });
 
-				assert.deepStrictEqual(result, { modifiedResult, additionalContext: 'from VS Code\n\nsaw: ok\npath: /images/image.png' });
+				assert.deepStrictEqual(result, { modifiedResult, additionalContext: 'from Sakai Code\n\nsaw: ok\npath: /images/image.png' });
 			} finally {
 				try { unlinkSync(filePath); } catch { /* ignore */ }
 			}

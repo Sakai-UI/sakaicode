@@ -220,8 +220,8 @@ type AgentHostInvocationFailedClassification = {
 	hasUserSelectedModel: { classification: 'SystemMetaData'; purpose: 'PerformanceAndHealth'; isMeasurement: true; comment: 'Whether the workbench request carried a selected language model identifier.' };
 	errorName: { classification: 'CallstackOrException'; purpose: 'PerformanceAndHealth'; comment: 'The name of the exception.' };
 	errorCode: { classification: 'CallstackOrException'; purpose: 'PerformanceAndHealth'; comment: 'The exception or protocol error code, when available.' };
-	msg: { classification: 'CallstackOrException'; purpose: 'PerformanceAndHealth'; comment: 'The error message. VS Code telemetry scrubs file paths and likely secrets before transmission.' };
-	callstack: { classification: 'CallstackOrException'; purpose: 'PerformanceAndHealth'; comment: 'The error stack. VS Code telemetry scrubs file paths and likely secrets before transmission.' };
+	msg: { classification: 'CallstackOrException'; purpose: 'PerformanceAndHealth'; comment: 'The error message. Sakai Code telemetry scrubs file paths and likely secrets before transmission.' };
+	callstack: { classification: 'CallstackOrException'; purpose: 'PerformanceAndHealth'; comment: 'The error stack. Sakai Code telemetry scrubs file paths and likely secrets before transmission.' };
 	owner: 'roblourens';
 	comment: 'Captures errors that prevent an agent host request from reaching a terminal host turn.';
 };
@@ -2379,7 +2379,7 @@ export class AgentHostSessionHandler extends Disposable implements IChatSessionC
 		}
 		if (error.errorType === 'CodexThreadInUse') {
 			return {
-				message: localize('agentHost.codexThreadInUse', "{0} Then send your message again in VS Code. Your message has not been sent.", codexWriterLockMessage()),
+				message: localize('agentHost.codexThreadInUse', "{0} Then send your message again in Sakai Code. Your message has not been sent.", codexWriterLockMessage()),
 				isExpectedError: true,
 			};
 		}
@@ -5863,7 +5863,7 @@ export class AgentHostSessionHandler extends Disposable implements IChatSessionC
 
 	// ---- Subagent child session observation ---------------------------------
 
-	/** The shaped subagent chat URI of a positively identified older VS Code host, otherwise `undefined`. */
+	/** The shaped subagent chat URI of a positively identified older Sakai Code host, otherwise `undefined`. */
 	private _getOlderHostSubagentChatUri(session: string, toolCallId: string): string | undefined {
 		return getOlderHostSubagentChatUri(session, toolCallId, this._config.connection.initializeResult.get(), this._getRootState());
 	}

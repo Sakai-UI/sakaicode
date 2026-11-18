@@ -255,7 +255,7 @@ suite('EmbeddedMcpServerDetail', () => {
 	});
 
 	test('says a server needs to be migrated manually in its compatibility card, or in the migration card when it is supported', () => {
-		const reason = 'The client secret is stored in VS Code.';
+		const reason = 'The client secret is stored in Sakai Code.';
 		const render = (compatibility: ICustomizationMcpServerCompatibility, manualReviewReason: string) => {
 			const { detail, input } = createDetail(undefined, [compatibility]);
 			const serverInput = { ...input, compatibilityId: compatibility.id };
@@ -366,7 +366,7 @@ suite('EmbeddedMcpServerDetail', () => {
 		});
 	});
 
-	test('keeps servers from VS Code mcp.json files read-only', async () => {
+	test('keeps servers from Sakai Code mcp.json files read-only', async () => {
 		const { detail, input, snapshot } = createDetail();
 		detail.setInput({ ...input, source: { uri: URI.file('/home/test/.vscode/mcp.json') }, config: { type: McpServerType.LOCAL, command: 'memory-server' } });
 		await timeout(0);

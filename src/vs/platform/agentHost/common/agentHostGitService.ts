@@ -421,7 +421,7 @@ export interface IAgentHostGitService {
 	/**
 	 * Creates a commit object from a tree (optionally chained to a parent)
 	 * and returns its OID. Does NOT update any ref. `useInternalIdentity`
-	 * avoids requiring user Git identity for VS Code-owned commits.
+	 * avoids requiring user Git identity for Sakai Code-owned commits.
 	 */
 	commitTree(repositoryRoot: URI, treeOid: string, parentOid: string | undefined, message: string, options?: { readonly useInternalIdentity?: boolean }): Promise<string | undefined>;
 

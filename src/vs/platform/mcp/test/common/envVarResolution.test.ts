@@ -10,7 +10,7 @@ import { EnvVarEnvironment, hasEnvVarReferences, IEnvVarResolverOptions, MAX_ENV
 /**
  * Ported from the Copilot runtime's `env_var_resolution/tests.rs` so the two
  * implementations stay in sync. Keep test names aligned with the originals.
- * The `options` suite covers VS Code-only restrictions.
+ * The `options` suite covers Sakai Code-only restrictions.
  */
 suite('MCP - envVarResolution', () => {
 	ensureNoDisposablesAreLeakedInTestSuite();
@@ -177,7 +177,7 @@ suite('MCP - envVarResolution', () => {
 		].map(input => [input, input] as const), { VALUE: 'resolved' });
 	});
 
-	test('VS Code variables are not environment-variable references', () => {
+	test('Sakai Code variables are not environment-variable references', () => {
 		expectAll([
 			['${env:X}', '${env:X}'],
 			['${input:x}', '${input:x}'],

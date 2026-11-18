@@ -598,7 +598,7 @@ suite('Agent Host Provider Integration — Copilot Customizations', function () 
 		const pluginUserInstructionFile = join(pluginDir, 'rules', 'bundled-user.instructions.md');
 		const pluginExtensionInstructionFile = join(pluginDir, 'rules', 'bundled-extension.instructions.md');
 		const pluginUri = URI.file(pluginDir).toString();
-		const configuredCustomizations = [{ uri: pluginUri, displayName: 'VS Code Synced Data' }];
+		const configuredCustomizations = [{ uri: pluginUri, displayName: 'Sakai Code Synced Data' }];
 
 		await Promise.all([
 			mkdir(workspaceAgentsDir, { recursive: true }),
@@ -615,7 +615,7 @@ suite('Agent Host Provider Integration — Copilot Customizations', function () 
 				'---',
 				'You are a workspace test agent.',
 			].join('\n')),
-			writeFile(pluginManifestFile, JSON.stringify({ name: 'VS Code Synced Data', description: 'Customization data synced from VS Code' }, undefined, 2)),
+			writeFile(pluginManifestFile, JSON.stringify({ name: 'Sakai Code Synced Data', description: 'Customization data synced from Sakai Code' }, undefined, 2)),
 			writeFile(pluginAgentFile, [
 				'---',
 				'name: Bundled User Agent',
@@ -701,7 +701,7 @@ suite('Agent Host Provider Integration — Copilot Customizations', function () 
 	 *
 	 * This test covers (2), which is the path #335500 is about. Production
 	 * explicitly passes its resolved `COPILOT_HOME` to the client so the runtime
-	 * and VS Code use the same home. Here both the installer client and
+	 * and Sakai Code use the same home. Here both the installer client and
 	 * `startRealServer({ homeDir })` use the same throwaway home. Installing
 	 * through `plugins.install` (rather than copying files into place) is
 	 * required: the runtime is registry-driven, so files alone are invisible.

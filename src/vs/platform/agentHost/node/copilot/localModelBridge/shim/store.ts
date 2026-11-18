@@ -19,11 +19,11 @@ import { computeContentId, deriveCapiId, isSha256Hex, isValidCapiId, type ICatal
  *     1-lmsrv.sock             server lock socket while held, or left behind by a holder that died (processLock.ts; macOS)
  *   <COPILOT_HOME>/azureml-models/<registry>/<asset-name>/
  *     1-lmdl.sock              download lock socket, likewise (macOS)
- *     .vscode-owner.json       VS Code's ownership record
- *     active.json              snapshot shape; written only if absent or VS Code-owned
+ *     .vscode-owner.json       Sakai Code's ownership record
+ *     active.json              snapshot shape; written only if absent or Sakai Code-owned
  *     <version>/               immutable once complete; manifest.json written last
  *
- * VS Code never deletes or overwrites files it did not write.
+ * Sakai Code never deletes or overwrites files it did not write.
  */
 
 export const AZURE_ML_MODELS_DIR_NAME = 'azureml-models';
@@ -68,14 +68,14 @@ export interface ILocalModelActiveRecord {
 	readonly descriptor: { readonly assetId: string; readonly registry: string; readonly name: string; readonly version: string; readonly primaryPath: string; readonly manifestPath: string; readonly capiId: string };
 }
 
-/** `.vscode-owner.json`: the versions VS Code wrote, oldest first. */
+/** `.vscode-owner.json`: the versions Sakai Code wrote, oldest first. */
 export interface ILocalModelOwnerRecord {
 	readonly writer: 'vscode';
 	readonly versions: readonly string[];
 	readonly writtenAt: string;
-	/** VS Code-private: the family's `capiId` (Auto id), so foreign readers don't need tags. */
+	/** Sakai Code-private: the family's `capiId` (Auto id), so foreign readers don't need tags. */
 	readonly capiId?: string;
-	/** VS Code-private: this family's content, in another registry's folder, is used as the named on-device registry version instead of downloading it; nothing is moved. */
+	/** Sakai Code-private: this family's content, in another registry's folder, is used as the named on-device registry version instead of downloading it; nothing is moved. */
 	readonly promotedTo?: { readonly registry: 'azureml'; readonly assetName: string; readonly version: string; readonly contentId: string };
 }
 
@@ -174,7 +174,7 @@ export function readManifest(value: unknown): ILocalModelManifest | undefined {
 	return containsCredential(manifest) ? undefined : manifest;
 }
 
-/** Validating reader for `active.json` (only the fields VS Code uses): the version is a safe identifier, the CAPI id (when kept) a valid one. Pure. */
+/** Validating reader for `active.json` (only the fields Sakai Code uses): the version is a safe identifier, the CAPI id (when kept) a valid one. Pure. */
 export function readActiveRecord(value: unknown): { readonly version: string; readonly primaryPath: string; readonly manifestPath: string; readonly capiId?: string } | undefined {
 	if (!isRecord(value) || !isSafeRegistryIdentifier(value.version) || typeof value.primaryPath !== 'string' || typeof value.manifestPath !== 'string'
 		|| containsCredential([value.primaryPath, value.manifestPath])) {
@@ -323,7 +323,7 @@ export interface ILocalModelInstalledVersion {
 	readonly contentId: string;
 	/** `capiId` from the owner record or a foreign `active.json`, else derived from the asset name. */
 	readonly capiId: string;
-	/** VS Code wrote this version. */
+	/** Sakai Code wrote this version. */
 	readonly owned: boolean;
 	/** A foreign install used read-only. */
 	readonly adopted: boolean;
@@ -410,11 +410,11 @@ export interface ICommitVersionInput extends Omit<IManifestInput, 'versionDir'> 
 	readonly displayName: string;
 	readonly capiId: string;
 	readonly autoCapable: boolean;
-	/** Point `active.json` at this version when allowed (absent or VS Code-owned). */
+	/** Point `active.json` at this version when allowed (absent or Sakai Code-owned). */
 	readonly activate: boolean;
 }
 
-/** Reads and writes the shared model layout: VS Code-owned versions, read-only adoption of validated foreign installs; only owned files are ever removed. */
+/** Reads and writes the shared model layout: Sakai Code-owned versions, read-only adoption of validated foreign installs; only owned files are ever removed. */
 export class LocalModelStore {
 
 	readonly rootDir: string;
@@ -444,7 +444,7 @@ export class LocalModelStore {
 		return readOwnerRecord(await readJson(path.join(this.familyDir(registry, assetName), OWNER_FILE_NAME)));
 	}
 
-	/** Records `version` as VS Code-owned before any file is written, so partial downloads are removable, then creates its directory. */
+	/** Records `version` as Sakai Code-owned before any file is written, so partial downloads are removable, then creates its directory. */
 	async beginVersion(registry: LocalModelRegistryName, assetName: string, version: string, capiId: string): Promise<string> {
 		const versionDir = this.versionDir(registry, assetName, version);
 		try {
@@ -469,7 +469,7 @@ export class LocalModelStore {
 		const versionDir = this.versionDir(input.registry, input.assetName, input.version);
 		const owner = await this.readOwner(input.registry, input.assetName);
 		if (!owner?.versions.includes(input.version)) {
-			throw new LocalModelStoreError('storage', 'Version was not begun by VS Code');
+			throw new LocalModelStoreError('storage', 'Version was not begun by Sakai Code');
 		}
 		if (![input.primaryFile, ...input.files.map(file => file.path)].every(name => resolveModelFilePath(versionDir, name))) {
 			throw new LocalModelStoreError('storage', 'Invalid file name');
@@ -530,7 +530,7 @@ export class LocalModelStore {
 	}
 
 	/**
-	 * Chooses the version to serve: the newest complete VS Code-owned version that may be listed, else a validated foreign
+	 * Chooses the version to serve: the newest complete Sakai Code-owned version that may be listed, else a validated foreign
 	 * install. Foreign hashes are verified separately by {@link verifyAdoptedVersion}.
 	 */
 	async selectServingVersion(registry: string, assetName: string): Promise<ILocalModelInstalledVersion | undefined> {
@@ -664,7 +664,7 @@ export class LocalModelStore {
 		return removed;
 	}
 
-	/** Remove: deletes owned versions and partial files, `active.json` if VS Code owns it, the owner record, then the empty family directory. `EBUSY`/`EPERM` -> `filesInUse`. */
+	/** Remove: deletes owned versions and partial files, `active.json` if Sakai Code owns it, the owner record, then the empty family directory. `EBUSY`/`EPERM` -> `filesInUse`. */
 	async removeFamily(registry: string, assetName: string): Promise<void> {
 		const familyDir = this.familyDir(registry, assetName);
 		const owner = await this.readOwner(registry, assetName);
@@ -698,7 +698,7 @@ export class LocalModelStore {
 		return checkDiskSpace(this.familyDir(registry, assetName), requiredDiskBytes(Math.max(0, peakDiskBytes - onDisk)), this._platform);
 	}
 
-	/** Bytes of a version already on disk that a download reuses or resumes: placed files and VS Code's `.vscode.partial` files. */
+	/** Bytes of a version already on disk that a download reuses or resumes: placed files and Sakai Code's `.vscode.partial` files. */
 	async bytesOnDisk(registry: LocalModelRegistryName, assetName: string, version: string): Promise<number> {
 		const versionDir = this.versionDir(registry, assetName, version);
 		let entries: fs.Dirent[];
@@ -718,7 +718,7 @@ export class LocalModelStore {
 		return total;
 	}
 
-	/** `undefined` for a version in another registry's folder unless VS Code recorded its content identical to a {@link PUBLIC_REGISTRY} version. */
+	/** `undefined` for a version in another registry's folder unless Sakai Code recorded its content identical to a {@link PUBLIC_REGISTRY} version. */
 	private _toInstalled(registry: string, assetName: string, version: string, familyDir: string, versionDir: string, manifestPath: string, manifest: ILocalModelManifest, capiId: string | undefined, owned: boolean, hashesVerified: boolean, promotedTo: ILocalModelOwnerRecord['promotedTo']): ILocalModelInstalledVersion | undefined {
 		const contentId = computeContentId(manifest.files.map(file => ({ path: file.path, sizeBytes: file.totalBytes, sha256: file.sha256 })));
 		const promoted = registry !== PUBLIC_REGISTRY && promotedTo?.contentId === contentId ? promotedTo : undefined;

@@ -38,7 +38,7 @@ describe('FeedbackCommandContribution issue routing', () => {
 		vi.clearAllMocks();
 	});
 
-	it('keeps the public VS Code repository as the primary target for VS Code team members', async () => {
+	it('keeps the public Sakai Code repository as the primary target for Sakai Code team members', async () => {
 		const contribution = new FeedbackCommandContribution(new TestAuthenticationService(true));
 		try {
 			const registration = vi.mocked(vscode.commands.registerCommand).mock.calls.find(([id]) => id === 'github.copilot.report');

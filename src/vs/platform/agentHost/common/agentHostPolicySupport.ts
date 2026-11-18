@@ -30,7 +30,7 @@ export interface IAgentHostPolicySupport {
  * Status is conservative across delivery channels. The Copilot runtime reads
  * Copilot managed settings (GitHub organization settings, `com.github.copilot`
  * or `GitHubCopilot` native MDM, and `managed-settings.json`) itself; it does
- * not see values delivered only through VS Code policy. A policy the runtime
+ * not see values delivered only through Sakai Code policy. A policy the runtime
  * enforces only when delivered through Copilot managed settings is `partial`.
  *
  * This inventory is not a runtime enforcement certification. Source-confirmed
@@ -69,9 +69,9 @@ export const agentHostPolicySupport: Readonly<Record<string, IAgentHostPolicySup
 	// #region MCP
 
 	// The workbench filters forwarded collections, but independent runtime discovery does not
-	// consult VS Code MCP access. #328241
+	// consult Sakai Code MCP access. #328241
 	ChatMCP: { status: 'partial' },
-	// Workbench server starts apply these restrictions, but VS Code-only values are not reverse-
+	// Workbench server starts apply these restrictions, but Sakai Code-only values are not reverse-
 	// forwarded to runtime discovery. Runtime-native managed-setting enforcement, including
 	// host-supplied servers and built-in exemptions, still needs execution verification. #328241
 	ChatAllowedMcpServers: { status: 'partial' },
@@ -93,18 +93,18 @@ export const agentHostPolicySupport: Readonly<Record<string, IAgentHostPolicySup
 	// Policy-disabled plugins are synchronized as a global customization decision, not an immutable
 	// policy floor: more specific session/workspace decisions can override it.
 	ChatEnabledPlugins: { status: 'partial' },
-	// Shared marketplace discovery and installation honor this setting. VS Code-only values do
+	// Shared marketplace discovery and installation honor this setting. Sakai Code-only values do
 	// not reach runtime-owned marketplace operations, whose enforcement needs separate verification.
 	// Extra marketplaces are additive.
 	ChatExtraMarketplaces: { status: 'partial' },
-	// The workbench filters synchronized customizations only for the boolean form, and the VS Code-only
+	// The workbench filters synchronized customizations only for the boolean form, and the Sakai Code-only
 	// value does not govern independent runtime discovery. Forwarded user and workspace skills and agents,
 	// and all forwarded MCP servers, bypass plugin delivery so runtime-native lockdown can apply to them;
 	// that runtime enforcement, and lockdown of standalone instructions, still need execution verification.
 	ChatStrictPluginOnlyCustomization: { status: 'partial' },
 	// Documented as Local-only; Agent Host enables runtime file hooks regardless.
 	ChatHooks: { status: 'notEnforced' },
-	// Shared prompt discovery filters hooks, but VS Code-only values do not govern runtime file
+	// Shared prompt discovery filters hooks, but Sakai Code-only values do not govern runtime file
 	// hooks. Runtime-native enforcement and its effect on SDK callbacks remain unverified here.
 	ChatAllowManagedHooksOnly: { status: 'partial' },
 
@@ -157,7 +157,7 @@ export const agentHostPolicySupport: Readonly<Record<string, IAgentHostPolicySup
 	// Authenticated runtime account attribution still needs runtime adoption and verification;
 	// direct runtime exports use their own identity controls rather than the host's filter.
 	CopilotOtelCaptureIdentity: { status: 'partial' },
-	// Missing from VS Code policy forwarding. Runtime-native telemetry policy does not establish
+	// Missing from Sakai Code policy forwarding. Runtime-native telemetry policy does not establish
 	// enforcement for the host's own telemetry pipeline; that coverage remains unverified here.
 	CopilotOtelHeaders: { status: 'partial' },
 	// Mirrored into the root config of every host.
@@ -172,7 +172,7 @@ export const agentHostPolicySupport: Readonly<Record<string, IAgentHostPolicySup
 	DictationEnabled: { status: 'enforced' },
 	DictationLLMCleanup: { status: 'enforced' },
 	DictationModel: { status: 'enforced' },
-	// Governs VS Code extensions, their updater and gallery, not SDK runtime extensions/plugins.
+	// Governs Sakai Code extensions, their updater and gallery, not SDK runtime extensions/plugins.
 	AllowedExtensions: { status: 'enforced' },
 	ExtensionsAutoUpdate: { status: 'enforced' },
 	ExtensionsAutoUpdateDelay: { status: 'enforced' },

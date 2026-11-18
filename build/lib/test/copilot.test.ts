@@ -403,7 +403,7 @@ suite('copilot shim launcher', () => {
 
 	/**
 	 * Lays out the launcher the way Windows setup publishes it, under a folder name with a space like
-	 * `Microsoft VS Code Insiders`, next to a `copilot.exe` stand-in.
+	 * `Microsoft Sakai Code Insiders`, next to a `copilot.exe` stand-in.
 	 */
 	function createLauncher(root: string, folder: string): ILauncherFixture {
 		const launcherDir = path.join(root, folder, 'bin', 'copilot-shim');
@@ -415,7 +415,7 @@ suite('copilot shim launcher', () => {
 	}
 
 	/**
-	 * Adds a copilot shim stand-in to a VS Code Server under the home folder, modified at the given time.
+	 * Adds a copilot shim stand-in to a Sakai Code Server under the home folder, modified at the given time.
 	 */
 	function addShim(fixture: ILauncherFixture, relativeServer: string, modified: number, mode = 0o755): void {
 		const shimDir = path.join(fixture.home, relativeServer, 'bin', 'copilot-shim');
@@ -449,9 +449,9 @@ suite('copilot shim launcher', () => {
 	});
 
 	for (const shell of unixShells) {
-		test(`${shell}: in WSL, runs the shim of the VS Code Server for this commit, or else the newest one`, () => {
+		test(`${shell}: in WSL, runs the shim of the Sakai Code Server for this commit, or else the newest one`, () => {
 			withFixture(root => {
-				const fixture = createLauncher(root, 'Microsoft VS Code Insiders');
+				const fixture = createLauncher(root, 'Microsoft Sakai Code Insiders');
 				const wsl = { WSL_DISTRO_NAME: 'Test' };
 				const select = (servers: [string, number, number?][], env: Record<string, string> = {}) => {
 					fs.rmSync(fixture.home, { recursive: true, force: true });
@@ -483,10 +483,10 @@ suite('copilot shim launcher', () => {
 			});
 		});
 
-		test(`${shell}: in WSL, hides VS Code launchers from the shim and passes the arguments`, () => {
+		test(`${shell}: in WSL, hides Sakai Code launchers from the shim and passes the arguments`, () => {
 			withFixture(root => {
-				const fixture = createLauncher(root, 'Microsoft VS Code Insiders');
-				const other = createLauncher(root, 'Microsoft VS Code');
+				const fixture = createLauncher(root, 'Microsoft Sakai Code Insiders');
+				const other = createLauncher(root, 'Microsoft Sakai Code');
 				const unrelated = path.join(root, 'unrelated');
 				fs.mkdirSync(unrelated);
 				fs.writeFileSync(path.join(unrelated, 'copilot'), '#!/bin/sh\n', { mode: 0o755 });
@@ -505,17 +505,17 @@ suite('copilot shim launcher', () => {
 			});
 		});
 
-		test(`${shell}: in WSL, explains how to set up the command when no VS Code Server is installed`, () => {
+		test(`${shell}: in WSL, explains how to set up the command when no Sakai Code Server is installed`, () => {
 			withFixture(root => {
-				const fixture = createLauncher(root, 'Microsoft VS Code Insiders');
+				const fixture = createLauncher(root, 'Microsoft Sakai Code Insiders');
 				const result = runLauncher(shell, fixture, [], { WSL_DISTRO_NAME: 'Test' });
-				assert.deepStrictEqual([result.status, result.stdout, /Run 'code-insiders \.' to open a folder from WSL in VS Code/.test(result.stderr)], [127, {}, true]);
+				assert.deepStrictEqual([result.status, result.stdout, /Run 'code-insiders \.' to open a folder from WSL in Sakai Code/.test(result.stderr)], [127, {}, true]);
 			});
 		});
 
 		test(`${shell}: outside WSL, runs copilot.exe from its folder`, { skip: inWsl ? 'The test runs in WSL' : false }, () => {
 			withFixture(root => {
-				const fixture = createLauncher(root, 'Microsoft VS Code Insiders');
+				const fixture = createLauncher(root, 'Microsoft Sakai Code Insiders');
 				const result = runLauncher(shell, fixture, ['--resume', 'a b'], {});
 				assert.deepStrictEqual(result, { status: 0, stdout: { shim: 'copilot.exe', args: '--resume a b' }, stderr: '' });
 			});

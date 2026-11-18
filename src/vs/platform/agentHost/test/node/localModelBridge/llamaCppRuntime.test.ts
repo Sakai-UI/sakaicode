@@ -16,7 +16,7 @@ import type { IProcessRunner, IProcessRunOptions, IProcessRunResult } from '../.
 /** `llama-server --version` from the winget `ggml.llamacpp` package on the N1X device. */
 const N1X_VERSION = 'version: 0.6.0-dev (build 11459, commit f498f864f)\r\nbuilt with Clang 20.1.8 for Windows arm64\r\n';
 
-/** Excerpt of `llama-server --help` (b11459, N1X device): every option line VS Code relies on, plus prose that mentions flags. */
+/** Excerpt of `llama-server --help` (b11459, N1X device): every option line Sakai Codeode relies on, plus prose that mentions flags. */
 const N1X_HELP = [
 	'----- common params -----',
 	'',
@@ -94,7 +94,7 @@ const B11459_ARCH_SUPPORTED_STDERR = [
 	'',
 ].join('\n');
 
-/** Where the directions point VS Code at a `llama-server`, as Settings names it. */
+/** Where the directions point Sakai Codeode at a `llama-server`, as Settings names it. */
 const SERVER_PATH_SETTING = 'Chat \u203a Copilot \u203a Local Model: Llama Server Path (chat.copilot.localModel.llamaServerPath)';
 
 /** The setting's `llama-server` (its real path, as the fake file system resolves it). */
@@ -328,7 +328,7 @@ suite('localModel llamaCppRuntime', () => {
 			blocked: { shown: {}, capability: false, error: ['runtimeBlocked', ['openSettings']] },
 			tooOld: { shown: {}, capability: false, error: ['runtimeTooOld', ['getLlamaCpp', 'openSettings', 'retry']] },
 			noDevice: { shown: {}, capability: false, error: ['gpuRuntimeMissing', ['retry']] },
-			tooOldMessage: `The llama-server at ${tooOld} is missing features VS Code needs (--fit). Install a newer llama.cpp build, then set ${SERVER_PATH_SETTING} to its llama-server and select Retry.`,
+			tooOldMessage: `The llama-server at ${tooOld} is missing features Sakai Codeode needs (--fit). Install a newer llama.cpp build, then set ${SERVER_PATH_SETTING} to its llama-server and select Retry.`,
 		});
 	});
 
@@ -404,7 +404,7 @@ suite('localModel llamaCppRuntime', () => {
 			aborted: 'unknown',
 			names: ['maion-coder', 'qwen3', 'gpt-oss', 'ernie4_5-moe', 'a.b', undefined, undefined, undefined, undefined, undefined, 'x'.repeat(64), undefined],
 			args: ['--model', PROBE_GGUF, '--host', '127.0.0.1', '--port', '0', '--fit', 'off', '--n-gpu-layers', '0'],
-			// Every way llama.cpp can't run a model gives the same directions: VS Code doesn't install it.
+			// Every way llama.cpp can't run a model gives the same directions: Sakai Codeode doesn't install it.
 			error: {
 				code: 'runtimeUnsupportedModel',
 				message: `This llama.cpp build (0.6.0-dev (b11459)) can't run Example Flash 1.0. Install a llama.cpp build that supports it, then set ${SERVER_PATH_SETTING} to its llama-server and select Retry.`,

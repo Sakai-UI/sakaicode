@@ -891,7 +891,7 @@ async function createWslFixture(options: IRemoteDevContainerFixtureOptions, reso
 	const distro = process.env.VSCODE_SMOKE_TEST_WSL_DISTRO;
 	const serverPath = process.env.VSCODE_SMOKE_TEST_WSL_SERVER_PATH;
 	if (process.platform !== 'win32' || !distro || !serverPath?.startsWith('/')) {
-		throw new Error('WSL smoke tests require Windows, VSCODE_SMOKE_TEST_WSL_DISTRO, and VSCODE_SMOKE_TEST_WSL_SERVER_PATH pointing to an extracted Linux VS Code server inside that distribution.');
+		throw new Error('WSL smoke tests require Windows, VSCODE_SMOKE_TEST_WSL_DISTRO, and VSCODE_SMOKE_TEST_WSL_SERVER_PATH pointing to an extracted Linux Sakai Code server inside that distribution.');
 	}
 	const wsl = path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'wsl.exe');
 	const run = (command: string, timeout = 60_000): Promise<string> => new Promise((resolve, reject) => {

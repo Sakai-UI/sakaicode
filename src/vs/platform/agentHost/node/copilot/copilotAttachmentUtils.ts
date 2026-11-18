@@ -38,7 +38,7 @@ export function readSimpleAttachmentDisplayKindFromMimeType(mimeType: string): s
  * legacy/external sessions that persisted raw unencoded text in `data`.
  *
  * @param knownEncoded The producer is known to base64-encode `data` (e.g. a
- * VS Code-specific mime type), so it is decoded whenever possible instead of
+ * Sakai Code-specific mime type), so it is decoded whenever possible instead of
  * being checked against the raw-text heuristic.
  */
 export function decodeTextBlobAttachmentData(data: string, knownEncoded: boolean): string {
@@ -96,7 +96,7 @@ function decodeBase64Text(payload: string): string | undefined {
 
 /**
  * Decodes `payload` only when it is canonical base64 of valid UTF-8, which
- * output of VS Code's own encoder always is. Returns `undefined` otherwise so
+ * output of Sakai Code's own encoder always is. Returns `undefined` otherwise so
  * callers can treat it as raw unencoded text (e.g. `README` or `a=b`) instead
  * of producing garbage.
  */

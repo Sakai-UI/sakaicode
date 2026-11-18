@@ -9993,7 +9993,7 @@ suite('AgentService (node dispatcher)', () => {
 			const database = new TestSessionDatabase();
 			const localService = disposables.add(createTestAgentService(new NullLogService(), fileService, createSessionDataService(database), { _serviceBrand: undefined } as IProductService, createNoopGitService()));
 			registerTestAgentProvider(localService, copilotAgent);
-			const initiator = { name: 'vscode-agents-window', title: 'VS Code Agents Window' };
+			const initiator = { name: 'vscode-agents-window', title: 'Sakai Code Agents Window' };
 			const session = await localService.createSession({ legacyChatUris: true, _meta: withSessionInitiator(undefined, initiator) });
 			const listed = await localService.listSessions();
 			assert.deepStrictEqual({
@@ -10015,7 +10015,7 @@ suite('AgentService (node dispatcher)', () => {
 			};
 			const localService = disposables.add(createTestAgentService(new NullLogService(), fileService, createSessionDataService(database), { _serviceBrand: undefined } as IProductService, createNoopGitService()));
 			registerTestAgentProvider(localService, copilotAgent);
-			const initiator = { name: 'vscode-agents-window', title: 'VS Code Agents Window' };
+			const initiator = { name: 'vscode-agents-window', title: 'Sakai Code Agents Window' };
 			const session = await localService.createSession({ legacyChatUris: true, _meta: withSessionInitiator(undefined, initiator) });
 			const listedBefore = (await localService.listSessions()).map(s => s.session.toString());
 			// Poll for the background retry instead of sleeping; `whenIdle` would itself flush and mask it.
@@ -37684,7 +37684,7 @@ suite('AgentService (node dispatcher)', () => {
 				assert.deepStrictEqual({ listed, whileLoading, loaded: stateManager.movedChatOriginsKnown }, { listed: true, whileLoading: false, loaded: true });
 			});
 
-			suite('moving a single-chat session under another (Block 4, VS Code-internal)', () => {
+			suite('moving a single-chat session under another (Block 4, Sakai Code-internal)', () => {
 				async function setupSessionMove() {
 					const { createService, contentsOf, seed, orchestratorDatabase, agent } = createDeletingServices();
 					const service = createService();

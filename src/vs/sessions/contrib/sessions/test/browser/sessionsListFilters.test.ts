@@ -20,19 +20,19 @@ suite('SessionsListFilters', () => {
 		return store.add(new SessionsListFilters(storage, store.add(new NullLogService())));
 	}
 
-	test('always offers the three harnesses, This Computer and Cloud, and their VS Code application choices', () => {
+	test('always offers the three harnesses, This Computer and Cloud, and their Sakai Code application choices', () => {
 		assert.deepStrictEqual(getSessionFilterOptions([], []), [
 			{ filter: { kind: 'harness', id: 'copilot' }, label: 'Copilot', group: '1_harnesses' },
 			{ filter: { kind: 'harness', id: 'claude' }, label: 'Claude', group: '1_harnesses' },
 			{ filter: { kind: 'harness', id: 'codex' }, label: 'Codex', group: '1_harnesses' },
 			{ filter: { kind: 'environment', id: 'local' }, label: 'This Computer', group: '2_environments' },
 			{ filter: { kind: 'environment', id: 'cloud' }, label: 'Cloud', group: '2_environments' },
-			{ filter: { kind: 'application', environment: 'local', id: 'vscode' }, label: 'VS Code (This Computer)', group: '3_applications_000000' },
-			{ filter: { kind: 'application', environment: 'cloud', id: 'vscode' }, label: 'VS Code (Cloud)', group: '3_applications_000001' },
+			{ filter: { kind: 'application', environment: 'local', id: 'vscode' }, label: 'Sakai Code (This Computer)', group: '3_applications_000000' },
+			{ filter: { kind: 'application', environment: 'cloud', id: 'vscode' }, label: 'Sakai Code (Cloud)', group: '3_applications_000001' },
 		]);
 	});
 
-	test('offers VS Code for connected hosts without sessions and for disconnected hosts with cached applications', () => {
+	test('offers Sakai Code for connected hosts without sessions and for disconnected hosts with cached applications', () => {
 		const disconnected = observableValue('disconnected', false);
 		const sessions = [
 			buildTestSession({ id: 'cloud-custom', title: 'Cloud Custom', environment: 'cloud', application: 'custom_cloud_APP' }).session,
@@ -48,7 +48,7 @@ suite('SessionsListFilters', () => {
 			applications: options.filter(option => option.filter.kind === 'application').map(option => option.label),
 		}, {
 			environments: ['This Computer', 'Cloud', 'Connected Host'],
-			applications: ['VS Code (This Computer)', 'Custom Cloud App (Cloud)', 'VS Code (Cloud)', 'Copilot CLI (Cached Host)', 'VS Code (Cached Host)', 'VS Code (Connected Host)'],
+			applications: ['Sakai Code (This Computer)', 'Custom Cloud App (Cloud)', 'Sakai Code (Cloud)', 'Copilot CLI (Cached Host)', 'Sakai Code (Cached Host)', 'Sakai Code (Connected Host)'],
 		});
 	});
 
@@ -98,7 +98,7 @@ suite('SessionsListFilters', () => {
 			before: ['copilot-vscode', 'copilot-cli', 'copilot-app'],
 			after: ['copilot-vscode', 'copilot-app'],
 			external: [false, false, false],
-			applications: ['Copilot App (Cloud)', 'Copilot CLI (Cloud)', 'VS Code (Cloud)'],
+			applications: ['Copilot App (Cloud)', 'Copilot CLI (Cloud)', 'Sakai Code (Cloud)'],
 		});
 	});
 
@@ -123,7 +123,7 @@ suite('SessionsListFilters', () => {
 			excludedEnvironment,
 			excludedHarness: visible(),
 		}, {
-			applications: ['VS Code (Cloud)'],
+			applications: ['Sakai Code (Cloud)'],
 			before: ['agent_tasks_api', 'agent_tasks_public_api', 'api_call_received', 'unknown'],
 			excludedEnvironment: [],
 			excludedHarness: [],
@@ -131,7 +131,7 @@ suite('SessionsListFilters', () => {
 	});
 
 	for (const environment of ['local', 'remote-id', 'agenthost-build-server:8080']) {
-		test(`defaults ${environment} applications to VS Code and preserves explicit choices through reload and reset`, () => {
+		test(`defaults ${environment} applications to Sakai Code and preserves explicit choices through reload and reset`, () => {
 			const storage = store.add(new InMemoryStorageService());
 			const filters = createFilters(storage);
 			const sessions = ['vscode', 'vscode-editor-window', 'vscode-agents-window', 'github/cli', 'github/autopilot', 'claude', 'codex', 'slack', 'teams', 'third-party'].map(application =>
@@ -189,10 +189,10 @@ suite('SessionsListFilters', () => {
 		remote.application.set(getSessionApplication('github/cli'), undefined);
 		catalog.set([local.session], undefined);
 		assert.deepStrictEqual(snapshots, [
-			['2_environments: This Computer', '2_environments: Cloud', '2_environments: Workstation', '3_applications_000000: VS Code (This Computer)', '3_applications_000001: VS Code (Cloud)', '3_applications_000002: VS Code (Workstation)'],
-			['2_environments: This Computer', '2_environments: Cloud', '3_applications_000000: VS Code (This Computer)', '3_applications_000001: VS Code (Cloud)', '3_applications_000002: VS Code (Workstation)'],
-			['2_environments: This Computer', '2_environments: Cloud', '3_applications_000000: VS Code (This Computer)', '3_applications_000001: VS Code (Cloud)', '3_applications_000002: Copilot CLI (Workstation)', '3_applications_000002: VS Code (Workstation)'],
-			['2_environments: This Computer', '2_environments: Cloud', '3_applications_000000: VS Code (This Computer)', '3_applications_000001: VS Code (Cloud)'],
+			['2_environments: This Computer', '2_environments: Cloud', '2_environments: Workstation', '3_applications_000000: Sakai Code (This Computer)', '3_applications_000001: Sakai Code (Cloud)', '3_applications_000002: Sakai Code (Workstation)'],
+			['2_environments: This Computer', '2_environments: Cloud', '3_applications_000000: Sakai Code (This Computer)', '3_applications_000001: Sakai Code (Cloud)', '3_applications_000002: Sakai Code (Workstation)'],
+			['2_environments: This Computer', '2_environments: Cloud', '3_applications_000000: Sakai Code (This Computer)', '3_applications_000001: Sakai Code (Cloud)', '3_applications_000002: Copilot CLI (Workstation)', '3_applications_000002: Sakai Code (Workstation)'],
+			['2_environments: This Computer', '2_environments: Cloud', '3_applications_000000: Sakai Code (This Computer)', '3_applications_000001: Sakai Code (Cloud)'],
 		]);
 	});
 
@@ -216,7 +216,7 @@ suite('SessionsListFilters', () => {
 			visible: restored.matches(session),
 			localChoice: restored.isExcluded({ kind: 'application', environment: 'local', id: 'github/cli' }),
 		}, {
-			absentApplications: ['VS Code (This Computer)', 'VS Code (Cloud)', 'VS Code (Old Name)'],
+			absentApplications: ['Sakai Code (This Computer)', 'Sakai Code (Cloud)', 'Sakai Code (Old Name)'],
 			label: 'Copilot CLI (New Name)',
 			excluded: true,
 			visible: false,
@@ -238,9 +238,9 @@ suite('SessionsListFilters', () => {
 			getSessionApplication('third-party-client', 'Third Party'),
 			getSessionApplication('custom_client', 'Custom Client Brand'),
 		], [
-			{ id: 'vscode', label: 'VS Code' },
-			{ id: 'vscode', label: 'VS Code' },
-			{ id: 'vscode', label: 'VS Code' },
+			{ id: 'vscode', label: 'Sakai Code' },
+			{ id: 'vscode', label: 'Sakai Code' },
+			{ id: 'vscode', label: 'Sakai Code' },
 			{ id: 'github/cli', label: 'Copilot CLI' },
 			{ id: 'github/autopilot', label: 'Copilot App' },
 			{ id: 'copilot-web', label: 'GitHub' },

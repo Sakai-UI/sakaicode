@@ -55,10 +55,10 @@ suite('Mission Control host integration', () => {
 	const store = ensureNoDisposablesAreLeakedInTestSuite();
 
 	for (const [quality, nameShort, expected] of [
-		['stable', 'Sakai Code', 'VS Code'],
-		['insider', 'Sakai Code - Insiders', 'VS Code Insiders'],
-		[undefined, 'Code - OSS', 'VS Code OSS'],
-		[undefined, 'Code - OSS Dev', 'VS Code OSS'],
+		['stable', 'Sakai Code', 'Sakai Code'],
+		['insider', 'Sakai Code - Insiders', 'Sakai Code Insiders'],
+		[undefined, 'Code - OSS', 'Sakai Code OSS'],
+		[undefined, 'Code - OSS Dev', 'Sakai Code OSS'],
 		['exploration', 'Code - Exploration', 'Code - Exploration'],
 	] as const) {
 		test(`uses a machine-first name with the ${nameShort} application in parentheses`, () => {
@@ -82,7 +82,7 @@ suite('Mission Control host integration', () => {
 		const product = new class extends mock<IProductService>() {
 			override readonly quality = 'insider';
 		}();
-		assert.strictEqual(getMissionControlEnvironmentName(product), `${hostname().replace(/\.local$/i, '')} (VS Code Insiders)`);
+		assert.strictEqual(getMissionControlEnvironmentName(product), `${hostname().replace(/\.local$/i, '')} (Sakai Code Insiders)`);
 	});
 
 	function createHost(instantiation = store.add(new TestInstantiationService()), stateManager?: AgentHostStateManager, providers?: IAgentHostProviderService, agentService?: IAgentService, quality: IProductService['quality'] = 'stable', sessionDataService?: ISessionDataService) {

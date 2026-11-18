@@ -308,7 +308,7 @@ suite('McpServerCustomizationMigration', () => {
 				candidates: ['demo', 'http', 'unselected'].map(name => [name, PromptsStorage.user, targetUri.toString()]),
 				exclusions: [
 					['workspace', PromptsStorage.user, McpServerCustomizationMigrationFailureReason.UnsupportedVariable],
-					// VS Code can't prompt for an input without a description.
+					// Sakai Code can't prompt for an input without a description.
 					['input', PromptsStorage.user, McpServerCustomizationMigrationFailureReason.UnsupportedInputType],
 				],
 				result: { migratedCount: 2, failures: [] },
@@ -971,7 +971,7 @@ suite('McpServerCustomizationMigration', () => {
 			input: { command: '${env:TOOLS}/server', args: ['${input:secret}'] },
 			userHome: { command: '${userHome}/server', env: { TOKEN: '${env:TOKEN}' } },
 			cwd: { command: 'node', cwd: '${env:HOME}', env: { TOKEN: '${env:TOKEN}' } },
-			// VS Code resolves variables in an environment value, but the destination keeps the value verbatim.
+			// Sakai Code resolves variables in an environment value, but the destination keeps the value verbatim.
 			nestedEnvironment: { command: 'node', env: { TOKEN: '${env:ALIAS}' } },
 			nestedWorkspace: { command: '${env:TOOLS}/server' },
 		};
@@ -1250,7 +1250,7 @@ suite('McpServerCustomizationMigration', () => {
 		await fileService.writeFile(sourceUri, VSBuffer.fromString(JSON.stringify({
 			inputs: [
 				{ id: '1st', type: 'promptString', description: 'First' },
-				// VS Code shows a numeric default in the input box as text.
+				// Sakai Code shows a numeric default in the input box as text.
 				{ id: 'count', type: 'promptString', description: 'Count', default: 5 },
 				{ id: 'ratio', type: 'promptString', description: 'Ratio', default: 0.5 },
 			],
@@ -1293,7 +1293,7 @@ suite('McpServerCustomizationMigration', () => {
 			// Valid on its own, but the `}` after the reference ends the default later.
 			promptString('suffix', { default: 'x${y' }),
 			{ id: 'choice', type: 'pickString', description: 'choice', options: ['a', 'b'], default: 'c' },
-			// VS Code matches a pick default with `===`, so a number never matches the option '5'.
+			// Sakai Code matches a pick default with `===`, so a number never matches the option '5'.
 			{ id: 'pick-number', type: 'pickString', description: 'pick-number', options: ['5'], default: 5 },
 			promptString('flag', { default: true }),
 			promptString('2nd'),
@@ -1673,7 +1673,7 @@ suite('McpServerCustomizationMigration', () => {
 		await fileService.writeFile(sourceUri, VSBuffer.fromString(JSON.stringify({ servers })));
 		// User servers move to the user's own configuration, so values from the user's settings are kept.
 		const configurationService = new TestConfigurationService({ 'mcp.command': 'npx', 'mcp.port': 8080, 'mcp.host': 'localhost' });
-		// A workspace folder value doesn't apply to user servers, which VS Code resolves without a folder.
+		// A workspace folder value doesn't apply to user servers, which Sakai Code resolves without a folder.
 		await configurationService.setUserConfiguration('mcp.port', 9090, URI.file('/workspace'));
 		const userSupport = (name: string, projectedConfiguration: IMcpServerConfiguration): IAgentHostMcpServerSupport => {
 			const server = support(URI.file('/unused'), name, {
@@ -1721,13 +1721,13 @@ suite('McpServerCustomizationMigration', () => {
 		const root = URI.file('/settings-empty');
 		const sourceUri = URI.joinPath(root, '.vscode', 'mcp.json');
 		const servers = {
-			// VS Code can't resolve an unset or structured setting, so it projects the server as written.
+			// Sakai Code can't resolve an unset or structured setting, so it projects the server as written.
 			unresolvedLocal: { command: 'node', args: ['--name=${config:mcp.unset}', '--unnamed=${config:}'], env: { OPTIONS: '${config:mcp.object}', TOKEN: '${env:TOKEN}' } },
 			unresolvedRemote: { type: 'http', url: 'https://example.com/mcp', headers: { 'X-Unset': '${config:mcp.unset}' } },
-			// VS Code resolves these to text, but only strings and numbers are carried over, and a value with a
-			// variable would be resolved by VS Code but not by the destination.
+			// Sakai Code resolves these to text, but only strings and numbers are carried over, and a value with a
+			// variable would be resolved by Sakai Code but not by the destination.
 			resolvedLocal: { command: 'node', args: ['${config:mcp.flag}', '${config:mcp.array}', '${config:mcp.variable}', '${config:mcp.reference}'] },
-			// VS Code can't resolve the `${input:}` in the value without interaction, so it forwards it as text.
+			// Sakai Code can't resolve the `${input:}` in the value without interaction, so it forwards it as text.
 			nestedInput: { command: 'node', args: ['${config:mcp.nested}'] },
 			resolvedRemote: { type: 'http', url: 'https://example.com/mcp?flag=${config:mcp.flag}', headers: { 'X-Variable': '${config:mcp.variable}', 'X-Brace': '${config:mcp.brace}' } },
 		};

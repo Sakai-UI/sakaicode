@@ -2231,7 +2231,7 @@ suite('CopilotSessionLauncher ExP assignment context', () => {
 	const store = ensureNoDisposablesAreLeakedInTestSuite();
 
 	for (const assignmentContext of [undefined, '', 'vscode-flight-a:1;vscode-flight-b:2;']) {
-		test(`forwards the VS Code assignment context on create and resume (${JSON.stringify(assignmentContext)})`, async () => {
+		test(`forwards the Sakai Code assignment context on create and resume (${JSON.stringify(assignmentContext)})`, async () => {
 			const configs: ResumeSessionConfig[] = [];
 			const session = {
 				sessionId: 'session-1',
@@ -2667,7 +2667,7 @@ suite('CopilotSessionLauncher execution subagent', () => {
 
 		for (const defaultEnabled of [false, true]) {
 			for (const runtimeAvailable of [false, true]) {
-				test(`${kind}: runtime execution availability=${runtimeAvailable} controls client tool suppression with VS Code default=${defaultEnabled}`, async () => {
+				test(`${kind}: runtime execution availability=${runtimeAvailable} controls client tool suppression with Sakai Code default=${defaultEnabled}`, async () => {
 					const fixture = setup(kind, defaultEnabled, runtimeAvailable);
 					const launched = await fixture.launch();
 					try {
@@ -2852,7 +2852,7 @@ suite('CopilotSessionLauncher GPT-5.6 customizations', () => {
 			rpc: { agent: emptyAgentCatalog, options: { update: async () => ({ success: false }) } },
 		} as unknown as CopilotSession;
 		// No client-bridged rules. `IAgentHostManagedSettingsService` only carries the
-		// legacy VS Code settings bridge, so an enterprise session governed solely by
+		// legacy Sakai Code settings bridge, so an enterprise session governed solely by
 		// GitHub or MDM policy looks exactly like this one from the host's side.
 		const launcher = createTestLauncher();
 		const plan: CopilotSessionLaunchPlan = {

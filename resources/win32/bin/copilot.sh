@@ -4,7 +4,7 @@
 # Licensed under the MIT License. See License.txt in the project root for license information.
 #
 # vscode-copilot-launcher: the copilot command for POSIX shells that use the Windows PATH. In WSL it runs the Linux
-# copilot shim from the VS Code Server in the distribution, like the code command runs the server's code command. In
+# copilot shim from the Sakai Code Server in the distribution, like the code command runs the server's code command. In
 # Git Bash and Cygwin it runs copilot.exe from this folder. Windows shells run copilot.exe directly.
 if [ "$VSCODE_WSL_DEBUG_INFO" = true ]; then
 	set -x
@@ -40,7 +40,7 @@ is_shim() {
 	[ -f "$1" ] && [ -x "$1" ]
 }
 
-# Prints the copilot shim of the VS Code Server for this commit, in the layout of Remote - WSL, of Remote - SSH, or of
+# Prints the copilot shim of the Sakai Code Server for this commit, in the layout of Remote - WSL, of Remote - SSH, or of
 # the standalone code CLI (code tunnel), or else the most recently built one of any installed server, because any
 # version of the shim works the same way.
 find_shim() {
@@ -71,8 +71,8 @@ find_shim() {
 	done
 }
 
-# Prints PATH without the folders of VS Code copilot launchers, so that the shim's search for GitHub Copilot CLI finds
-# neither this script nor the launcher of another VS Code quality. Only the start of each copilot is read, where the
+# Prints PATH without the folders of Sakai Code copilot launchers, so that the shim's search for GitHub Copilot CLI finds
+# neither this script nor the launcher of another Sakai Code quality. Only the start of each copilot is read, where the
 # launcher's marker is, so a GitHub Copilot CLI executable on PATH isn't read in full on every run.
 path_without_launchers() {
 	remaining="$PATH:"
@@ -97,7 +97,7 @@ if [ -n "$SHIM" ]; then
 	exec "$SHIM" "$@"
 fi
 
-echo "The copilot command runs GitHub Copilot CLI through the VS Code Server, which isn't installed in this WSL distribution yet." >&2
-echo "Run '$APP_NAME .' to open a folder from WSL in VS Code, which installs it, and then run copilot again." >&2
+echo "The copilot command runs GitHub Copilot CLI through the Sakai Code Server, which isn't installed in this WSL distribution yet." >&2
+echo "Run '$APP_NAME .' to open a folder from WSL in Sakai Code, which installs it, and then run copilot again." >&2
 echo "To install GitHub Copilot CLI yourself, see https://docs.github.com/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli" >&2
 exit 127

@@ -556,7 +556,7 @@ export class WorkspacePicker extends Disposable {
 			this._refreshPickerItems();
 		}));
 
-		// VS Code's recent-workspace history is loaded asynchronously.
+		// Sakai Code's recent-workspace history is loaded asynchronously.
 		this._register(this.recentWorkspacesService.onDidChangeRecentWorkspaces(() => {
 			this._restoreAutomaticSelection();
 		}));
@@ -1725,7 +1725,7 @@ export class WorkspacePicker extends Disposable {
 	 * Builds the picker items list from recent workspaces.
 	 *
 	 * Items are shown in a flat recency-sorted list (most recently used first)
-	 * without source grouping. Own recents come first, followed by VS Code
+	 * without source grouping. Own recents come first, followed by Sakai Code
 	 * recent folders.
 	 */
 	protected _buildItems(): IActionListItem<IWorkspacePickerItem>[] {
@@ -1796,7 +1796,7 @@ export class WorkspacePicker extends Disposable {
 				}),
 			];
 		};
-		// Own recents first, then VS Code recents (merged and deduplicated by the service)
+		// Own recents first, then Sakai Code recents (merged and deduplicated by the service)
 		const recentWorkspaces = this._directPickerAttachesContext === true
 			? []
 			: this._getRecentWorkspaces()
@@ -2538,7 +2538,7 @@ export class WorkspacePicker extends Disposable {
 			};
 		}
 
-		// Agents-owned recents are ordered before VS Code's general recents.
+		// Agents-owned recents are ordered before Sakai Code's general recents.
 		try {
 			for (const recent of this.recentWorkspacesService.getRecentWorkspaces()) {
 				const folderUri = recent.workspace.folders[0]?.root;

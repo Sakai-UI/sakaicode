@@ -47,7 +47,7 @@ interface ITransientSession {
 const TOKEN_RENEWAL_WINDOW_MS = 60 * 60 * 1000;
 
 /**
- * A session option only the workbench can set: VS Code strips every `_workbench` option from
+ * A session option only the workbench can set: Sakai Code strips every `_workbench` option from
  * extension requests before they reach a provider. Its value, `{ subjectTokens: string[] }`, carries
  * Microsoft Entra access tokens for the GitHub audience, and asks whether GitHub links any of those
  * identities to a GitHub account. The workbench uses it to decide whether to offer "Continue with
@@ -476,7 +476,7 @@ export class GitHubSessionEngine implements vscode.AuthenticationProvider, vscod
 	 * Expiry is settled here rather than on a timer, because `getSession` is what guarantees a fresh
 	 * token everywhere else in the product and a token running out is not the user signing out.
 	 * Anything that cannot be renewed is dropped on the way through and reported as removed, which
-	 * is what makes VS Code ask the user again.
+	 * is what makes Sakai Code ask the user again.
 	 *
 	 * Only transient sessions can go stale, and every one of those was brokered through Microsoft.
 	 * When persisted tokens start expiring too, they will need an expiry of their own here and
@@ -527,7 +527,7 @@ export class GitHubSessionEngine implements vscode.AuthenticationProvider, vscod
 	}
 
 	/**
-	 * Drops sessions there is no longer any way to keep, and tells VS Code they are gone. Only the
+	 * Drops sessions there is no longer any way to keep, and tells Sakai Code they are gone. Only the
 	 * in-memory ones: a read must not rewrite the Keychain, and no persisted session carries an
 	 * expiry today anyway.
 	 */
@@ -569,7 +569,7 @@ export class GitHubSessionEngine implements vscode.AuthenticationProvider, vscod
 	/**
 	 * Mints a fresh token for a session whose own has run out, without the user in front of it.
 	 * Resolves to `undefined` when that cannot be done, which leaves the caller with nothing and
-	 * VS Code asking the user to sign in again.
+	 * Sakai Code asking the user to sign in again.
 	 *
 	 * Concurrent calls for one session share a single exchange. `getSessions` is called often, and
 	 * by more than one caller at a time, and two exchanges would mint two tokens where one is wanted.

@@ -29,7 +29,7 @@ export interface ICopilotRuntimePlugin {
 
 /** What turning on Computer Use needs from the chat whose agent asks. Implemented by the Copilot chat session. */
 export interface IComputerUseActivationChat {
-	/** The runtime's plugins; empty when VS Code doesn't offer Computer Use. */
+	/** The runtime's plugins; empty when Sakai Code doesn't offer Computer Use. */
 	listPlugins(): Promise<readonly ICopilotRuntimePlugin[]>;
 	/** Turns Computer Use on for Copilot, as `/computer on` does: the runtime saves the choice and starts its tools in every session. */
 	enablePlugin(): Promise<void>;
@@ -202,7 +202,7 @@ function readReason(args: unknown): string | undefined {
 	return typeof reason === 'string' && reason.trim() ? reason.trim().slice(0, COMPUTER_USE_ACTIVATION_REASON_MAX_LENGTH) : undefined;
 }
 
-/** A standard yes/no question that VS Code shows as a compact card; other clients answer the question itself. */
+/** A standard yes/no question that Sakai Code shows as a compact card; other clients answer the question itself. */
 function createActivationRequest(requestId: string, reason: string | undefined): ChatInputRequest {
 	const turnOn: ComputerUseActivationChoice = 'turnOn';
 	const notNow: ComputerUseActivationChoice = 'notNow';

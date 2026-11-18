@@ -75,12 +75,12 @@ class AICustomizationWorkspaceService implements IAICustomizationWorkspaceServic
 	clearOverrideProjectRoot(): void { }
 
 	async commitFiles(_projectRoot: URI, _fileUris: URI[]): Promise<boolean> {
-		// No-op in core VS Code.
+		// No-op in core Sakai Code.
 		return true;
 	}
 
 	async deleteFiles(_projectRoot: URI, _fileUris: URI[]): Promise<boolean> {
-		// No-op in core VS Code.
+		// No-op in core Sakai Code.
 		return true;
 	}
 

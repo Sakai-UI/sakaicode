@@ -56,7 +56,7 @@ suite('AgentsWindowExtensionsWidget', () => {
 		anExtension('pub.zeta', { displayName: 'Zeta Theme' }),
 		anExtension('pub.alpha', { displayName: 'Alpha Grammar' }),
 		anExtension('pub.python', { displayName: 'Python', publisher: 'Microsoft', description: 'Python language support' }),
-		anExtension('pub.eslint', { displayName: 'ESLint', description: 'Integrates ESLint JavaScript into VS Code.' }),
+		anExtension('pub.eslint', { displayName: 'ESLint', description: 'Integrates ESLint JavaScript into Sakai Code.' }),
 		anExtension('pub.builtin', { displayName: 'Built-in', isBuiltin: true }),
 		anExtension('pub.uninstalling', { displayName: 'Uninstalling', state: ExtensionState.Uninstalling }),
 		anExtension('pub.gallery', { displayName: 'Gallery Only', installed: false }),

@@ -58,7 +58,7 @@ function redactError<T>(error: T): T {
 
 /**
  * Request service implemented on the agent host's `@vscode/proxy-agent`
- * patched fetch, including renderer-backed system/PAC resolution and VS Code's
+ * patched fetch, including renderer-backed system/PAC resolution and Sakai Code's
  * certificate settings. The base {@link RequestService} remains unchanged for
  * all other Node consumers.
  */

@@ -269,7 +269,7 @@ suite('AgentHostClientTools', () => {
 		});
 	});
 
-	test('publishes canonical full references for VS Code client tools', () => {
+	test('publishes canonical full references for Sakai Code client tools', () => {
 		const browserTool: IToolData = {
 			id: 'vscode.clickElement',
 			toolReferenceName: 'clickElement',
@@ -1239,7 +1239,7 @@ suite('AgentHostClientTools', () => {
 			id: 'vscode.runTask',
 			toolReferenceName: 'runTask',
 			displayName: 'Run Task',
-			modelDescription: 'Runs a VS Code task',
+			modelDescription: 'Runs a Sakai Code task',
 			source: ToolDataSource.Internal,
 			inputSchema: { type: 'object', properties: { task: { type: 'string' } } },
 		};

@@ -207,7 +207,7 @@ function toBundlers(synced: FakeBundler, standalone = new FakeBundler({ uri: 'op
 	return { synced, standalone } as unknown as ISyncedCustomizationBundlers;
 }
 
-/** Every MCP server that VS Code forwards is bundled as a standalone customization. */
+/** Every MCP server that Sakai Code forwards is bundled as a standalone customization. */
 function toMcpBundlers(standalone: FakeBundler): ISyncedCustomizationBundlers {
 	return toBundlers(new FakeBundler(), standalone);
 }
@@ -596,7 +596,7 @@ suite('resolveCustomizationRefs - built-in skills', () => {
 		assert.ok(CancellationToken.None.isCancellationRequested === false);
 	});
 
-	test('bundles MCP servers configured directly in VS Code', async () => {
+	test('bundles MCP servers configured directly in Sakai Code', async () => {
 		const bundler = new FakeBundler();
 		const mcpService = makeMcpService([
 			makeMcpServer({ id: 'user.my-server', collectionId: 'user', label: 'my-server', launch: stdioLaunch }),
@@ -782,7 +782,7 @@ suite('resolveCustomizationRefs - built-in skills', () => {
 		]);
 	});
 
-	test('publishes profile enablement despite a VS Code workspace override', async () => {
+	test('publishes profile enablement despite a Sakai Code workspace override', async () => {
 		const pluginUri = URI.file('/plugins/workspace-disabled');
 		const plugin = makePlugin(pluginUri, { mcpServers: 1, enablement: ContributionEnablementState.DisabledWorkspace });
 		const server = makeMcpServer({ id: 'user.workspace-disabled', collectionId: 'user', label: 'workspace-disabled', enablement: ContributionEnablementState.DisabledWorkspace, launch: stdioLaunch });

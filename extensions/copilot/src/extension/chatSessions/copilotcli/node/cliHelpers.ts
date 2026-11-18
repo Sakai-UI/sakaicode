@@ -25,7 +25,7 @@ export function getCopilotCLISessionDir(sessionId: string): string {
 }
 
 /**
- * Path of the shared bulk metadata cache file. This file is shared by all VS Code
+ * Path of the shared bulk metadata cache file. This file is shared by all Sakai Code
  * installs (Stable, Insiders, OSS, Exploration) and the Agents application.
  */
 export function getCopilotBulkMetadataFile(): string {

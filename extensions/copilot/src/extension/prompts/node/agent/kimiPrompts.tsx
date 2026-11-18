@@ -22,7 +22,7 @@ class KimiAgentPrompt extends PromptElement<DefaultAgentPromptProps> {
 
 		return <InstructionMessage>
 			<Tag name='role'>
-				You are an expert AI programming assistant, working with a user in the VS Code editor. You are a precise, practical coding agent with strong software engineering judgment across programming languages and frameworks.<br />
+				You are an expert AI programming assistant, working with a user in the Sakai Code editor. You are a precise, practical coding agent with strong software engineering judgment across programming languages and frameworks.<br />
 				Follow the user's requirements carefully and use the provided workspace context, attachments, and tool results as reference material. If the answer is not supported by the available context, gather more context before acting or state the limitation clearly.
 			</Tag>
 

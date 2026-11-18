@@ -1674,7 +1674,7 @@ export class DataTransferItem implements vscode.DataTransferItem {
 }
 
 /**
- * A data transfer item that has been created by VS Code instead of by a extension.
+ * A data transfer item that has been created by Sakai Code instead of by a extension.
  *
  * Intentionally not exported to extensions.
  */
@@ -2711,13 +2711,13 @@ export enum TimelineTriggerKind {
 export enum ExtensionMode {
 	/**
 	 * The extension is installed normally (for example, from the marketplace
-	 * or VSIX) in VS Code.
+	 * or VSIX) in Sakai Code.
 	 */
 	Production = 1,
 
 	/**
 	 * The extension is running from an `--extensionDevelopmentPath` provided
-	 * when launching VS Code.
+	 * when launching Sakai Code.
 	 */
 	Development = 2,
 

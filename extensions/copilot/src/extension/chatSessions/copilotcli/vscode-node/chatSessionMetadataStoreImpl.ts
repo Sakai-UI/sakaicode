@@ -832,11 +832,11 @@ export class ChatSessionMetadataStore extends Disposable implements IChatSession
 	 * stores (the shared `~/.copilot/` cache and the older per-install globalStorage
 	 * file).
 	 *
-	 * The agent host identifies legacy VS Code Copilot CLI sessions solely by the
+	 * The agent host identifies legacy Sakai Code Copilot CLI sessions solely by the
 	 * per-session file, so a session whose metadata only exists in a bulk file
 	 * (e.g. an older session whose per-session write never landed) would not be
 	 * migrated once the extension-host provider is retired. Existing per-session
-	 * files are never overwritten, non-VS Code entries are skipped, and the entry
+	 * files are never overwritten, non-Sakai Code entries are skipped, and the entry
 	 * is written as stored so `created`/`modified` keep their original values.
 	 *
 	 * It only adds missing per-session files: the in-memory cache, the bulk file
@@ -927,10 +927,10 @@ export class ChatSessionMetadataStore extends Disposable implements IChatSession
 				"globalStateEntryCount" : { "classification": "SystemMetaData", "purpose": "FeatureInsight", "isMeasurement": true, "comment": "Number of sessions in the original extension globalState metadata store." },
 				"globalStateOnlyCount" : { "classification": "SystemMetaData", "purpose": "FeatureInsight", "isMeasurement": true, "comment": "Sessions found only in the original globalState store and in neither bulk file." },
 				"candidateCount" : { "classification": "SystemMetaData", "purpose": "FeatureInsight", "isMeasurement": true, "comment": "Number of distinct sessions across both bulk files." },
-				"notVSCodeCount" : { "classification": "SystemMetaData", "purpose": "FeatureInsight", "isMeasurement": true, "comment": "Entries skipped because they are not VS Code-created sessions or have an invalid session id." },
-				"existingFileCount" : { "classification": "SystemMetaData", "purpose": "FeatureInsight", "isMeasurement": true, "comment": "VS Code sessions that already had a per-session metadata file." },
-				"missingSessionDirectoryCount" : { "classification": "SystemMetaData", "purpose": "FeatureInsight", "isMeasurement": true, "comment": "VS Code sessions whose session-state directory no longer exists." },
-				"writtenCount" : { "classification": "SystemMetaData", "purpose": "FeatureInsight", "isMeasurement": true, "comment": "VS Code sessions whose missing per-session metadata file was written by the backfill." },
+				"notVSCodeCount" : { "classification": "SystemMetaData", "purpose": "FeatureInsight", "isMeasurement": true, "comment": "Entries skipped because they are not Sakai Code-created sessions or have an invalid session id." },
+				"existingFileCount" : { "classification": "SystemMetaData", "purpose": "FeatureInsight", "isMeasurement": true, "comment": "Sakai Code sessions that already had a per-session metadata file." },
+				"missingSessionDirectoryCount" : { "classification": "SystemMetaData", "purpose": "FeatureInsight", "isMeasurement": true, "comment": "Sakai Code sessions whose session-state directory no longer exists." },
+				"writtenCount" : { "classification": "SystemMetaData", "purpose": "FeatureInsight", "isMeasurement": true, "comment": "Sakai Code sessions whose missing per-session metadata file was written by the backfill." },
 				"failedCount" : { "classification": "SystemMetaData", "purpose": "PerformanceAndHealth", "isMeasurement": true, "comment": "Per-session metadata files that could not be written." },
 				"durationMs" : { "classification": "SystemMetaData", "purpose": "PerformanceAndHealth", "isMeasurement": true, "comment": "Time taken by the backfill in milliseconds." }
 			}
@@ -1078,10 +1078,10 @@ function isFileNotFoundError(error: unknown): boolean {
 }
 
 /**
- * Whether a bulk metadata entry describes a session created by VS Code and is
+ * Whether a bulk metadata entry describes a session created by Sakai Code and is
  * safe to backfill. Mirrors `getSessionOrigin` (and the agent host's legacy
  * marker check): an explicit `origin` wins, and origin-less entries (written
- * before `origin` existed) count only when they carry VS Code-specific
+ * before `origin` existed) count only when they carry Sakai Code-specific
  * workspace properties.
  */
 function isBackfillableSessionMetadata(sessionId: string, entry: ChatSessionMetadataFile | undefined): entry is ChatSessionMetadataFile {

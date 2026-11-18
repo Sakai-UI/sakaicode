@@ -1,11 +1,11 @@
 # Protocol versioning instructions
 
-This directory contains the VS Code-facing wrappers around the Agent Host Protocol (AHP) state model. Read this before modifying protocol types.
+This directory contains the Sakai Code-facing wrappers around the Agent Host Protocol (AHP) state model. Read this before modifying protocol types.
 
 ## Overview
 
-- `sessionState.ts`, `sessionActions.ts`, `sessionReducers.ts`, and `sessionProtocol.ts` are VS Code-facing wrappers and re-exports.
-- `protocol/**` is generated from the sibling `agent-host-protocol` repo by `scripts/sync-agent-host-protocol.ts`. Generated files carry a `DO NOT EDIT` banner; update the source protocol repo and sync the copy into VS Code.
+- `sessionState.ts`, `sessionActions.ts`, `sessionReducers.ts`, and `sessionProtocol.ts` are Sakai Code-facing wrappers and re-exports.
+- `protocol/**` is generated from the sibling `agent-host-protocol` repo by `scripts/sync-agent-host-protocol.ts`. Generated files carry a `DO NOT EDIT` banner; update the source protocol repo and sync the copy into Sakai Code.
 - `protocol/version/registry.ts` contains `PROTOCOL_VERSION`, `ACTION_INTRODUCED_IN`, `NOTIFICATION_INTRODUCED_IN`, and version helper functions. There is no `versions/` directory in this tree.
 
 ## Current changeset surface
@@ -16,20 +16,20 @@ The generated protocol includes the Changesets model:
 - The old `session/diffsChanged` shape is replaced by five `changeset/*` actions: `statusChanged`, `fileSet`, `fileRemoved`, `operationsChanged`, and `cleared`.
 - `invokeChangesetOperation` lets clients invoke server-defined verbs against a changeset. The wire command and dispatch path exist even when no concrete operations are advertised yet.
 - Changeset actions are scoped to an expanded changeset URI (`<sessionUri>/changeset/<id>`); see `../changesetUri.ts` for the build/parse helpers.
-- Session teardown uses `changeset/cleared` plus the corresponding session-level lifecycle notification. There is no separate `changeset/disposed` action in the VS Code protocol copy.
+- Session teardown uses `changeset/cleared` plus the corresponding session-level lifecycle notification. There is no separate `changeset/disposed` action in the Sakai Code protocol copy.
 
 ## Updating generated protocol types
 
 1. Update the source files in the sibling `agent-host-protocol` repo.
-2. Run `npx tsx scripts/sync-agent-host-protocol.ts` from the VS Code repo.
-3. If VS Code consumers need short aliases or type guards, update the wrapper files in this directory after the sync.
+2. Run `npx tsx scripts/sync-agent-host-protocol.ts` from the Sakai Code repo.
+3. If Sakai Code consumers need short aliases or type guards, update the wrapper files in this directory after the sync.
 4. Compile. The generated registry catches missing action/notification version map entries.
 
 ### Current targeted backport
 
 The generated copy intentionally carries the optional `CreateChatParams.title` on top of the `.ahp-version` source commit `6eec1b91`. Until the recorded pin advances to an AHP commit containing this field, preserve or reapply this generated delta when syncing. Neither titles nor initial messages require an additional capability; source-based creation still uses the existing `fork` and `sideChat` capabilities.
 
-A reproducible sync from `6eec1b91` must also retain the existing VS Code-only
+A reproducible sync from `6eec1b91` must also retain the existing Sakai Code-only
 compatibility deltas: deprecated `SessionChatSummary.archived` and
 `ChatIsReadChanged` introduced in `0.10.0`.
 
@@ -39,7 +39,7 @@ Host-facing `IAgentCreateChatRequestOptions.initialMessage` uses the existing `C
 
 ## Adding optional fields to existing types
 
-Optional protocol fields are usually backwards-compatible. Add the field in the source protocol repo, sync `protocol/**`, and add wrapper exports only when VS Code code needs them.
+Optional protocol fields are usually backwards-compatible. Add the field in the source protocol repo, sync `protocol/**`, and add wrapper exports only when Sakai Code code needs them.
 
 ## Adding new action types
 
@@ -48,7 +48,7 @@ Adding a new server-produced action type is backwards-compatible when old client
 1. Add the action interface and union membership in the source protocol repo.
 2. Add the action to `ACTION_INTRODUCED_IN` in `protocol/version/registry.ts` through the generated sync.
 3. Add the reducer case in the source protocol repo and sync it into `protocol/reducers.ts`.
-4. Re-export the new action from `sessionActions.ts` when VS Code callers need the type directly.
+4. Re-export the new action from `sessionActions.ts` when Sakai Code callers need the type directly.
 5. Update `../../../protocol.md` and any affected AHP docs.
 
 ## When to bump the protocol version

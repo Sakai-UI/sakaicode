@@ -24,7 +24,7 @@ const modeAndPermissionsWhen = ContextKeyExpr.and(
 /**
  * Agent-host pickers live under `MenuId.ChatInputSecondary` group
  * `'navigation'` because non-navigation groups are routed to the overflow
- * menu by VS Code's menu/toolbar convention.
+ * menu by Sakai Code's menu/toolbar convention.
  *
  * Order layout in the secondary toolbar (existing items annotated):
  *   0    OpenSessionTargetPickerAction        (Copilot CLI - Agent Host)

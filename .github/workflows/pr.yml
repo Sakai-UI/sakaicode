@@ -807,7 +807,7 @@ jobs:
         working-directory: extensions/copilot
         run: npm run test:prompt
 
-      - name: Run Completions Core lib tests using VS Code
+      - name: Run Completions Core lib tests using Sakai Code
         working-directory: extensions/copilot
         run: xvfb-run -a npm run test:completions-core
 
@@ -894,7 +894,7 @@ jobs:
         working-directory: extensions/copilot
         run: npm run test:prompt
 
-      - name: Run Completions Core lib tests using VS Code
+      - name: Run Completions Core lib tests using Sakai Code
         working-directory: extensions/copilot
         run: npm run test:completions-core
 

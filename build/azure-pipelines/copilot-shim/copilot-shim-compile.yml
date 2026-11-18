@@ -1,4 +1,4 @@
-# Builds the native Copilot CLI shim in a VS Code CLI job, after cli-compile.yml has installed Rust and sccache, and
+# Builds the native Copilot CLI shim in a Sakai Code CLI job, after cli-compile.yml has installed Rust and sccache, and
 # stages it as <COPILOT_SHIM_ARTIFACT>.zip (Windows, macOS) or .tar.gz (Linux, Alpine). The shim is published
 # unsigned; the product build places it in bin/copilot-shim of the client and server builds before signing them.
 # The build shares the CLI's sccache directory and cache, because the sccache server that the CLI build started keeps

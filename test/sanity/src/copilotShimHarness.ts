@@ -685,7 +685,7 @@ vscode_copilot_link remove ${shellQuote(applicationName)}
 	private assertCleanEnvironment(): void {
 		for (const packageName of knownPackageNames) {
 			if (this.isPackageInstalled(packageName)) {
-				throw new Error(`Refusing to run with pre-existing VS Code package ${packageName}. Use a freshly provisioned disposable runner.`);
+				throw new Error(`Refusing to run with pre-existing Sakai Code package ${packageName}. Use a freshly provisioned disposable runner.`);
 			}
 		}
 

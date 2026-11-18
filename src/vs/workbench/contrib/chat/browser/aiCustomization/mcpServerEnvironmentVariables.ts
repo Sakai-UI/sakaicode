@@ -93,11 +93,11 @@ export function getVariableName(key: string): string | undefined {
 
 /**
  * Reads the declaration of an input from the top-level `inputs` of the file that references it, which is
- * where VS Code looks it up. Like VS Code, the last declaration with the id is used.
+ * where Sakai Code looks it up. Like Sakai Code, the last declaration with the id is used.
  */
 function getInputDeclaration(id: string, inputs: unknown): IMcpServerCustomizationMigrationInputDeclaration | McpServerCustomizationMigrationFailureReason {
 	const declaration = Array.isArray(inputs) ? inputs.filter(input => isJsonObject(input) && input.id === id).pop() : undefined;
-	// VS Code can't prompt for an input without a description, so such a server never started.
+	// Sakai Code can't prompt for an input without a description, so such a server never started.
 	if (!isJsonObject(declaration) || typeof declaration.description !== 'string') {
 		return McpServerCustomizationMigrationFailureReason.UnsupportedInputType;
 	}
@@ -107,13 +107,13 @@ function getInputDeclaration(id: string, inputs: unknown): IMcpServerCustomizati
 			if (declaration.password) {
 				return McpServerCustomizationMigrationFailureReason.UnsupportedInputType;
 			}
-			// VS Code shows a numeric default in the input box as text, so it is the same as the string.
+			// Sakai Code shows a numeric default in the input box as text, so it is the same as the string.
 			if (defaultValue !== undefined && typeof defaultValue !== 'string' && typeof defaultValue !== 'number') {
 				return McpServerCustomizationMigrationFailureReason.UnsupportedInputDefault;
 			}
 			return { type: 'promptString', ...(defaultValue !== undefined ? { default: String(defaultValue) } : {}) };
 		case 'pickString': {
-			// VS Code matches a pick default with `===`, so a default that isn't a string is never used.
+			// Sakai Code matches a pick default with `===`, so a default that isn't a string is never used.
 			if (defaultValue !== undefined && typeof defaultValue !== 'string') {
 				return McpServerCustomizationMigrationFailureReason.UnsupportedInputDefault;
 			}
@@ -123,7 +123,7 @@ function getInputDeclaration(id: string, inputs: unknown): IMcpServerCustomizati
 			if (!options || options.some(option => option === undefined)) {
 				return McpServerCustomizationMigrationFailureReason.UnsupportedInputType;
 			}
-			// VS Code only marks the option whose value equals the default, so any other default is never used.
+			// Sakai Code only marks the option whose value equals the default, so any other default is never used.
 			if (defaultValue !== undefined && !options.includes(defaultValue)) {
 				return McpServerCustomizationMigrationFailureReason.UnsupportedInputDefault;
 			}
@@ -231,7 +231,7 @@ export function getMigratedSettingNames(settingKeys: ReadonlySet<string>, source
 }
 
 /**
- * Replaces each VS Code variable in `value`, found the same way as {@link ConfigurationResolverExpression} finds them.
+ * Replaces each Sakai Code variable in `value`, found the same way as {@link ConfigurationResolverExpression} finds them.
  * `replace` also receives the offset in the result at which its replacement is written.
  */
 export function replaceConfigurationVariables(value: string, replace: (variable: Replacement, offset: number) => string): string {
@@ -255,7 +255,7 @@ export function replaceConfigurationVariables(value: string, replace: (variable:
 	return result + value.slice(copied);
 }
 
-/** The VS Code variables in every string and property name of a JSON value. */
+/** The Sakai Code variables in every string and property name of a JSON value. */
 export function getConfigurationVariables(value: unknown): Iterable<Replacement> {
 	// Wrapped, so that `windows`, `osx` and `linux` properties of the value are not applied as platform overrides.
 	return ConfigurationResolverExpression.parse({ value }).unresolved();

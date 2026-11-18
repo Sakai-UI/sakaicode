@@ -362,7 +362,7 @@ export class SettingsTreeSettingElement extends SettingsTreeElement {
 		// so we reset the default value source to the non-language-specific default value source for now.
 		this.defaultValueSource = this.setting.nonLanguageSpecificDefaultValueSource;
 
-		// Runtime restrictions affect presentation only; they are not VS Code configuration policies.
+		// Runtime restrictions affect presentation only; they are not Sakai Code configuration policies.
 		const policyValue = this.managedSettingsPresentationService.getValue(this.setting.key, inspected.value) ?? inspected.policyValue;
 		this.hasPolicyValue = policyValue !== undefined;
 		this.policyValueDescription = inspected.policyValue !== undefined

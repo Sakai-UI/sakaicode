@@ -49,7 +49,7 @@ export class BaseGHTelemetrySender implements ITelemetrySender {
 	}
 
 	private _processToken(token: CopilotToken | undefined) {
-		// Microsoft, GitHub, and VS Code organization members are all considered internal.
+		// Microsoft, GitHub, and Sakai Code organization members are all considered internal.
 		this._isInternalUser = !!token && (token.isInternal || token.isVscodeTeamMember);
 		if (!token) {
 			if (this._enhancedTelemetryLogger) {
@@ -124,7 +124,7 @@ export class BaseGHTelemetrySender implements ITelemetrySender {
 		const telemetryData = TelemetryData.createAndMarkAsIssued(eventPropertiesToSimpleObject(properties), measurements);
 		telemetryData.makeReadyForSending(this._configService, this._envService, this._telemetryConfig);
 		const newPropeties: Mutable<TelemetryEventProperties> = {};
-		// This disables VS Code's default sanitization
+		// This disables Sakai Code's default sanitization
 		for (const key in telemetryData.properties) {
 			newPropeties[key] = new TelemetryTrustedValue(telemetryData.properties[key]);
 		}

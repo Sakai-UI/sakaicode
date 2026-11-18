@@ -5,7 +5,7 @@
 
 import { ApiRequestOptions } from '../client/request.js';
 
-/** OAuth permission requested by VS Code for explicit Connector management actions. */
+/** OAuth permission requested by Sakai Code for explicit Connector management actions. */
 export const copilotConnectorsScope = 'write:plugin_gateway_connections';
 
 /** Service-owned plugin manifest and the authenticated user's catalog connection state. */

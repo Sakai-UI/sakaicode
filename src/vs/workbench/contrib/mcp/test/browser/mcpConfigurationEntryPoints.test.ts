@@ -737,7 +737,7 @@ suite('MCP configuration entry points', () => {
 			});
 		}
 
-		test('shows the active VS Code profile destination rather than the default profile', async () => {
+		test('shows the active Sakai Code profile destination rather than the default profile', async () => {
 			const fixture = setupGlobal();
 			const profileResource = URI.file('/user/profiles/custom/mcp.json');
 			fixture.instantiation.stub(IUserDataProfileService, upcastDeepPartial<IUserDataProfileService>({ currentProfile: { mcpResource: profileResource } }));
@@ -750,7 +750,7 @@ suite('MCP configuration entry points', () => {
 			]);
 		});
 
-		test('unavailable host falls back to VS Code user configuration', async () => {
+		test('unavailable host falls back to Sakai Code user configuration', async () => {
 			const fixture = setupGlobal();
 			fixture.instantiation.stub(IMcpCopilotGlobalConfigurationService, { getConfigurationResource: async () => undefined });
 			fixture.quickInput.selections.push('Command (stdio)', 'Global');
@@ -866,7 +866,7 @@ suite('MCP configuration entry points', () => {
 			});
 		}
 
-		test('package-assisted additions can still select VS Code user configuration', async () => {
+		test('package-assisted additions can still select Sakai Code user configuration', async () => {
 			const fixture = setupGlobal();
 			setupPackage(fixture, { type: 'mapped', name: 'test', server: installable.config });
 			fixture.quickInput.selections.push('NPM Package', 'Global', 'User Configuration (deprecated)');
@@ -940,7 +940,7 @@ suite('MCP configuration entry points', () => {
 		});
 
 		for (const choice of ['User Configuration (deprecated)', undefined]) {
-			test(`Copilot manifest inputs require explicit VS Code fallback: ${choice}`, async () => {
+			test(`Copilot manifest inputs require explicit Sakai Code fallback: ${choice}`, async () => {
 				const fixture = setupGlobal();
 				const inputs = [{ id: 'token', type: McpServerVariableType.PROMPT, description: 'Token', password: true }];
 				const config: IMcpServerConfiguration = { type: McpServerType.LOCAL, command: 'node', args: ['${input:token}'] };
@@ -993,7 +993,7 @@ suite('MCP configuration entry points', () => {
 			fixture.quickInput.inputs.push('test-package', 'test');
 			await new AddConfigurationAction().run(fixture.instantiation);
 			assert.deepStrictEqual({ adds: fixture.agentHostAdds, installs: fixture.installs, errors: fixture.errors.map(String) },
-				{ adds: [], installs: [], errors: ['Error: This server requires VS Code input variables. Add it to a VS Code configuration file instead of the current agent session.'] });
+				{ adds: [], installs: [], errors: ['Error: This server requires Sakai Code input variables. Add it to a Sakai Code configuration file instead of the current agent session.'] });
 		});
 
 		test('server-name cancellation has no writes or saved inputs', async () => {
@@ -1028,7 +1028,7 @@ suite('MCP configuration entry points', () => {
 			return { ...fixture, created, commands };
 		}
 
-		for (const [selection, existing] of [['Copilot Global', []], ['Copilot Global', [copilotGlobal]], ['Copilot Global', [vscodeUser]], ['VS Code User Configuration', [copilotGlobal, vscodeUser]]] as const) {
+		for (const [selection, existing] of [['Copilot Global', []], ['Copilot Global', [copilotGlobal]], ['Copilot Global', [vscodeUser]], ['Sakai Code User Configuration', [copilotGlobal, vscodeUser]]] as const) {
 			test(`opens ${selection} and offers the legacy file only when it exists (existing: ${existing.map(uri => uri.path).join(', ') || 'none'})`, async () => {
 				const fixture = setupOpenUser(copilotGlobal, [...existing]);
 				fixture.quickInput.selections.push(selection);
@@ -1044,7 +1044,7 @@ suite('MCP configuration entry points', () => {
 					opened: fixture.opened.map(uri => uri.path),
 					commands: fixture.commands,
 				}, {
-					pickers: [['Copilot Global', ...(hasVscodeUser ? ['VS Code User Configuration'] : []), 'Open MCP Customizations']],
+					pickers: [['Copilot Global', ...(hasVscodeUser ? ['Sakai Code User Configuration'] : []), 'Open MCP Customizations']],
 					descriptions: [[hasCopilotGlobal ? 'Recommended' : 'Recommended, not existing', ...(hasVscodeUser ? ['Legacy'] : []), undefined]],
 					details: [['mcp-config.json', ...(hasVscodeUser ? ['mcp.json'] : []), undefined]],
 					created: hasCopilotGlobal || selected !== copilotGlobal ? [] : [{
@@ -1073,7 +1073,7 @@ suite('MCP configuration entry points', () => {
 		});
 
 		for (const [name, resource, options] of [['unavailable Copilot Global', undefined, undefined], ['explicit legacy request', copilotGlobal, { legacy: true }]] as const) {
-			test(`${name} opens VS Code user configuration without prompting`, async () => {
+			test(`${name} opens Sakai Code user configuration without prompting`, async () => {
 				const fixture = setupOpenUser(resource, []);
 				await new OpenUserMcpResourceCommand().run(fixture.instantiation, options);
 				assert.deepStrictEqual({ pickers: fixture.quickInput.pickLabels, created: fixture.created.map(file => file.resource), opened: fixture.opened.map(uri => uri.path) },

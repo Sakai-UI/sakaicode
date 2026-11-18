@@ -162,7 +162,7 @@ suite('Copilot Agent credential sponsorship', function () {
 					probe, token: authorization, tools, results,
 					instructions: context.includes('SYNTHETIC_REPOSITORY_INSTRUCTION'),
 					environment: context.includes(workspace) || context.includes(workspace.replaceAll('\\', '/')),
-					ancestorInstructions: context.includes('VS Code Copilot Instructions'),
+					ancestorInstructions: context.includes('Sakai Code Copilot Instructions'),
 					workspaceSkill: context.includes('sponsorship-workspace-skill'),
 					normalizedPrompt,
 				});

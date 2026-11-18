@@ -63,18 +63,18 @@ function text(value: string): ChatInputAnswer {
 suite('Agent plan review compatibility', () => {
 	ensureNoDisposablesAreLeakedInTestSuite();
 
-	test('preserves the complete VS Code presentation, including URI and permission confirmation', () => {
+	test('preserves the complete Sakai Code presentation, including URI and permission confirmation', () => {
 		const request = vscodeRequest();
 		const adapter = readAgentPlanReview(JSON.parse(JSON.stringify(request)));
 		assert.deepStrictEqual(adapter?.review, request.planReview);
 	});
 
-	test('VS Code presentation takes precedence over Copilot-shaped questions', () => {
+	test('Sakai Code presentation takes precedence over Copilot-shaped questions', () => {
 		const request = { ...copilotRequest(), planReview: vscodeRequest().planReview };
 		assert.deepStrictEqual(readAgentPlanReview(request)?.review, request.planReview);
 	});
 
-	test('malformed VS Code presentation does not fall through to Copilot conventions', () => {
+	test('malformed Sakai Code presentation does not fall through to Copilot conventions', () => {
 		const requests = [null, {}, { ...vscodeRequest().planReview, actions: [null] }].map(planReview =>
 			JSON.parse(JSON.stringify({ ...copilotRequest(), planReview })));
 		assert.deepStrictEqual(requests.map(request => readAgentPlanReview(request)), [undefined, undefined, undefined]);
@@ -177,9 +177,9 @@ suite('Agent plan review compatibility', () => {
 		], [{ rejected: true }, undefined]);
 	});
 
-	for (const dialect of ['VS Code', 'Copilot'] as const) {
-		const request = dialect === 'VS Code' ? vscodeRequest() : copilotRequest();
-		const questionId = dialect === 'VS Code' ? 'opaque-question' : 'selectedAction';
+	for (const dialect of ['Sakai Code', 'Copilot'] as const) {
+		const request = dialect === 'Sakai Code' ? vscodeRequest() : copilotRequest();
+		const questionId = dialect === 'Sakai Code' ? 'opaque-question' : 'selectedAction';
 		const cases: { name: string; result: IAgentPlanReviewResult; response: ChatInputResponseKind; answers?: Record<string, ChatInputAnswer> }[] = [
 			{ name: 'approval', result: { rejected: false, actionId: 'interactive' }, response: ChatInputResponseKind.Accept, answers: { [questionId]: selected('interactive') } },
 			{ name: 'label-only approval', result: { rejected: false, action: 'Implement Plan' }, response: ChatInputResponseKind.Accept, answers: { [questionId]: selected('interactive') } },
@@ -188,22 +188,22 @@ suite('Agent plan review compatibility', () => {
 			{
 				name: 'revision feedback',
 				result: { rejected: false, feedback: ' Add tests ' },
-				response: dialect === 'VS Code' ? ChatInputResponseKind.Accept : ChatInputResponseKind.Decline,
-				answers: dialect === 'VS Code' ? { [questionId]: text('Add tests') } : { feedback: text('Add tests') },
+				response: dialect === 'Sakai Code' ? ChatInputResponseKind.Accept : ChatInputResponseKind.Decline,
+				answers: dialect === 'Sakai Code' ? { [questionId]: text('Add tests') } : { feedback: text('Add tests') },
 			},
 			{
 				name: 'approval with feedback',
 				result: { rejected: false, actionId: 'interactive', feedback: 'Add tests' },
 				response: ChatInputResponseKind.Accept,
-				answers: dialect === 'VS Code'
+				answers: dialect === 'Sakai Code'
 					? { [questionId]: selected('interactive', 'Add tests') }
 					: { [questionId]: selected('interactive'), feedback: text('Add tests') },
 			},
 			{
 				name: 'rejection with feedback',
 				result: { rejected: true, feedback: 'Add tests' },
-				response: dialect === 'VS Code' ? ChatInputResponseKind.Accept : ChatInputResponseKind.Decline,
-				answers: dialect === 'VS Code' ? { [questionId]: text('Add tests') } : { feedback: text('Add tests') },
+				response: dialect === 'Sakai Code' ? ChatInputResponseKind.Accept : ChatInputResponseKind.Decline,
+				answers: dialect === 'Sakai Code' ? { [questionId]: text('Add tests') } : { feedback: text('Add tests') },
 			},
 		];
 		for (const entry of cases) {

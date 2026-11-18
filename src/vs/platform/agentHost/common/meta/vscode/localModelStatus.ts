@@ -41,7 +41,7 @@ import {
 } from '../../localModel.js';
 
 /*
- * Validating readers for the VS Code local-model extension values: every field is checked, unknown keys are ignored,
+ * Validating readers for the Sakai Code local-model extension values: every field is checked, unknown keys are ignored,
  * malformed optional sub-objects and entries without identity are dropped, and lists are bounded.
  */
 

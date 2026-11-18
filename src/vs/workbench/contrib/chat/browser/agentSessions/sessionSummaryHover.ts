@@ -93,7 +93,7 @@ export interface ISessionSummaryHoverData {
 		readonly title: string;
 		readonly onOpen: () => void;
 	};
-	/** Application that created the session, when it was not VS Code. */
+	/** Application that created the session, when it was not Sakai Code. */
 	readonly application?: {
 		readonly label: string;
 		readonly onOpen: () => void;

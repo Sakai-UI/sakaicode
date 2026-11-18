@@ -65,8 +65,8 @@ export class McpToolCallingLoopPrompt extends PromptElement<IMcpToolCallingLoopP
 							The destination is {this.props.targetFormat}. Return exactly one named server, not a complete configuration file. Preserve the documented stdio, HTTP, or SSE transport.<br />
 							Use the preferred package runner only for a documented stdio setup. Do not replace a documented remote endpoint with a local command.<br />
 							{this.props.targetFormat === 'copilotGlobal'
-								? <>For user-specific values, ask for the name of an environment variable to set on the agent-host machine, never the value. Use the returned environment reference verbatim. VS Code input variables are not supported.<br /></>
-								: <>The input tool returns references, not literal values. Use these references verbatim, including inside URLs, headers, and arguments. Do not transform, escape, or encode them. Workspace-root configurations needing inputs require the user's approval to use VS Code configuration instead.<br /></>}
+								? <>For user-specific values, ask for the name of an environment variable to set on the agent-host machine, never the value. Use the returned environment reference verbatim. Sakai Code input variables are not supported.<br /></>
+								: <>The input tool returns references, not literal values. Use these references verbatim, including inside URLs, headers, and arguments. Do not transform, escape, or encode them. Workspace-root configurations needing inputs require the user's approval to use Sakai Code configuration instead.<br /></>}
 							{hasMcpJson ? <InstructionsWithMcpJson command={command} packageVersion={packageVersion} /> : <InstructionsWithout command={command} packageVersion={packageVersion} />}
 							<br />
 							<br />

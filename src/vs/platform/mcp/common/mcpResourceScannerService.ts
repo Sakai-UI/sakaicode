@@ -56,7 +56,7 @@ export interface IMcpResourceScannerService {
 	addMcpServers(servers: IInstallableMcpServer[], mcpResource: URI, target?: McpResourceTarget, format?: McpResourceFormat): Promise<void>;
 	/**
 	 * Updates an existing server. For `.mcp.json` and Copilot Global files only the properties
-	 * that differ between {@link previous} and {@link config} are edited, so properties VS Code
+	 * that differ between {@link previous} and {@link config} are edited, so properties Sakai Code
 	 * does not know about (such as the Copilot CLI's `tools`) are preserved.
 	 */
 	updateMcpServer(name: string, previous: IMcpServerConfiguration, config: IMcpServerConfiguration, mcpResource: URI, target?: McpResourceTarget, format?: McpResourceFormat): Promise<void>;

@@ -103,7 +103,7 @@ export const enum AgentChatMoveRefusal {
 	LegacyCatalog = 'legacyCatalog',
 	Conflict = 'conflict',
 	Unsupported = 'unsupported',
-	/** A session moves under another session only while its default chat is its only chat (Block 4, VS Code-internal). */
+	/** A session moves under another session only while its default chat is its only chat (Block 4, Sakai Code-internal). */
 	NotSingleChat = 'notSingleChat',
 	/** A chat becomes its own session only once its first turn started, which is when every agent persists its conversation. */
 	NotStarted = 'notStarted',

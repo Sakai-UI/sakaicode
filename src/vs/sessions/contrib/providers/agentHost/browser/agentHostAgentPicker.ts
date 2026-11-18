@@ -158,7 +158,7 @@ registerAction2(class extends Action2 {
 				),
 			}, {
 				// Running-session input bar — only inside the dedicated
-				// Agents Window. The regular VS Code chat editor uses the
+				// Agents Window. The regular Sakai Codeode chat editor uses the
 				// built-in mode picker for Agent Host custom agents.
 				id: MenuId.ChatInput,
 				group: 'navigation',

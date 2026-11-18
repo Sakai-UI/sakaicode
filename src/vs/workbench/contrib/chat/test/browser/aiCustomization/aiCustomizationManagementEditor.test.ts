@@ -384,7 +384,7 @@ suite('aiCustomizationManagementEditor', () => {
 			sourceUri,
 			targetUri: URI.file('/workspace/.mcp.json'),
 			reason: McpServerCustomizationMigrationFailureReason.OAuthClientSecret,
-			details: ['Client secret is stored in VS Code.'],
+			details: ['Client secret is stored in Sakai Code.'],
 		};
 		editor.setCustomizationsToMigrate(new Map(), new Map(), [exclusion]);
 		editor.setCustomizationsToMigrate(new Map(), new Map(), [{ ...exclusion, details: [] }]);
@@ -392,7 +392,7 @@ suite('aiCustomizationManagementEditor', () => {
 		editor.editorPreviewDisposables.dispose();
 
 		assert.deepStrictEqual(reasons, [
-			'Client secret is stored in VS Code.',
+			'Client secret is stored in Sakai Code.',
 			'This server cannot be migrated automatically. Update it by hand in its configuration file.',
 			undefined,
 		]);
@@ -2627,7 +2627,7 @@ suite('aiCustomizationManagementEditor', () => {
 				type: CustomizationMigrationType.McpServers,
 				servers: [],
 				candidates: hasSecret ? [] : [{ ...server, type: CustomizationMigrationType.McpServers, projectedConfiguration: { type: McpServerType.REMOTE, url: 'https://example.com/secret/mcp' } }],
-				exclusions: hasSecret ? [{ ...server, reason: McpServerCustomizationMigrationFailureReason.OAuthClientSecret, details: ['Client secret is stored in VS Code.'] }] : [],
+				exclusions: hasSecret ? [{ ...server, reason: McpServerCustomizationMigrationFailureReason.OAuthClientSecret, details: ['Client secret is stored in Sakai Code.'] }] : [],
 				discoveryComplete: true,
 				coverage: { restrictedByMcpAccess: false, restrictedByCustomizationPolicy: false },
 			};
@@ -2660,7 +2660,7 @@ suite('aiCustomizationManagementEditor', () => {
 			computedWithSecret: [true, false],
 			detailStates: [
 				{ migratable: false },
-				{ reason: 'Client secret is stored in VS Code.' },
+				{ reason: 'Client secret is stored in Sakai Code.' },
 				{ migratable: true },
 				{ reason: undefined },
 			],
@@ -3344,7 +3344,7 @@ suite('aiCustomizationManagementEditor', () => {
 			confirmations: [{
 				type: 'question',
 				message: 'Migrate 1 plugin marketplace to Copilot?',
-				detail: 'This adds the marketplace to Copilot. The Local agent will keep using the existing VS Code setting.',
+				detail: 'This adds the marketplace to Copilot. The Local agent will keep using the existing Sakai Code setting.',
 				primaryButton: 'Migrate',
 			}],
 			migrated: [[marketplace]],

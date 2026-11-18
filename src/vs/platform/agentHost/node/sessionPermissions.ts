@@ -426,7 +426,7 @@ export class SessionPermissionManager extends Disposable {
 	}
 
 	/**
-	 * Returns whether VS Code's global auto-approve setting (`chat.tools.global.autoApprove`) is enabled.
+	 * Returns whether Sakai Code's global auto-approve setting (`chat.tools.global.autoApprove`) is enabled.
 	 * When enabled, every tool call is auto-approved without changing the session's approval level in the permissions picker.
 	 */
 	/** The session that owns a chat, or the session itself; `undefined` for an unregistered chat. */

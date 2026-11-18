@@ -26,7 +26,7 @@ export function getLocalModelSafetyDisclosure(): string {
 	return localize('localModel.safetyDisclosure', "Local models may not use the same safety filters as GitHub Copilot-provided models and may be more susceptible to malicious instructions, especially when actions are automatically approved.");
 }
 
-/** Absolute path to the user's `llama-server`, the only one VS Code runs. Explicit: probe failures are shown, never bypassed. */
+/** Absolute path to the user's `llama-server`, the only one Sakai Code runs. Explicit: probe failures are shown, never bypassed. */
 export const LocalModelLlamaServerPathSettingId = 'chat.copilot.localModel.llamaServerPath';
 
 /**
@@ -112,7 +112,7 @@ export interface ILocalModelDeviceV1 {
 	readonly vendor?: LocalModelDeviceVendor;
 }
 
-/** The llama.cpp runtime: the `llama-server` of `chat.copilot.localModel.llamaServerPath`, which VS Code never installs; empty until one qualifies. */
+/** The llama.cpp runtime: the `llama-server` of `chat.copilot.localModel.llamaServerPath`, which Sakai Code never installs; empty until one qualifies. */
 export interface ILocalModelRuntimeV1 {
 	/** Version string as reported by `llama-server --version`; present exactly when the setting's `llama-server` qualified. */
 	readonly version?: string;
@@ -171,7 +171,7 @@ export interface ILocalModelOperationV1 {
 
 /** What is already on this device for a family not installed yet; drives the setup entry paths and consent text. Setup never needs llama.cpp. */
 export interface ILocalModelEntryV1 {
-	/** The model files are already on this device (VS Code-owned, or adoptable from the Copilot CLI/app). */
+	/** The model files are already on this device (Sakai Code-owned, or adoptable from the Copilot CLI/app). */
 	readonly modelFilesPresent: boolean;
 	/** Disk preflight for setup when the status was published; `volume` is the target volume's display name. The host re-checks before acting. */
 	readonly disk?: { readonly volume: string; readonly availableBytes: number; readonly requiredBytes: number };

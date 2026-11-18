@@ -41,7 +41,7 @@ export interface IAgentHostProcessExitDiagnostics {
 	readonly uptimeMs?: number;
 	readonly fatalSignature: AgentHostFatalSignature;
 	readonly exitPath: AgentHostExitPath;
-	/** The package or VS Code module that called `process.exit()`. */
+	/** The package or Sakai Code module that called `process.exit()`. */
 	readonly exitCaller?: string;
 	readonly startupFailure?: IAgentHostStartupFailure;
 	/** The working set from the most recent memory sample, in megabytes. */
@@ -90,7 +90,7 @@ export function formatAgentHostExit(path: Exclude<AgentHostExitPath, 'abrupt'>, 
 /**
  * Reduces the first frame of `stack` to a bounded module identifier: the
  * containing package in `node_modules` or the packaged `node_modules.asar`, the
- * module name of a file in VS Code's installation at `appRoot`, `node` for Node
+ * module name of a file in Sakai Code's installation at `appRoot`, `node` for Node
  * internals, or `external` for any other file, whose name may be user-chosen.
  * Paths never leave the process. Scoped packages are written as `@scope:name`,
  * because telemetry cleaning redacts values containing `/` as file paths.

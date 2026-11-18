@@ -283,7 +283,7 @@ Every section, details model, item, action, and option ID is qualified by its in
 
 ## 5. Contract sketches
 
-These sketches describe the proposed boundaries, not a drop-in implementation. Existing VS Code primitives such as `URI`, `IObservable`, `IDisposable`, and `CancellationToken` are used conceptually. Only serializable DTOs cross process boundaries; runtime models and callbacks remain in their selected provider runtime.
+These sketches describe the proposed boundaries, not a drop-in implementation. Existing Sakai Code primitives such as `URI`, `IObservable`, `IDisposable`, and `CancellationToken` are used conceptually. Only serializable DTOs cross process boundaries; runtime models and callbacks remain in their selected provider runtime.
 
 ### 5.1 Registration and lifetime
 
@@ -984,7 +984,7 @@ A capable host exposes the corresponding capability-gated protocol surface:
 
 Keep compact artifact records and main/section summaries separate from details streams, high-churn integration state, and execution history. Do not inflate every session summary with raw check lists, scorecards, or transcripts.
 
-Do not change the upstream Agent Host Protocol or its generated files for this framework. Use the existing VS Code extension-protocol mechanism: initialize metadata advertises `vscode.artifactIntegrations: 1`; requests use `vscode/artifactIntegrations`; updates use `vscode/artifactIntegrations/update`. Subscription IDs and monotonically increasing revisions identify each projected stream. Message correlation uses the `vscode.artifactIntegrationRun` metadata slot. Unknown capability versions remain unresolved rather than triggering fallback.
+Do not change the upstream Agent Host Protocol or its generated files for this framework. Use the existing Sakai Code extension-protocol mechanism: initialize metadata advertises `vscode.artifactIntegrations: 1`; requests use `vscode/artifactIntegrations`; updates use `vscode/artifactIntegrations/update`. Subscription IDs and monotonically increasing revisions identify each projected stream. Message correlation uses the `vscode.artifactIntegrationRun` metadata slot. Unknown capability versions remain unresolved rather than triggering fallback.
 
 The private request union covers acquisition/release, revision-checked configuration, invocation, cancellation/reconciliation, details acquisition/loading, and paged history. Reconnect restores read subscriptions, never side-effect requests. Older clients keep ordinary artifacts. A newer client with an unsupported host consumes its local runtime through the same facade and never sends unsupported integration RPCs to that host.
 
@@ -1006,12 +1006,12 @@ Coordinator placement and provider placement are separate choices. The same logi
 | --- | --- | --- |
 | Host-resident | The owning agent host | Independent of connected UIs, subject to its dependencies and authorization. |
 | Client-resident built-in | The client fallback environment, using the shared platform implementation | Requires the client runtime and target-host connection. No extension host is required. |
-| Client-bound extension | An extension host reached through a connected VS Code client | Requires that runtime and its bridge to the selected coordinator. Closing an artifact view does not end registration; losing the runtime or bridge does. |
+| Client-bound extension | An extension host reached through a connected Sakai Code client | Requires that runtime and its bridge to the selected coordinator. Closing an artifact view does not end registration; losing the runtime or bridge does. |
 
 "Client-bound" describes the connection and lifetime, not necessarily a physical machine. The extension host can be local, remote, or a web worker; the agent host can independently be local or remote. Do not assume matching filesystem paths, processes, credentials, or network access.
 
 ```text
-Extension host             VS Code client bridge          Selected coordinator
+Extension host             Sakai Code client bridge          Selected coordinator
   integration code  <--->  registration/RPC adapter <---> integration proxy
   observations                                            shared coordinator core
   details models                                          + environment adapters

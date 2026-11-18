@@ -47,7 +47,7 @@ const internalOrganizations = [
 	{ name: 'Microsoft 2', organization: '7184f66dfcee98cb5f08a1cb936d5225' },
 	{ name: 'Microsoft 3', organization: '1cb18ac6eedd49b43d74a1c5beb0b955' },
 	{ name: 'Microsoft 4', organization: 'ea9395b9a9248c05ee6847cbd24355ed' },
-	{ name: 'VS Code', organization: '551cca60ce19654d894e786220822482' },
+	{ name: 'Sakai Code', organization: '551cca60ce19654d894e786220822482' },
 ];
 
 function createInternalToken(organization: string): CopilotToken {
@@ -427,7 +427,7 @@ suite('GitHub Telemetry Sender', function () {
 		expect(mockLogger.logUsage).toHaveBeenCalledOnce();
 	});
 
-	test('should not send restricted telemetry for VS Code team members', () => {
+	test('should not send restricted telemetry for Sakai Code team members', () => {
 		mockTokenStore.copilotToken = new CopilotToken(createTestExtendedTokenInfo({ token: 'rt=1;tid=vscodeTeam', organization_list: [], isVscodeTeamMember: true }));
 		sender.sendEnhancedTelemetryEvent('restrictedEvent', { prompt: 'user code' });
 		sender.sendEnhancedTelemetryErrorEvent('restrictedError', { prompt: 'user code' });

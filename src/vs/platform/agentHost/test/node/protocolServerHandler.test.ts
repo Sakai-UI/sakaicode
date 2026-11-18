@@ -2949,7 +2949,7 @@ suite('ProtocolServerHandler', () => {
 		let relayHandler: ProtocolServerHandler | undefined;
 		const registration = disposables.add(new MissionControlEnvironment({
 			userDataPath: userData,
-			name: 'VS Code OSS',
+			name: 'Sakai Code OSS',
 			fetch: fakeFetch,
 			attach: (relay, roots) => {
 				relayHandler = new ProtocolServerHandler(
@@ -5059,7 +5059,7 @@ suite('ProtocolServerHandler', () => {
 		{ name: 'Agents window', clientInfo: agentsWindowAgentHostClientInfo, vscode: true, provider: 'copilotcli' },
 		{ name: 'mobile', clientInfo: { name: 'mobile-client' }, vscode: false, provider: 'copilotcli' },
 		{ name: 'unmarked peer', clientInfo: undefined, vscode: false, provider: 'copilotcli' },
-		{ name: 'Claude in VS Code', clientInfo: editorWindowAgentHostClientInfo, vscode: true, provider: 'claude' },
+		{ name: 'Claude in Sakai Code', clientInfo: editorWindowAgentHostClientInfo, vscode: true, provider: 'claude' },
 		{ name: 'Claude on mobile', clientInfo: { name: 'mobile-client' }, vscode: false, provider: 'claude' },
 	]) {
 		const selections: { id: string; config: Record<string, JsonPrimitive>; legacy: Record<string, JsonPrimitive>; conflicting: Record<string, JsonPrimitive> }[] = [
@@ -5069,7 +5069,7 @@ suite('ProtocolServerHandler', () => {
 		];
 		for (const selection of selections.flatMap(selection => [
 			{ ...selection, source: 'canonical', input: selection.config },
-			{ ...selection, source: 'VS Code', input: selection.legacy },
+			{ ...selection, source: 'Sakai Code', input: selection.legacy },
 			{ ...selection, source: 'conflicting', input: { ...selection.conflicting, ...selection.legacy } },
 		])) {
 			test(`${scenario.name} preserves shared ${selection.id} options from ${selection.source} through snapshots, updates and replay`, async () => {
@@ -7441,7 +7441,7 @@ suite('ProtocolServerHandler', () => {
 		assert.strictEqual(findNotifications(transportB.sent, 'root/sessionAdded').length, 1);
 	});
 
-	test('mixed identities are visible to standard clients but not identified legacy VS Code clients', async () => {
+	test('mixed identities are visible to standard clients but not identified legacy Sakai Code clients', async () => {
 		for (const provider of ['copilotcli', 'codex', 'claude']) {
 			for (const scheme of [provider, 'ahp-session']) {
 				agentService.listedSessions.push({ session: URI.parse(`${scheme}:/${provider}-${scheme}`), provider, startTime: 1000, modifiedTime: 2000 });
@@ -7525,7 +7525,7 @@ suite('ProtocolServerHandler', () => {
 		]);
 	});
 
-	test('standard session addition, summary changes and removal are hidden only from legacy VS Code', () => {
+	test('standard session addition, summary changes and removal are hidden only from legacy Sakai Code', () => {
 		const legacy = connectClient('old', ['ahp-root://'], editorWindowAgentHostClientInfo);
 		const standard = connectClient('external-standard', ['ahp-root://']);
 		legacy.sent.length = 0;
@@ -9011,7 +9011,7 @@ suite('ProtocolServerHandler', () => {
 			});
 		});
 
-		suite('moveSession (VS Code-internal, Block 4)', () => {
+		suite('moveSession (Sakai Code-internal, Block 4)', () => {
 			const targetUri = URI.from({ scheme: 'copilot', path: '/move-target' }).toString();
 			let clients = 0;
 
@@ -9509,7 +9509,7 @@ suite('ProtocolServerHandler', () => {
 		transport.simulateMessage(request(1, 'initialize', {
 			protocolVersions: [PROTOCOL_VERSION],
 			clientId: 'tunnel-client',
-			clientInfo: { name: 'vscode-agents-window', version: '1.2.3', title: 'VS Code Agents Window' },
+			clientInfo: { name: 'vscode-agents-window', version: '1.2.3', title: 'Sakai Code Agents Window' },
 			_meta: {
 				'vscode.clientConnectionKind': AgentHostClientConnectionKind.DevTunnel,
 				'vscode.telemetryLevel': 'all',

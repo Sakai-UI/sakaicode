@@ -185,7 +185,7 @@ scripts/
 
 ## Prerequisites
 
-- VS Code compiled (`out/` at the repo root):
+- Sakai Code compiled (`out/` at the repo root):
   ```bash
   npm install && npm run compile
   ```

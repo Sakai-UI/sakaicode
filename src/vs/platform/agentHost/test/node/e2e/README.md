@@ -6,7 +6,7 @@ They do this by recording the model traffic once (against real CAPI) into commit
 
 > **New here?** Read [Mental model](#mental-model), then [Running the tests](#running-the-tests). Writing a test? Jump to [Writing a new test](#writing-a-new-test). CI is red? Jump to [Troubleshooting](#troubleshooting).
 
-> These are **e2e tests**. The `*.integrationTest.ts` file suffix and `test-integration.sh` script are just the VS Code test-runner conventions they hook into.
+> These are **e2e tests**. The `*.integrationTest.ts` file suffix and `test-integration.sh` script are just the Sakai Code test-runner conventions they hook into.
 
 ---
 
@@ -62,7 +62,7 @@ Key properties:
 - **Strict on replay**: a request with no recorded response is a hard cache miss that fails the test — CI can never silently reach real CAPI.
 - **Complete on replay**: every recorded model response must be consumed before teardown, so a provider that stops early cannot pass by leaving the remainder of its fixture unused.
 - **Ancillary bootstrap endpoints are stubbed, not recorded** (see [What's stubbed](#whats-stubbed-vs-recorded)) — keeps identity, tokens, and the model catalog out of fixtures.
-- **Isolated persistent state**: each provider suite uses a temporary home and VS Code user-data directory. Provider config roots resolve under that home, with ambient overrides such as `CLAUDE_CONFIG_DIR` and `CODEX_HOME` cleared, so local config, MCP servers, and session state cannot affect the run. Teardown removes the directory after the agent host exits.
+- **Isolated persistent state**: each provider suite uses a temporary home and Sakai Code user-data directory. Provider config roots resolve under that home, with ambient overrides such as `CLAUDE_CONFIG_DIR` and `CODEX_HOME` cleared, so local config, MCP servers, and session state cannot affect the run. Teardown removes the directory after the agent host exits.
 - **Canonical temporary paths**: `createTestDirectory(...)` resolves each allocated directory with native `realpath` before it is used in AHP, prompts, or provider configuration. Windows short/long names and macOS symlink aliases therefore share one filesystem identity. Callers still track the returned directory for cleanup.
 - **No background Git maintenance**: use `initTestGitRepo(...)` for test repositories, including `{ bare: true }` for remotes. It sets a local test identity and disables both automatic garbage collection and auto-maintenance, preventing unrelated background Git processes from retaining Windows handles during teardown. Clones disable both settings on the clone command itself and persist them with `disableTestGitMaintenance(...)` before further Git operations.
 
@@ -276,7 +276,7 @@ A mismatch fails the test as `[capi-replay] N model request mismatch(es)` and pr
 
 ## Running the tests
 
-Runner, coverage, Windows launch support, and the Linux mount wrapper live under `test/integration/agentHost/`; package commands and the general integration entrypoints invoke them. The mount wrapper is test infrastructure, not a registered VS Code filesystem provider.
+Runner, coverage, Windows launch support, and the Linux mount wrapper live under `test/integration/agentHost/`; package commands and the general integration entrypoints invoke them. The mount wrapper is test infrastructure, not a registered Sakai Code filesystem provider.
 
 Replay is the default — no setup, no token:
 
@@ -332,7 +332,7 @@ If a recognized failure prevents later model turns, pass `{ allowUnconsumedRespo
 
 Each test needs an agent host server (a forked subprocess) fronted by a `CapiReplayProxy`. `AgentHostE2EServerLease` (in `harness/agentHostE2ETestHarness.ts`) owns that lifecycle and picks one of two strategies:
 
-The lease also owns isolated data directories. Servers normally share one directory as their home and VS Code user-data directory, with provider-specific config overrides prevented from escaping it, so both shared and provider-specific scenarios are isolated from developer-machine configuration.
+The lease also owns isolated data directories. Servers normally share one directory as their home and Sakai Code user-data directory, with provider-specific config overrides prevented from escaping it, so both shared and provider-specific scenarios are isolated from developer-machine configuration.
 
 The parallel runner defaults to `--storage split` on Linux CI: the selected replay suite uses an executable, private 4 GiB tmpfs mount, followed by required disk-backed persistence and lifecycle tests. SQLite remains file-backed in both passes, including migrations, transactions, connection close/reopen, idle eviction, deletion, and host restart. The disk pass covers session history and provider context across restart, archived-session restoration, automation definition and failed-run persistence, cancelled-request deduplication, ordered/duplicate-turn cold resume, and detached-worktree archive/restart/deletion recovery. A failure in either pass fails the run. Host-process restarts preserve tmpfs files; machine restart and physical-storage durability are not covered by tmpfs.
 
@@ -513,7 +513,7 @@ The Agent Host model-default integration in [`copilotManagedModelConfiguration.t
 
 Run this suite without native model or permission policy. Its temporary home and mock server do not isolate machine-wide MDM, registry, or managed-settings files; the setup preflight fails explicitly if device policy controls the model, Auto/Fusion tier, effort, context, or permissions. Unrelated device settings, such as remote-control policy, do not block the local SDK scenarios. Do not interpret results from a conflicting device-governed run as evidence about the synthetic server policy, or remove machine policy automatically to make the tests pass.
 
-The [github/copilot-agent-runtime#26681](https://github.com/github/copilot-agent-runtime/issues/26681) test characterizes unsupported effort being forwarded to synthetic inference even without strict enforcement; a passing characterization test is not a fix. The separate strict SDK resume scenario for [github/copilot-agent-runtime#26739](https://github.com/github/copilot-agent-runtime/issues/26739) now specifies successful policy reconciliation and retained history but is skipped while the runtime intermittently rejects it. Requiring that rejection as an expected failure is itself flaky: the identical scenario can also resume successfully under the new lock. The narrowly gated scenario and reproduction are tracked in [KNOWN_ISSUES.md](./KNOWN_ISSUES.md#copilot-strict-managed-model-resume-is-nondeterministic); default-only resume tests remain enabled. VS Code does not enable strict model enforcement. Unsupported effort validation still requires a runtime fix; use supported model/effort combinations for manual testing.
+The [github/copilot-agent-runtime#26681](https://github.com/github/copilot-agent-runtime/issues/26681) test characterizes unsupported effort being forwarded to synthetic inference even without strict enforcement; a passing characterization test is not a fix. The separate strict SDK resume scenario for [github/copilot-agent-runtime#26739](https://github.com/github/copilot-agent-runtime/issues/26739) now specifies successful policy reconciliation and retained history but is skipped while the runtime intermittently rejects it. Requiring that rejection as an expected failure is itself flaky: the identical scenario can also resume successfully under the new lock. The narrowly gated scenario and reproduction are tracked in [KNOWN_ISSUES.md](./KNOWN_ISSUES.md#copilot-strict-managed-model-resume-is-nondeterministic); default-only resume tests remain enabled. Sakai Code does not enable strict model enforcement. Unsupported effort validation still requires a runtime fix; use supported model/effort combinations for manual testing.
 
 Managed effort defaults are validated against the session's model catalog; readback tests load that catalog before asserting applied defaults. Auto accepts a routing tier rather than a session-level reasoning effort. The on-device bridge suite checks explicit thinking choices on direct model rows and the routed model's default effort under Auto, and separately asserts that Auto rejects an explicit session effort before routing.
 

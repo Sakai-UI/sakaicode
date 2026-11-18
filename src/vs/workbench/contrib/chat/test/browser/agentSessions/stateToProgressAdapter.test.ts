@@ -211,7 +211,7 @@ suite('stateToProgressAdapter', () => {
 		});
 	});
 
-	test('Copilot attachment details survive history alongside VS Code metadata', () => {
+	test('Copilot attachment details survive history alongside Sakai Code metadata', () => {
 		const detail = { type: 'selection', text: 'captured text', filePath: '/remote/file.ts', future: { value: true } };
 		const metadata = { 'copilot.attachmentDetail': detail, browserView: null };
 		const turn = createTurn({
@@ -574,7 +574,7 @@ suite('stateToProgressAdapter', () => {
 			});
 		}
 
-		test('restores VS Code plan-review presentation, mapped plan URI and selected action', () => {
+		test('restores Sakai Code plan-review presentation, mapped plan URI and selected action', () => {
 			const request: ChatInputRequestWithPlanReview = {
 				id: 'vscode-plan',
 				planReview: {
@@ -2176,7 +2176,7 @@ suite('stateToProgressAdapter', () => {
 		}
 
 		for (const name of [undefined, 'Image Preview']) {
-			test(`uses structured image identity with ${name ? 'a display name' : 'an id fallback'} on a non-VS Code host`, () => {
+			test(`uses structured image identity with ${name ? 'a display name' : 'an id fallback'} on a non-Sakai Code host`, () => {
 				const backendSession = URI.parse('other-host:/opaque-resource');
 				const expectedName = name ?? 'provider/image-preview';
 				const metadata = { 'vscode.imageGeneration': { requestedModel: { id: 'provider/image-preview', name } } };
@@ -3884,13 +3884,13 @@ suite('stateToProgressAdapter', () => {
 				confirmed: ToolCallConfirmationReason.NotNeeded,
 				success: true,
 				pastTenseMessage: 'Read README',
-				content: [{ type: ToolResultContentType.Text, text: '# VS Code' }],
+				content: [{ type: ToolResultContentType.Text, text: '# Sakai Code' }],
 			});
 
 			const details = IChatToolInvocation.resultDetails(invocation);
 			assertInputOutputDetails(details);
 			assert.strictEqual(details.input, '{"path":"README.md"}');
-			assert.deepStrictEqual(details.output, [{ type: 'embed', value: '# VS Code', isText: true, mimeType: 'text/plain' }]);
+			assert.deepStrictEqual(details.output, [{ type: 'embed', value: '# Sakai Code', isText: true, mimeType: 'text/plain' }]);
 			assert.strictEqual(details.isError, false);
 		});
 

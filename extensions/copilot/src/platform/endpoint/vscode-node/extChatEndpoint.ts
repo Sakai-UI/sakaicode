@@ -33,12 +33,12 @@ import { thinkingOriginToMetadata } from '../../thinking/common/thinking';
 import { ExtensionContributedChatTokenizer } from './extChatTokenizer';
 
 /**
- * Internal model options transported across VS Code's extension-contributed language model boundary.
+ * Internal model options transported across Sakai Code's extension-contributed language model boundary.
  */
 export interface ExtensionLanguageModelRequestOptions extends OTelModelOptions {
 	readonly _enableThinking?: boolean;
 	readonly _conversationId?: string;
-	/** The VS Code core feature that made the request, e.g. `thinkingTitle`; only honored for core requests. */
+	/** The Sakai Code core feature that made the request, e.g. `thinkingTitle`; only honored for core requests. */
 	readonly _requestPurpose?: string;
 }
 
@@ -91,7 +91,7 @@ export class ExtensionContributedChatEndpoint implements IChatEndpoint {
 	}
 
 	get maxOutputTokens(): number {
-		// The VS Code API doesn't expose max output tokens, use a reasonable default
+		// The Sakai Code API doesn't expose max output tokens, use a reasonable default
 		return 8192;
 	}
 
@@ -155,7 +155,7 @@ export class ExtensionContributedChatEndpoint implements IChatEndpoint {
 	}
 
 	public acquireTokenizer(): ITokenizer {
-		// Use the extension-contributed tokenizer that leverages the VS Code language model API
+		// Use the extension-contributed tokenizer that leverages the Sakai Code language model API
 		return new ExtensionContributedChatTokenizer(this.languageModel);
 	}
 

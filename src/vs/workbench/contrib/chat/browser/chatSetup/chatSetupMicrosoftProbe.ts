@@ -34,7 +34,7 @@ const ENTRA_GITHUB_AUDIENCE_SCOPE = '12f6db80-0741-4a7e-b9c5-b85d737b3a31/.defau
 
 /**
  * Asks the Microsoft provider for silent tokens from the work or school accounts the native broker
- * knows about, including accounts the user has not yet allowed VS Code to use. Handled in
+ * knows about, including accounts the user has not yet allowed Sakai Code to use. Handled in
  * `extensions/microsoft-authentication`.
  */
 const INCLUDE_UNAPPROVED_ACCOUNTS_OPTION = `${WORKBENCH_ONLY_SESSION_OPTION_PREFIX}IncludeUnapprovedAccounts`;

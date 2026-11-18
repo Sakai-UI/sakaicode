@@ -5,7 +5,7 @@
 
 pub(crate) const LEGACY_INSPECTION_LIMIT: usize = 128 * 1024;
 
-/// Whether `bytes`, the start of a candidate file, is a script shim that an earlier version of VS Code wrote. Those
+/// Whether `bytes`, the start of a candidate file, is a script shim that an earlier version of Sakai Code wrote. Those
 /// shims were written as UTF-8, so text in another encoding, such as a `.cmd` file in the OEM code page or a UTF-16
 /// `.ps1` file, is never one.
 pub(crate) fn is_legacy_wrapper(bytes: &[u8]) -> bool {

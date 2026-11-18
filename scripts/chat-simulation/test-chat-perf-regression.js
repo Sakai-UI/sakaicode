@@ -111,7 +111,7 @@ function parseArgs() {
 					'Options:',
 					'  --runs <n>          Number of runs per scenario (default: 5)',
 					'  --scenario <id>     Scenario to run (repeatable; default: all)',
-					'  --build <path|ver>  Path to VS Code build, or a version to download',
+					'  --build <path|ver>  Path to Sakai Code build, or a version to download',
 					'                       (e.g. "1.110.0", "insiders", commit hash, or local path)',
 					'  --baseline <path>   Compare against a baseline JSON file',
 					'  --baseline-build <v> Version or path to benchmark as baseline',
@@ -123,9 +123,9 @@ function parseArgs() {
 					'  --threshold <frac>  Regression threshold fraction (default: 0.2 = 20%)',
 					'  --production-build  Build a local bundled package (via gulp vscode) for',
 					'                       apples-to-apples comparison against a release baseline',
-					'  --setting <k=v>     Set a VS Code setting override for all builds (repeatable)',
-					'  --test-setting <k=v> Set a VS Code setting override for test build only',
-					'  --baseline-setting <k=v> Set a VS Code setting override for baseline build only',
+					'  --setting <k=v>     Set a Sakai Code setting override for all builds (repeatable)',
+					'  --test-setting <k=v> Set a Sakai Code setting override for test build only',
+					'  --baseline-setting <k=v> Set a Sakai Code setting override for baseline build only',
 					'                       e.g. --setting chat.experimental.incrementalRendering.enabled=true',
 					'  --no-cache          Ignore cached baseline data, always run fresh',
 					'  --force             Skip build mode mismatch confirmation',
@@ -186,7 +186,7 @@ function buildModeLabel(mode) {
 // -- Production build --------------------------------------------------------
 
 /**
- * Build a local production (bundled) VS Code package using `gulp vscode`.
+ * Build a local production (bundled) Sakai Code package using `gulp vscode`.
  * Returns the path to the Electron executable in the packaged output.
  *
  * The gulp task compiles TypeScript, bundles JS, and packages with Electron
@@ -363,7 +363,7 @@ function exceedsThreshold(threshold, change, absoluteDelta) {
  * @param {string} runIndex
  * @param {string} runDir - timestamped run directory for diagnostics
  * @param {'baseline' | 'test'} role - whether this is a baseline or test run
- * @param {Record<string, any>} [settingsOverrides] - custom VS Code settings
+ * @param {Record<string, any>} [settingsOverrides] - custom Sakai Code settings
  * @param {{ heapSnapshots?: boolean }} [runOpts] - additional run options
  * @returns {Promise<RunMetrics>}
  */
@@ -845,14 +845,14 @@ async function runOnce(electronPath, scenario, mockServer, verbose, runIndex, ru
 		await vscode.close();
 	}
 
-	// Read the trace file written by VS Code on exit via --trace-startup-file
+	// Read the trace file written by Sakai Code on exit via --trace-startup-file
 	/** @type {Array<any>} */
 	let traceEvents = [];
 	try {
 		const traceData = JSON.parse(fs.readFileSync(tracePath, 'utf-8'));
 		traceEvents = traceData.traceEvents || [];
 	} catch {
-		// Trace file may not exist if VS Code crashed before shutdown
+		// Trace file may not exist if Sakai Code crashed before shutdown
 	}
 
 	// Extract code/chat/* perf marks from blink.user_timing trace events.

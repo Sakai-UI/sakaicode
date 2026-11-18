@@ -355,7 +355,7 @@ pub(crate) fn run<R: Runtime>(
 	);
 	let (clear, arguments) = match invocation.result {
 		Ok(Invocation::Launch { clear, arguments }) => (clear, arguments),
-		// Commands for VS Code report and exit; they never launch the Copilot CLI.
+		// Commands for Sakai Code report and exit; they never launch the Copilot CLI.
 		Ok(Invocation::Probe(options)) => return setup::probe(runtime, target, &options),
 		Ok(Invocation::Policy) => return report_policy(runtime),
 		Ok(Invocation::Install(options))
@@ -472,7 +472,7 @@ fn request_install<R: Runtime>(
 ) -> Result<Option<InstallerRoute>, ApplicationExit> {
 	if runtime.copilot_cli_command_disabled() {
 		runtime.write_message(&format!(
-			"GitHub Copilot CLI was not found. Installing it from VS Code is turned off by the {} policy; contact your administrator.",
+			"GitHub Copilot CLI was not found. Installing it from Sakai Code is turned off by the {} policy; contact your administrator.",
 			setup::COPILOT_CLI_COMMAND_POLICY
 		));
 		return Err(ApplicationExit::Code(
@@ -1827,7 +1827,7 @@ mod tests {
 				10,
 				0,
 				vec![String::from(
-					"GitHub Copilot CLI was not found. Installing it from VS Code is turned off by the CopilotCliCommand policy; contact your administrator."
+					"GitHub Copilot CLI was not found. Installing it from Sakai Code is turned off by the CopilotCliCommand policy; contact your administrator."
 				)],
 				1,
 				7,
@@ -1986,7 +1986,7 @@ mod tests {
 				1,
 				0,
 				vec![String::from(
-					"GitHub Copilot CLI couldn't be installed: installing GitHub Copilot CLI from VS Code is turned off by the CopilotCliCommand policy"
+					"GitHub Copilot CLI couldn't be installed: installing GitHub Copilot CLI from Sakai Code is turned off by the CopilotCliCommand policy"
 				)],
 			)
 		);

@@ -750,7 +750,7 @@ export interface IModelCatalogOptions {
 	readonly storage?: Pick<IAgentHostStorageService, 'get' | 'set'>;
 	readonly log: ILogService;
 	readonly telemetry?: Pick<ITelemetryService, 'publicLog2'>;
-	/** VS Code's version, named in the search's User-Agent. */
+	/** Sakai Code's version, named in the search's User-Agent. */
 	readonly productVersion?: string;
 	readonly now?: () => number;
 	/** Backoff delay (tests make it immediate). */

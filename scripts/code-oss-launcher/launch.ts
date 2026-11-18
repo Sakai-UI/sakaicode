@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-// Launches Code OSS (VS Code from sources) with an isolated copy of a user-data-dir and unique
+// Launches Code OSS (Sakai Code from sources) with an isolated copy of a user-data-dir and unique
 // debugger ports. Prints exactly one JSON line to stdout once the renderer's CDP endpoint is
 // ready; all diagnostics go to stderr. With --wait the launcher owns the application's lifetime.
 
@@ -417,7 +417,7 @@ function runPreLaunch(repo: string, logFile: string): Promise<boolean> {
  */
 async function startCode(repo: string, codeScript: string, launchArgs: readonly string[], logFile: string, wait: boolean) {
 	const env: NodeJS.ProcessEnv = { ...process.env, VSCODE_SKIP_PRELAUNCH: '1' };
-	// Host-only configuration, commonly inherited from VS Code's integrated terminal and agent runtimes
+	// Host-only configuration, commonly inherited from Sakai Code's integrated terminal and agent runtimes
 	for (const name of ['ELECTRON_RUN_AS_NODE', 'GIT_CONFIG_COUNT', 'GIT_CONFIG_PARAMETERS', 'CODE_OSS_DEV_REFS_VOLUMES', 'UV_THREADPOOL_SIZE']) {
 		delete env[name];
 	}

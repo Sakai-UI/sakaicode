@@ -1,6 +1,6 @@
 {
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
-	"title": "VS Code Linux Copilot shim package lifecycle fixtures",
+	"title": "Sakai Code Linux Copilot shim package lifecycle fixtures",
 	"type": "object",
 	"required": ["schemaVersion", "fixtureSetId", "generatedAt", "helper", "fixtures"],
 	"properties": {

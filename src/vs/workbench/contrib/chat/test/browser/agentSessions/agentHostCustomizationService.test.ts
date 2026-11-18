@@ -423,7 +423,7 @@ suite('AbstractAgentHostCustomizationService', () => {
 			{ ...mcpServer('host-id-9c1e', 'computer-use'), _meta: withMcpServerSourcePluginMeta(withMcpServerSourceMeta(undefined, 'builtin'), 'computer-use') },
 			mcpServer('host-id-2b4d', 'without-extension'),
 			{ ...mcpServer('vscode-host-github', 'github-mcp-server'), _meta: withMcpServerControllingSettingMeta(withMcpServerSourceMeta(undefined, 'builtin'), 'chat.agentHost.githubMcpServer.enabled') },
-			// A conforming non-VS Code host may bundle its own server under the same name without declaring a setting.
+			// A conforming non-Sakai Code host may bundle its own server under the same name without declaring a setting.
 			{ ...mcpServer('urn:other-host:servers/0', 'github-mcp-server'), uri: 'https://other-host.example/servers/github', _meta: withMcpServerSourceMeta(undefined, 'builtin') },
 		]));
 

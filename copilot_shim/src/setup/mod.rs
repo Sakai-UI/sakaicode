@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-//! The `--vscode-shim probe|install` commands. They report to VS Code setup through INI files and never launch the
+//! The `--vscode-shim probe|install` commands. They report to Sakai Code setup through INI files and never launch the
 //! Copilot CLI. `install` also backs the interactive first-use install on Windows.
 
 use std::ffi::OsString;
@@ -28,10 +28,10 @@ pub(crate) mod windows;
 #[cfg(windows)]
 pub(crate) const CLI_INSTALL_FOLDER: &str = "GitHubCopilotCLI";
 
-/// Version of the setup contract. VS Code setup rejects probe results that report a different version.
+/// Version of the setup contract. Sakai Code setup rejects probe results that report a different version.
 pub(crate) const PROTOCOL_VERSION: u32 = 1;
 
-/// The VS Code policy that turns off the `copilot` command that VS Code provides, including installing the CLI.
+/// The Sakai Code policy that turns off the `copilot` command that Sakai Code provides, including installing the CLI.
 pub(crate) const COPILOT_CLI_COMMAND_POLICY: &str = "CopilotCliCommand";
 
 #[cfg(windows)]
@@ -166,7 +166,7 @@ impl<R: FileSystemEffects> FileSystemEffects for SearchPathRuntime<'_, R> {
 	}
 }
 
-/// Finds the first Copilot CLI candidate without running it. Other shims and the old VS Code script shims are excluded.
+/// Finds the first Copilot CLI candidate without running it. Other shims and the old Sakai Code script shims are excluded.
 fn find_cli<R>(runtime: &R, search_path: Option<OsString>) -> Result<Option<PathBuf>, String>
 where
 	R: EnvironmentEffects + FileSystemEffects,
@@ -463,7 +463,7 @@ pub(crate) trait InstallReporter {
 	fn cancelled(&self) -> bool;
 }
 
-/// Reports progress to VS Code setup through a file that is rewritten at least every second while work continues.
+/// Reports progress to Sakai Code setup through a file that is rewritten at least every second while work continues.
 #[cfg_attr(not(windows), allow(dead_code))]
 struct FileReporter {
 	progress_file: Option<PathBuf>,
@@ -576,7 +576,7 @@ where
 		InstallOutcome::failed(
 			InstallStatus::Policy,
 			format!(
-				"installing GitHub Copilot CLI from VS Code is turned off by the {COPILOT_CLI_COMMAND_POLICY} policy"
+				"installing GitHub Copilot CLI from Sakai Code is turned off by the {COPILOT_CLI_COMMAND_POLICY} policy"
 			),
 		)
 	});

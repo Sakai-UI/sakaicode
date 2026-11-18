@@ -2632,7 +2632,7 @@ export class AgentHostProtocolClient extends Disposable implements IAgentConnect
 	}
 
 	/**
-	 * `value` with the default chat an older VS Code host did not advertise
+	 * `value` with the default chat an older Sakai Code host did not advertise
 	 * ({@link getOlderHostDefaultChat}). Every full session state and summary
 	 * the host sends passes through here (subscribe, reconnect and restore
 	 * snapshots, listings, `root/sessionAdded`), so the rest of the client
@@ -2864,7 +2864,7 @@ export class AgentHostProtocolClient extends Disposable implements IAgentConnect
 			}
 			switch (msg.method) {
 				case 'action': {
-					// Protocol envelope → VS Code envelope (superset of action types)
+					// Protocol envelope → Sakai Code envelope (superset of action types)
 					const envelope = msg.params;
 					this._serverSeq = Math.max(this._serverSeq, envelope.serverSeq);
 					this._onDidAction.fire(normalizeLegacyActionEnvelope(envelope));
@@ -3274,7 +3274,7 @@ export class AgentHostProtocolClient extends Disposable implements IAgentConnect
 		return this._dispatchRequest<CommandMap[M]['result']>(method, params);
 	}
 
-	/** Send a JSON-RPC request for a VS Code extension method (not in the protocol spec). */
+	/** Send a JSON-RPC request for a Sakai Code extension method (not in the protocol spec). */
 	private _sendExtensionRequest<M extends keyof IAgentHostExtensionCommandMap>(method: M, params?: IAgentHostExtensionCommandMap[M]['params']): Promise<IAgentHostExtensionCommandMap[M]['result']> {
 		return this._dispatchRequest<IAgentHostExtensionCommandMap[M]['result']>(method, params);
 	}

@@ -289,7 +289,7 @@ export function setup(context: TestContext) {
 			args.push('--disable-namespace-sandbox');
 		}
 
-		context.log(`Starting VS Code ${entryPoint} with args ${args.join(' ')}`);
+		context.log(`Starting Sakai Code ${entryPoint} with args ${args.join(' ')}`);
 		const app = await _electron.launch({ executablePath: entryPoint, args });
 		let failure: { error: unknown } | undefined;
 		try {

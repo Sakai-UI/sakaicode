@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 /**
- * VS Code extension contract for GitHub's Computer Use plugin. The local macOS Agent Host publishes
+ * Sakai Code extension contract for GitHub's Computer Use plugin. The local macOS Agent Host publishes
  * {@link IComputerUseStatusV1} as the root transient value {@link COMPUTER_USE_STATUS_KEY} to set up the plugin's
  * macOS permissions; clients send {@link IComputerUseRequest}s through {@link COMPUTER_USE_REQUEST_KEY}. Both ride
  * namespaced root config values, not AHP proper, so hosts without the feature publish nothing and clients keep the

@@ -462,7 +462,7 @@ interface IConnectedClient {
 	scopedModelRefresh?: object;
 	scopedModelDiscovery?: MutableDisposable<DisposableStore>;
 	readonly legacySessionUris: boolean;
-	/** A positively identified VS Code client without `vscode.ahpChatUris`: it sees shaped chats only. */
+	/** A positively identified Sakai Code client without `vscode.ahpChatUris`: it sees shaped chats only. */
 	readonly legacyChatUris: boolean;
 	devContainers?: DevContainerAgentHostProtocol;
 	readonly clientId: string;
@@ -619,7 +619,7 @@ export interface IProtocolServerConfig {
 	/** Default directory advertised to clients and used for relay sessions when no working directory is supplied. */
 	readonly defaultDirectory?: string;
 	/**
-	 * Whether to expose VS Code host-control methods outside the Agent Host
+	 * Whether to expose Sakai Code host-control methods outside the Agent Host
 	 * Protocol. Defaults to `true` for existing remote listeners. Session-data
 	 * methods such as `vscode/removeSessionArtifact` are always available.
 	 */
@@ -869,7 +869,7 @@ export class ProtocolServerHandler extends Disposable implements IAgentHostClien
 					return;
 				}
 
-				// The VS Code upgrade request rides on the same transport but
+				// The Sakai Code upgrade request rides on the same transport but
 				// is callable pre-`initialize`: by definition we get here when
 				// the client's protocol version was rejected, so the client
 				// never managed to complete the handshake.
@@ -1009,7 +1009,7 @@ export class ProtocolServerHandler extends Disposable implements IAgentHostClien
 			const data: UnsupportedProtocolVersionErrorDataEx = {
 				supportedVersions,
 				// Only advertise the in-band upgrade method when the agent
-				// host was spawned by a VS Code CLI that is listening for
+				// host was spawned by a Sakai Code CLI that is listening for
 				// management requests (presence of the env var). Otherwise
 				// there is no supervisor to actually act on it, so don't
 				// lie to the client.
@@ -1167,7 +1167,7 @@ export class ProtocolServerHandler extends Disposable implements IAgentHostClien
 	 */
 	private _addInitialSubscription(client: IConnectedClient, channel: string): IStateSnapshot | undefined | Promise<IStateSnapshot | undefined> {
 		if (!this._isChannelVisible(client, channel)) {
-			this._logService.info(`[ProtocolServer] Legacy VS Code client cannot subscribe to ${channel}`);
+			this._logService.info(`[ProtocolServer] Legacy Sakai Code client cannot subscribe to ${channel}`);
 			return undefined;
 		}
 		const sub = classifyChannel(channel);
@@ -1262,7 +1262,7 @@ export class ProtocolServerHandler extends Disposable implements IAgentHostClien
 	}
 
 	/**
-	 * Forwards a client's upgrade request to the hosting VS Code CLI's
+	 * Forwards a client's upgrade request to the hosting Sakai Code CLI's
 	 * HTTP management API (advertised via the {@link VSCODE_AGENT_HOST_MANAGEMENT_SOCKET_ENV}).
 	 * Returns the CLI's parsed response verbatim so the client can render
 	 * a meaningful status (already up-to-date, restart scheduled, etc.).
@@ -2628,7 +2628,7 @@ export class ProtocolServerHandler extends Disposable implements IAgentHostClien
 			return;
 		}
 
-		// VS Code extension methods (not in the typed protocol maps yet)
+		// Sakai Code extension methods (not in the typed protocol maps yet)
 		const artifactResult = method === ArtifactIntegrationExtensionMethod && client.artifactIntegrations
 			? isArtifactIntegrationRequest(params) ? client.artifactIntegrations.request(params) : Promise.reject(new ProtocolError(JsonRpcErrorCodes.InvalidParams, 'Invalid artifact integration request'))
 			: undefined;
@@ -3219,7 +3219,7 @@ export class ProtocolServerHandler extends Disposable implements IAgentHostClien
 					return model;
 				}
 				const properties = { ...model.configSchema.properties };
-				// VS Code receives one spelling before generic configuration code applies schema defaults.
+				// Sakai Code receives one spelling before generic configuration code applies schema defaults.
 				if (properties.thinkingLevel) {
 					delete properties.reasoningEffort;
 				}
@@ -3519,7 +3519,7 @@ export class ProtocolServerHandler extends Disposable implements IAgentHostClien
 	}
 
 	/**
-	 * Handle VS Code extension methods that are not yet part of the typed
+	 * Handle Sakai Code extension methods that are not yet part of the typed
 	 * protocol. Returns a Promise if the method was recognized, undefined
 	 * otherwise.
 	 */
@@ -4176,7 +4176,7 @@ export class ProtocolServerHandler extends Disposable implements IAgentHostClien
 	}
 
 	/**
-	 * Whether `client` may see `session`. A VS Code client without `vscode.ahpChatUris`
+	 * Whether `client` may see `session`. A Sakai Code client without `vscode.ahpChatUris`
 	 * cannot address opaque chats, so a session whose recorded default chat is opaque is
 	 * hidden from it. `defaultChat` overrides the recorded default for sessions the host
 	 * has not made resident.

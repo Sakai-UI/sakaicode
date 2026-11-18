@@ -73,7 +73,7 @@ export async function claudeConfigToServerDefinition(idPrefix: string, contents:
 	}));
 }
 
-/** Reads the OAuth client ID of a remote server, written as `oauthClientId` by the Copilot CLI, or as VS Code's nested `oauth.clientId`. */
+/** Reads the OAuth client ID of a remote server, written as `oauthClientId` by the Copilot CLI, or as Sakai Code's nested `oauth.clientId`. */
 function getOAuthClientId(server: { readonly oauthClientId?: unknown; readonly oauth?: { readonly clientId?: unknown } | null }): string | undefined {
 	const nested = server.oauth?.clientId;
 	const clientId = typeof nested === 'string' && nested ? nested : server.oauthClientId;

@@ -35,7 +35,7 @@ export default defineThemedFixtureGroup({ path: 'workbench/notifications/' }, {
 	PluginMarketplacesBatch: defineComponentFixture({
 		labels: { kind: 'screenshot' },
 		additionalThemes: ['darkHighContrast', 'lightHighContrast'],
-		expectedVisualDescriptions: ['A standard VS Code information notification shows indeterminate progress and the message Migrating 4 plugin marketplaces.'],
+		expectedVisualDescriptions: ['A standard Sakai Code information notification shows indeterminate progress and the message Migrating 4 plugin marketplaces.'],
 		render: ctx => renderProgressNotification(ctx, {
 			categoryId: CustomizationMigrationCategoryId.PluginMarketplaces,
 			count: 4,
@@ -43,7 +43,7 @@ export default defineThemedFixtureGroup({ path: 'workbench/notifications/' }, {
 	}),
 	PromptFilesBatch: defineComponentFixture({
 		labels: { kind: 'screenshot' },
-		expectedVisualDescriptions: ['A standard VS Code information notification shows indeterminate progress and the message Converting 3 prompt files to skills.'],
+		expectedVisualDescriptions: ['A standard Sakai Code information notification shows indeterminate progress and the message Converting 3 prompt files to skills.'],
 		render: ctx => renderProgressNotification(ctx, {
 			categoryId: CustomizationMigrationCategoryId.PromptFiles,
 			count: 3,
@@ -51,7 +51,7 @@ export default defineThemedFixtureGroup({ path: 'workbench/notifications/' }, {
 	}),
 	McpServerSingle: defineComponentFixture({
 		labels: { kind: 'screenshot' },
-		expectedVisualDescriptions: ['A standard VS Code information notification shows indeterminate progress and the message Migrating 1 MCP server.'],
+		expectedVisualDescriptions: ['A standard Sakai Code information notification shows indeterminate progress and the message Migrating 1 MCP server.'],
 		render: ctx => renderProgressNotification(ctx, {
 			categoryId: CustomizationMigrationCategoryId.McpServers,
 			count: 1,

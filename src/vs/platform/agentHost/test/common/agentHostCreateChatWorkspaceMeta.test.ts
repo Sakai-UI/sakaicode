@@ -81,7 +81,7 @@ suite('Agent host createChat workspace metadata', () => {
 		});
 	});
 
-	test('the VS Code host advertises the capability; other hosts do not', () => {
+	test('the Sakai Code host advertises the capability; other hosts do not', () => {
 		assert.deepStrictEqual([
 			undefined,
 			{ protocolVersion: '1', serverSeq: 0, snapshots: [] },

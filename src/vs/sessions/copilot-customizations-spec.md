@@ -1,6 +1,6 @@
 # Copilot Agent Runtime — Customization Surface Spec
 
-> **Specification change gate:** This is a scoped external-runtime snapshot, not a change log. Update it only after deliberately re-auditing the referenced runtime contract; do not patch it for VS Code implementation bugs.
+> **Specification change gate:** This is a scoped external-runtime snapshot, not a change log. Update it only after deliberately re-auditing the referenced runtime contract; do not patch it for Sakai Code implementation bugs.
 
 > **Purpose:** Definitive reference for every customization mechanism that affects agent behavior when a user sends a message. Intended for building a UI that collects all customizations into a single view.
 >
@@ -325,7 +325,7 @@ The response also reports the effective mode:
 
 Client-level `extensions.enable` and `extensions.disable` persist IDs for future sessions. `session.extensions.reconcile` refreshes authoritative membership for an exact live chat after plugin or preference changes without creating a second session-owned preference.
 
-The session-level `session.extensions.list` RPC returns the effective user, project, and plugin extensions for one initialized chat with status `running`, `disabled`, `failed`, or `starting`. VS Code exposes this inventory only as supporting state for the Canvases section; Project extensions are read-only, and there is no separate Copilot Extensions management destination.
+The session-level `session.extensions.list` RPC returns the effective user, project, and plugin extensions for one initialized chat with status `running`, `disabled`, `failed`, or `starting`. Sakai Code exposes this inventory only as supporting state for the Canvases section; Project extensions are read-only, and there is no separate Copilot Extensions management destination.
 
 ### 8.2 Ownership
 

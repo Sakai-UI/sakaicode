@@ -1940,7 +1940,7 @@ describe('ChatSessionMetadataStore', () => {
 			expect(await readSessionFile('session')).toBeUndefined();
 		});
 
-		it('writes missing per-session files for VS Code sessions from both bulk files, as stored', async () => {
+		it('writes missing per-session files for Sakai Code sessions from both bulk files, as stored', async () => {
 			const worktree = makeWorktreeV2Props();
 			mockFs.mockFile(BULK_METADATA_FILE, JSON.stringify({
 				'shared-only': { workspaceFolder: { folderPath: '/a', timestamp: 1 }, origin: 'vscode', customTitle: 'Renamed', archived: true, created: 10, modified: 20, writtenToDisc: true },
@@ -1971,7 +1971,7 @@ describe('ChatSessionMetadataStore', () => {
 			store.dispose();
 		});
 
-		it('skips non-VS Code, untitled, unsafe and missing-directory sessions and never overwrites an existing file', async () => {
+		it('skips non-Sakai Code, untitled, unsafe and missing-directory sessions and never overwrites an existing file', async () => {
 			const folder = { folderPath: '/w', timestamp: 1 };
 			mockFs.mockFile(BULK_METADATA_FILE, JSON.stringify({
 				'external': { origin: 'other', workspaceFolder: folder },

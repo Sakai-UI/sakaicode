@@ -98,7 +98,7 @@ function pluginCustomization(uri: string, workspace: string): ClientPluginCustom
 function activeClient(customization?: ClientPluginCustomization): SessionActiveClient {
 	return {
 		clientId: 'client',
-		displayName: 'VS Code',
+		displayName: 'Sakai Code',
 		tools: [],
 		...(customization ? { customizations: [customization] } : {}),
 	};

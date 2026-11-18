@@ -32,7 +32,7 @@ Build outputs are written to `out/` (desktop), `dist/` (web), and `notebook-out/
 
 2. **Build the package first**
 
-   The package exports files from `dist`, so VS Code does not consume its TypeScript sources directly. Run `pnpm build` once in `vscode-packages/vscode-team-tools/packages/markdown-editor`. For ongoing work, keep `pnpm dev` running there so `dist` stays up to date.
+   The package exports files from `dist`, so Sakai Code does not consume its TypeScript sources directly. Run `pnpm build` once in `vscode-packages/vscode-team-tools/packages/markdown-editor`. For ongoing work, keep `pnpm dev` running there so `dist` stays up to date.
 
 3. **Point the extension at your local package**
 
@@ -85,11 +85,11 @@ Build outputs are written to `out/` (desktop), `dist/` (web), and `notebook-out/
 
    The output should be the local `vscode-packages/vscode-team-tools/packages/markdown-editor` directory.
 
-4. **Rebuild and run VS Code**
+4. **Rebuild and run Sakai Code**
 
-   Source-built VS Code does not load `@vscode/markdown-editor` dynamically from `node_modules`. `esbuild.markdownEditor.mts` bundles it into `markdown-editor-out`, so keep both the package `pnpm dev` watcher and VS Code's **Ext - Build** task running. For a one-time build, run `npm run build-markdown-editor` in `extensions/markdown-language-features` after the package build completes.
+   Source-built Sakai Code does not load `@vscode/markdown-editor` dynamically from `node_modules`. `esbuild.markdownEditor.mts` bundles it into `markdown-editor-out`, so keep both the package `pnpm dev` watcher and Sakai Code's **Ext - Build** task running. For a one-time build, run `npm run build-markdown-editor` in `extensions/markdown-language-features` after the package build completes.
 
-   Launch VS Code with the **Run VS Code** task. After the Markdown editor bundle is rebuilt, reload the development window or close and reopen the Markdown custom editor.
+   Launch Sakai Code with the **Run Sakai Code** task. After the Markdown editor bundle is rebuilt, reload the development window or close and reopen the Markdown custom editor.
 
 5. **Update editor commands**
 
@@ -130,7 +130,7 @@ to verify rendering, live updates, error recovery, and presentation controls.
 
 ### Rich editor diagnostics
 
-Built-in Markdown pull diagnostics use the language client's custom-editor tab tracking (provided by `vscode-languageclient` 9.0.1). A Markdown document opened only in the rich editor must receive diagnostics without a companion text-editor tab. Keep `diagnosticPullOptions.onTabs` and `onChange` enabled. When validating client upgrades, enable `markdown.validate.enabled`, open a broken link only in the rich editor, and verify that fixing it clears the diagnostic. The renderer continues to consume the existing VS Code diagnostic collections; no separate diagnostic provider is needed.
+Built-in Markdown pull diagnostics use the language client's custom-editor tab tracking (provided by `vscode-languageclient` 9.0.1). A Markdown document opened only in the rich editor must receive diagnostics without a companion text-editor tab. Keep `diagnosticPullOptions.onTabs` and `onChange` enabled. When validating client upgrades, enable `markdown.validate.enabled`, open a broken link only in the rich editor, and verify that fixing it clears the diagnostic. The renderer continues to consume the existing Sakai Code diagnostic collections; no separate diagnostic provider is needed.
 
 ### Outline and breadcrumbs
 
@@ -144,7 +144,7 @@ Selection, document, and webview changes share a 500 ms debounce before refreshi
 
 ### Running tests
 
-You can run the VS Code extension tests by running the `Markdown Extension Tests` target in VS Code. This will run the tests under `./src/test`
+You can run the Sakai Code extension tests by running the `Markdown Extension Tests` target in Sakai Code. This will run the tests under `./src/test`
 
 ### Rich-link presentation lifetimes
 
@@ -164,7 +164,7 @@ Language features such as IntelliSense, validation, document links, and rename a
 
 - [`vscode-markdown-languageserver`](https://github.com/microsoft/vscode-markdown-languageserver) — a thin language server that wraps the language service and exposes it over the Language Server Protocol.
 
-This extension depends on `vscode-markdown-languageserver` and connects to it from `src/client/`. The code in `src/languageFeatures/` provides the VS Code-specific glue and the features that are not handled by the server.
+This extension depends on `vscode-markdown-languageserver` and connects to it from `src/client/`. The code in `src/languageFeatures/` provides the Sakai Code-specific glue and the features that are not handled by the server.
 
 
 1. Update the language service **in the server**. The [server's contributing guide](https://github.com/microsoft/vscode-markdown-languageserver/blob/main/CONTRIBUTING.md) documents this, but in short you run the following in the `vscode-markdown-languageserver` repository and then publish a new server release:

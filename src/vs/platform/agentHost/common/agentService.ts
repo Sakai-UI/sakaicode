@@ -88,7 +88,7 @@ export const enum AgentHostIpcChannels {
 	RemoteProxy = 'agentHostProxy',
 }
 
-/** VS Code IPC-only launch options, never forwarded over the Agent Host Protocol. */
+/** Sakai Code IPC-only launch options, never forwarded over the Agent Host Protocol. */
 export interface IAgentHostIpcConnectionOptions {
 	readonly env?: Readonly<Record<string, string | null>>;
 	/** Kept separate so the server can apply resolver precedence using its own environment casing. */
@@ -191,7 +191,7 @@ export const AgentHostPrewarmSessionsSettingId = 'chat.agentHost.experimental.pr
  * a type usable without GitHub (e.g. Claude in native mode with an existing local
  * setup) works signed out while types that need GitHub prompt for it on demand.
  *
- * This is the **workbench** VS Code setting id. The workbench registers the
+ * This is the **workbench** Sakai Code setting id. The workbench registers the
  * configuration schema and forwards the value into the agent-host root config
  * under the short key `AgentHostConfigKey.AllowSignedOutWhenUsable`, which the
  * Claude provider reads node-side via `getRootValue`. Until it is wired and
@@ -333,7 +333,7 @@ export function getPolicyUnavailableLocalAgentHostProviders(configurationService
 // shape the agent host downloads on demand from `product.agentSdks.codex`).
 // The agent host spawns the native codex binary from inside that tree as a
 // long-lived child process and speaks JSON-RPC over stdio. The binary is not
-// bundled with VS Code; users either install codex themselves (typically via
+// bundled with Sakai Code; users either install codex themselves (typically via
 // `npm install -g @openai/codex` or a platform package manager) or rely on
 // the on-demand download.
 
@@ -375,7 +375,7 @@ export const AgentHostCodexAgentBinaryArgsEnvVar = 'VSCODE_AGENT_HOST_CODEX_APP_
 // The `chat.agentHost.otel.*` namespace surfaces the same exporter knobs the CLI
 // runtime documents in `extensions/copilot/docs/monitoring/agent_monitoring.md`,
 // but routes them through the agent host process so the user's settings stay in
-// VS Code instead of leaking via shell env.
+// Sakai Code instead of leaking via shell env.
 //
 // `chat.agentHost.otel.dbSpanExporter.enabled` switches on the in-process
 // loopback receiver + persistent SQLite span store; the other settings still
@@ -778,7 +778,7 @@ export interface IAgentHostNetworkDiagnosticsInfo {
 	readonly arch: string;
 	/** Authenticated GitHub account login, when known. */
 	readonly account?: string;
-	/** VS Code `http.*` proxy settings observed by the agent host, keyed by setting id (only those that are set). */
+	/** Sakai Code `http.*` proxy settings observed by the agent host, keyed by setting id (only those that are set). */
 	readonly proxySettings: Readonly<Record<string, string>>;
 	/** Proxy-related environment variables observed by the agent host process, keyed by name (only those that are set). */
 	readonly proxyEnv: Readonly<Record<string, string>>;
@@ -1077,7 +1077,7 @@ export interface IAgentService {
 
 	/**
 	 * Moves a session whose only chat is its default chat (with that chat's descendants) under `destination`, placed
-	 * after `after` (`undefined`: first), VS Code-internal (Block 4). The chat becomes a peer of `destination` and
+	 * after `after` (`undefined`: first), Sakai Code-internal (Block 4). The chat becomes a peer of `destination` and
 	 * `session` ends. Resolves to `destination`. Throws `AgentChatMoveRefusedError` without changing anything when the
 	 * move is refused.
 	 */
@@ -1115,7 +1115,7 @@ export interface IAgentService {
 
 	/**
 	 * Create a terminal requested by a protocol client. Terminals created by
-	 * VS Code clients (per `clientType`) receive VS Code's terminal identity
+	 * Sakai Code clients (per `clientType`) receive Sakai Code's terminal identity
 	 * (`TERM_PROGRAM`).
 	 */
 	createTerminal(params: CreateTerminalParams, clientType?: AgentHostClientType): Promise<void>;
@@ -1415,7 +1415,7 @@ export interface IAgentConnection {
 	authenticate(params: AuthenticateParams): Promise<AuthenticateResult>;
 	listSessions(): Promise<IAgentSessionMetadata[]>;
 	createSession(config?: IAgentCreateSessionConfig): Promise<URI>;
-	/** Requires the VS Code session import capability advertised by initialize. */
+	/** Requires the Sakai Code session import capability advertised by initialize. */
 	importSession?(session: URI): Promise<void>;
 	/**
 	 * Moves a session whose only chat is its default chat under `destination` (placed after `after`, `undefined`:
@@ -1429,7 +1429,7 @@ export interface IAgentConnection {
 	 * `AgentChatMoveRefusal`.
 	 */
 	moveChat(chat: URI, destination: AgentChatMoveDestination): Promise<URI>;
-	/** Requires the VS Code artifact removal capability advertised by initialize. */
+	/** Requires the Sakai Code artifact removal capability advertised by initialize. */
 	removeSessionArtifact?(session: URI, artifactId: string): Promise<void>;
 	/** Only for background work whose `_meta` the host marked stoppable. Resolves false when it had already finished. */
 	stopBackgroundWork?(chat: URI, id: string): Promise<boolean>;
@@ -1517,7 +1517,7 @@ export interface IAgentConnection {
 	createChat(session: URI, chat: URI, options?: IAgentCreateChatRequestOptions, initialMessageContext?: IAgentCreateChatInitialMessageContext): Promise<void>;
 	/**
 	 * Applies `workspace` to an existing peer chat that has not started a turn
-	 * (VS Code extension request `vscode/setChatWorkspace`): the host prepares
+	 * (Sakai Code extension request `vscode/setChatWorkspace`): the host prepares
 	 * the folder, worktree or scratch folder and rebinds the chat to it. Rejects
 	 * without a request when the host doesn't advertise `vscode.createChatWorkspace`.
 	 */

@@ -226,7 +226,7 @@
 
 /*
  * Theme the native overflow scrollbar on the dialog body so it matches
- * the rest of VS Code. Without this the dialog
+ * the rest of Sakai Code. Without this the dialog
  * shows the platform's default scrollbar which clashes visually with
  * the chat input embedded above.
  */

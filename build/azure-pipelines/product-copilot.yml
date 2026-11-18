@@ -105,7 +105,7 @@ jobs:
         name: copilotVsix
         displayName: Mark Copilot VSIX as published
 
-      # The test setup needs the VS Code Development WIF connection, which the
+      # The test setup needs the Sakai Code Development WIF connection, which the
       # SDK validation pipeline (sdk-validation-build.yml) must not reference.
       - ${{ if eq(parameters.VSCODE_PRIVILEGED_CONNECTIONS, true) }}:
         - template: copilot/test-steps.yml
@@ -179,7 +179,7 @@ jobs:
               echo "Successfully uploaded $UPLOADED source maps"
 
               # Upload commit-to-version mapping so the deminify service
-              # can resolve the patched extension version from a VS Code commit hash.
+              # can resolve the patched extension version from a Sakai Code commit hash.
               COMMIT_HASH="$(Build.SourceVersion)"
               MAPPING_BLOB="sourcemaps/${EXTENSION_ID}/commits/${COMMIT_HASH}.json"
               echo "{\"version\":\"${VERSION}\",\"extensionId\":\"${EXTENSION_ID}\"}" > /tmp/commit-version.json

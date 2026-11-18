@@ -82,14 +82,14 @@ suite('InstallFromSourceAction', () => {
 		}());
 		instantiationService.stub(IConfigurationService, new class extends mock<IConfigurationService>() {
 			override async updateValue() {
-				assert.fail('Source installation must not update VS Code configuration');
+				assert.fail('Source installation must not update Sakai Code configuration');
 			}
 		}());
 		const result = instantiationService.invokeFunction(accessor => new InstallFromSourceAction().run(accessor, { skipReveal: true }));
 		return { inputBox, acceptEmitter, showEmitter, result, localInstalls, validations, session, activeSessionResource, harnesses };
 	}
 
-	test('uses the harness installer for repository, folder, and marketplace sources without changing VS Code plugin locations', async () => {
+	test('uses the harness installer for repository, folder, and marketplace sources without changing Sakai Code plugin locations', async () => {
 		const sources = ['owner/repo', 'https://github.com/owner/repo.git', '/plugins/example', '~/plugins/example', 'file:///plugins/example', 'plugin@marketplace'];
 		const results = [];
 		for (const source of sources) {
@@ -185,7 +185,7 @@ suite('InstallFromSourceAction', () => {
 		});
 	});
 
-	test('shows harness installation errors without falling back to VS Code installation', async () => {
+	test('shows harness installation errors without falling back to Sakai Code installation', async () => {
 		const fixture = createFixture({
 			installFromSource: async () => { throw new Error('SDK rejected source'); },
 		});
@@ -654,7 +654,7 @@ suite('ManagePluginMarketplacesAction', () => {
 		const provider: ICustomizationMarketplaceManagementProvider = {
 			onDidChange: Event.None,
 			list: async () => [{
-				name: 'VS Code Marketplace',
+				name: 'Sakai Code Marketplace',
 				source: 'GitHub: microsoft/vscode-marketplace',
 				isDefault: false,
 				managed: false,
@@ -672,7 +672,7 @@ suite('ManagePluginMarketplacesAction', () => {
 			[ChatConfiguration.PluginMarketplaces]: ['local/ignored-marketplace'],
 			[ChatConfiguration.ExtraMarketplaces]: {},
 		}, false, provider);
-		fixture.quickInputService.pickIds.push('VS Code Marketplace', 'removeMarketplace', undefined);
+		fixture.quickInputService.pickIds.push('Sakai Code Marketplace', 'removeMarketplace', undefined);
 
 		await fixture.instantiationService.invokeFunction(accessor => new ManagePluginMarketplacesAction().run(accessor));
 
@@ -686,7 +686,7 @@ suite('ManagePluginMarketplacesAction', () => {
 				{ id: 'addMarketplace', label: '$(add) Add Marketplace...', type: 'item' },
 				{ id: 'browseMarketplaces', label: 'Browse All Marketplaces', type: 'item' },
 				{ id: undefined, label: 'Configured Marketplaces', type: 'separator' },
-				{ id: 'VS Code Marketplace', label: 'VS Code Marketplace', type: 'item' },
+				{ id: 'Sakai Code Marketplace', label: 'Sakai Code Marketplace', type: 'item' },
 			],
 			actions: [
 				{ id: 'browsePlugins', label: 'Browse', type: 'item' },
@@ -695,8 +695,8 @@ suite('ManagePluginMarketplacesAction', () => {
 			],
 			configurationUpdates: [],
 			removeCalls: [
-				{ name: 'VS Code Marketplace', force: undefined },
-				{ name: 'VS Code Marketplace', force: true },
+				{ name: 'Sakai Code Marketplace', force: undefined },
+				{ name: 'Sakai Code Marketplace', force: true },
 			],
 		});
 	});

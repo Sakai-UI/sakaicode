@@ -4,8 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 
 //! Windows services for the setup commands and for finding an installed Copilot CLI: the PATH stored in the registry,
-//! the VS Code `CopilotCliCommand` policy, HTTP through WinHTTP (which honors the system proxy configuration), SHA-256
-//! through CNG, Authenticode verification, and a named mutex that tells VS Code setup the install is still running.
+//! the Sakai Code `CopilotCliCommand` policy, HTTP through WinHTTP (which honors the system proxy configuration), SHA-256
+//! through CNG, Authenticode verification, and a named mutex that tells Sakai Code setup the install is still running.
 
 use std::ffi::{OsStr, OsString};
 use std::io::{self, Read};
@@ -55,7 +55,7 @@ const USER_ENVIRONMENT_KEY: &str = "Environment";
 
 use super::CLI_INSTALL_FOLDER;
 
-/// The policy registry key names (`win32RegValueName`) of the VS Code qualities.
+/// The policy registry key names (`win32RegValueName`) of the Sakai Code qualities.
 const PRODUCT_POLICY_KEYS: [&str; 4] = ["VSCode", "VSCodeInsiders", "VSCodeExploration", "CodeOSS"];
 
 fn wide(value: &OsStr) -> Vec<u16> {
@@ -153,8 +153,8 @@ fn registry_dword(root: HKEY, subkey: &str, name: &str) -> Option<u32> {
 	(status == 0).then_some(value)
 }
 
-/// Whether the `CopilotCliCommand` policy of any VS Code quality turns the command off. For each quality the machine
-/// policy takes precedence over the user policy, as in VS Code. A disabled policy in any quality wins, because the
+/// Whether the `CopilotCliCommand` policy of any Sakai Code quality turns the command off. For each quality the machine
+/// policy takes precedence over the user policy, as in Sakai Code. A disabled policy in any quality wins, because the
 /// shim of any installed quality can be the one on PATH.
 pub(crate) fn copilot_cli_command_disabled() -> bool {
 	PRODUCT_POLICY_KEYS.iter().any(|product| {
@@ -218,7 +218,7 @@ pub(crate) fn discovery_path(process_path: Option<OsString>) -> Option<OsString>
 	join_search_path([process_path], cli_install_directory())
 }
 
-/// The directories VS Code setup should search: the process PATH, the machine and user PATH stored in the registry
+/// The directories Sakai Code setup should search: the process PATH, the machine and user PATH stored in the registry
 /// (setup may have inherited a stale PATH), and the MSI install folder.
 pub(crate) fn setup_discovery_path(process_path: Option<OsString>) -> Option<OsString> {
 	join_search_path(
@@ -676,7 +676,7 @@ fn signer_name(state: HANDLE) -> io::Result<String> {
 
 // Mutex
 
-/// A named mutex held while the install runs, so VS Code setup can tell the process is still alive.
+/// A named mutex held while the install runs, so Sakai Code setup can tell the process is still alive.
 pub(crate) struct RunningMutex(HANDLE);
 
 impl RunningMutex {

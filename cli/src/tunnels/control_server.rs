@@ -91,7 +91,7 @@ struct HandlerContext {
 	socket_tx: mpsc::Sender<SocketSignal>,
 	/// Configured launcher paths.
 	launcher_paths: LauncherPaths,
-	/// Connected VS Code Server
+	/// Connected Sakai Code Server
 	code_server: CodeServerCell,
 	/// Potentially many "websocket" connections to client
 	server_bridges: ServerMultiplexer,
@@ -99,7 +99,7 @@ struct HandlerContext {
 	code_server_args: CodeServerArgs,
 	/// port forwarding functionality
 	port_forwarding: Option<PortForwarding>,
-	/// install platform for the VS Code server
+	/// install platform for the Sakai Code server
 	platform: Platform,
 	/// http client to make download/update requests
 	http: Arc<FallbackSimpleHttp>,
@@ -812,7 +812,7 @@ async fn handle_serve(
 	csa.install_extensions.extend(params.extensions);
 
 	// Mix in the agent-host bridge info now that we actually need to spawn
-	// the VS Code server. `active_agent_host` is genuinely lazy (see the
+	// the Sakai Code server. `active_agent_host` is genuinely lazy (see the
 	// comment in `serve()`), so awaiting it here is what first drives the
 	// supervisor to start. If it failed we still serve — the renderer
 	// just won't see `agentHostProxy`.

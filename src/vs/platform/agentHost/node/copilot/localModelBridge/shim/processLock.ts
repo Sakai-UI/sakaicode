@@ -11,7 +11,7 @@ import type { IDisposable } from '../../../../../../base/common/lifecycle.js';
 import * as path from '../../../../../../base/common/path.js';
 
 /*
- * An exclusive OS-owned lock, like VS Code's single instance check: the holder listens on a static IPC handle. Windows
+ * An exclusive OS-owned lock, like Sakai Code's single instance check: the holder listens on a static IPC handle. Windows
  * named pipes and Linux abstract sockets vanish with their holder; on macOS a dead holder leaves a socket file behind,
  * reported as stale and only removed by an explicit user action ({@link clearStaleProcessLock}).
  */

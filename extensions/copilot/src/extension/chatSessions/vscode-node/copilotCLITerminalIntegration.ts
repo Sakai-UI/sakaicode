@@ -266,7 +266,7 @@ export class CopilotCLITerminalIntegration extends Disposable implements ICopilo
 				"shell" : { "classification": "SystemMetaData", "purpose": "FeatureInsight", "comment": "The shell type used for the terminal." },
 				"terminalCreationMethod" : { "classification": "SystemMetaData", "purpose": "FeatureInsight", "comment": "How the terminal was created." },
 				"location" : { "classification": "SystemMetaData", "purpose": "FeatureInsight", "comment": "Where the terminal was opened - panel, editor area (active), or editor area (beside)." },
-				"shim" : { "classification": "SystemMetaData", "purpose": "FeatureInsight", "comment": "Whether the terminal runs the native copilot shim that ships with VS Code or resolves copilot from PATH." }
+				"shim" : { "classification": "SystemMetaData", "purpose": "FeatureInsight", "comment": "Whether the terminal runs the native copilot shim that ships with Sakai Code or resolves copilot from PATH." }
 			}
 		*/
 		this.telemetryService.sendMSFTTelemetryEvent('copilotcli.terminal.open', {

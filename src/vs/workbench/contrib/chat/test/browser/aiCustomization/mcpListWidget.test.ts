@@ -1015,7 +1015,7 @@ suite('mcpListWidget', () => {
 
 		assert.deepStrictEqual([
 			explain({ name: 'github-mcp-server', source: 'builtin', controllingSettingId: 'chat.agentHost.githubMcpServer.enabled' }),
-			// Another conforming host can publish a built-in server with the same name that VS Code's setting cannot control.
+			// Another conforming host can publish a built-in server with the same name that Sakai Code's setting cannot control.
 			explain({ name: 'github-mcp-server', source: 'builtin' }),
 			explain({ name: 'computer-use', source: 'builtin', sourcePluginName: 'computer-use' }),
 			explain({ name: 'github-copilot-connector-1', source: 'managed', displayName: 'Linear' }),
@@ -1657,7 +1657,7 @@ suite('mcpListWidget', () => {
 	suite('getServerItemContextMenuActions', () => {
 		const sessionResource = URI.parse('vscode-agent-session:///session-1');
 
-		test('replaces the VS Code workspace action with agent-host workspace and session actions', () => {
+		test('replaces the Sakai Code workspace action with agent-host workspace and session actions', () => {
 			const { service, calls } = createAgentHostCustomizations();
 			const server = createAgentHostServer({
 				isPluginProvided: true,
@@ -1719,7 +1719,7 @@ suite('mcpListWidget', () => {
 			]);
 		});
 
-		test('keeps the VS Code-owned enablement set without an active agent-host session', () => {
+		test('keeps the Sakai Code-owned enablement set without an active agent-host session', () => {
 			const localActions = trackActions(disposables, [
 				new Action(EnableMcpServerGloballyAction.ID, 'Enable'),
 				new Action(EnableMcpServerForWorkspaceAction.ID, 'Enable (Workspace)'),
@@ -1866,7 +1866,7 @@ suite('mcpListWidget', () => {
 				});
 			});
 
-			test('keeps legacy VS Code workspace actions without an active agent-host session', () => {
+			test('keeps legacy Sakai Code workspace actions without an active agent-host session', () => {
 				const { service: mcpService, calls: localCalls } = createMcpService(ContributionEnablementState.EnabledProfile);
 				const { service: agentHostService, calls: agentHostCalls } = createAgentHostCustomizations();
 				const actions = trackActions(disposables, getBuiltinMcpServerEnablementActions(mcpService, 'server-def-id', false, agentHostService, createAgentPluginService(), sessionResource, undefined));
