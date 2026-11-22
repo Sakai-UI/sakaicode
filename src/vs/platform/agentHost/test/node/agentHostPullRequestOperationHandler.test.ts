@@ -267,7 +267,7 @@ function repositoryResponse(overrides: Partial<Repository> = {}): Repository {
 		id: 1, node_id: 'R1', name: 'vscode', full_name: 'microsoft/vscode',
 		owner: { id: 2, node_id: 'U2', login: 'microsoft', avatar_url: '', html_url: 'https://github.com/microsoft', type: 'Organization' },
 		private: false, html_url: 'https://github.com/microsoft/vscode', url: 'https://api.github.com/repos/microsoft/vscode',
-		description: null, fork: false, default_branch: 'main', clone_url: 'https://github.com/microsoft/vscode.git',
+		description: null, fork: false, default_branch: 'main', clone_url: 'https://github.com/Sakai-UI/sakaicode.git',
 		ssh_url: 'git@github.com:microsoft/vscode.git', archived: false, disabled: false, language: null, stargazers_count: 0,
 		allow_auto_merge: true, allow_merge_commit: true, allow_squash_merge: true, allow_rebase_merge: true,
 		...overrides,

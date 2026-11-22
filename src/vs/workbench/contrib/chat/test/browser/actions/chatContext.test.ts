@@ -158,7 +158,7 @@ suite('ChatContext', () => {
 		};
 		const pick = new GitHubContextValuePick(
 			'issue',
-			new TestGitService([repository('https://github.com/microsoft/vscode.git')]),
+			new TestGitService([repository('https://github.com/Sakai-UI/sakaicode.git')]),
 			new class extends mock<IQuickInputService>() { }(),
 			commandService,
 			workspaceContextService(),
@@ -224,8 +224,8 @@ suite('ChatContext', () => {
 	test('selects a folder before opening GitHub context for multiple roots of the same repository', async () => {
 		const commandService = new TestCommandService();
 		const repositories = [
-			repository('https://github.com/microsoft/vscode.git', URI.file('/workspace/client')),
-			repository('https://github.com/microsoft/vscode.git', URI.file('/workspace/server')),
+			repository('https://github.com/Sakai-UI/sakaicode.git', URI.file('/workspace/client')),
+			repository('https://github.com/Sakai-UI/sakaicode.git', URI.file('/workspace/server')),
 		];
 		const pick = new TestGitHubContextValuePick(
 			'issue',
@@ -254,7 +254,7 @@ suite('ChatContext', () => {
 		const pick = new TestGitHubContextValuePick(
 			'pullRequest',
 			new TestGitService([
-				repository('https://github.com/microsoft/vscode.git', repositoryRoot),
+				repository('https://github.com/Sakai-UI/sakaicode.git', repositoryRoot),
 			]),
 			new class extends mock<IQuickInputService>() { }(),
 			commandService,

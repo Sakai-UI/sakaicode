@@ -288,7 +288,7 @@ suite('AgentPluginRepositoryService', () => {
 	test('uses same cache path for equivalent GitHub shorthand and URI references', () => {
 		const service = createService();
 		const shorthandPlugin = createPlugin('microsoft/vscode', 'plugins/myPlugin');
-		const uriPlugin = createPlugin('https://github.com/microsoft/vscode.git', 'plugins/myPlugin');
+		const uriPlugin = createPlugin('https://github.com/Sakai-UI/sakaicode.git', 'plugins/myPlugin');
 
 		const shorthandUri = service.getRepositoryUri(shorthandPlugin.marketplaceReference, shorthandPlugin.marketplaceType);
 		const uriRefUri = service.getRepositoryUri(uriPlugin.marketplaceReference, uriPlugin.marketplaceType);

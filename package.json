@@ -288,10 +288,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/microsoft/vscode.git"
+    "url": "https://github.com/Sakai-UI/sakaicode.git"
   },
   "bugs": {
-    "url": "https://github.com/microsoft/vscode/issues"
+    "url": "https://github.com/Sakai-UI/sakaicode/issues"
   },
   "optionalDependencies": {
     "windows-foreground-love": "0.6.1"

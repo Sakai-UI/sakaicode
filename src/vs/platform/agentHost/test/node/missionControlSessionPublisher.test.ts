@@ -85,7 +85,7 @@ suite('MissionControlSessionPublisher', () => {
 	}
 
 	for (const [remote, uri, displayName] of [
-		['https://github.com/microsoft/vscode.git', 'https://github.com/microsoft/vscode', 'microsoft/vscode'],
+		['https://github.com/Sakai-UI/sakaicode.git', 'https://github.com/microsoft/vscode', 'microsoft/vscode'],
 		['git@github.com:microsoft/vscode.git', 'https://github.com/microsoft/vscode', 'microsoft/vscode'],
 		['ssh://git@github.com:2222/microsoft/vscode.git', 'https://github.com/microsoft/vscode', 'microsoft/vscode'],
 		['https://user:password@github.com:8443/microsoft/vscode.git', 'https://github.com/microsoft/vscode', 'microsoft/vscode'],

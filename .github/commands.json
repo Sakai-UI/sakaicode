@@ -63,7 +63,7 @@
 		"name": "wont-fix",
 		"action": "close",
 		"reason": "not_planned",
-		"comment": "We closed this issue because we [don't plan to address it](https://github.com/microsoft/vscode/wiki/Issue-Grooming#wont-fix-bugs).\n\nThanks for your understanding, and happy coding!"
+		"comment": "We closed this issue because we [don't plan to address it](https://github.com/Sakai-UI/sakaicode/wiki/Issue-Grooming#wont-fix-bugs).\n\nThanks for your understanding, and happy coding!"
 	},
 	{
 		"type": "comment",
@@ -178,7 +178,7 @@
 			"IllusionMH"
 		],
 		"addLabel": "info-needed",
-		"comment": "Thanks for creating this issue regarding performance! Please follow this guide to help us diagnose performance issues: https://github.com/microsoft/vscode/wiki/Performance-Issues \n\nHappy Coding!"
+		"comment": "Thanks for creating this issue regarding performance! Please follow this guide to help us diagnose performance issues: https://github.com/Sakai-UI/sakaicode/wiki/Performance-Issues \n\nHappy Coding!"
 	},
 	{
 		"type": "comment",

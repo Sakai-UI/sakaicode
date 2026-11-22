@@ -43,7 +43,7 @@ suite('Markdown editor rich links', () => {
 
 	test('normalizes common Git remote URL formats', () => {
 		assert.deepStrictEqual([
-			normalizeGitRemoteUrl('https://github.com/microsoft/vscode.git'),
+			normalizeGitRemoteUrl('https://github.com/Sakai-UI/sakaicode.git'),
 			normalizeGitRemoteUrl('git@github.com:microsoft/vscode.git'),
 			normalizeGitRemoteUrl('ssh://git@github.com/microsoft/vscode.git'),
 		], [

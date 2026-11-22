@@ -154,7 +154,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/microsoft/vscode.git"
+    "url": "https://github.com/Sakai-UI/sakaicode.git"
   },
   "allowScripts": {
     "@azure/msal-node-runtime@0.20.1": true,

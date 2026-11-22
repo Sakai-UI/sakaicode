@@ -142,13 +142,13 @@ suite('Copilot Git Project', () => {
 	});
 
 	test('parses repository URLs', () => {
-		const project = projectFromRepository('https://github.com/microsoft/vscode.git');
+		const project = projectFromRepository('https://github.com/Sakai-UI/sakaicode.git');
 
 		assert.deepStrictEqual({
 			uri: project?.uri.toString(),
 			displayName: project?.displayName,
 		}, {
-			uri: 'https://github.com/microsoft/vscode.git',
+			uri: 'https://github.com/Sakai-UI/sakaicode.git',
 			displayName: 'vscode',
 		});
 	});

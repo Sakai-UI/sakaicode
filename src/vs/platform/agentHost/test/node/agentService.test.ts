@@ -43303,7 +43303,7 @@ suite('AgentService (node dispatcher)', () => {
 			gitService.revParse = async () => 'head';
 			gitService.getCurrentBranch = async () => 'main';
 			gitService.getDefaultBranch = async () => ({ name: 'main', startPoint: 'origin/main' });
-			gitService.getFetchRemotes = async () => [{ name: 'origin', url: 'https://github.com/microsoft/vscode.git' }];
+			gitService.getFetchRemotes = async () => [{ name: 'origin', url: 'https://github.com/Sakai-UI/sakaicode.git' }];
 			gitService.addWorktree = async (_root, options) => { mkdirSync(options.path.fsPath, { recursive: true }); };
 			const database = new TestSessionDatabase();
 			const catalogDatabase = new TestAgentHostOrchestratorDatabase();

@@ -1146,7 +1146,7 @@ export function defineChangesetTests(context: IAgentHostE2ETestContext): void {
 
 	parityTest('a GitHub remote with changes advertises pull request creation', async function () {
 		const workspace = createGitWorkspace('ahp-changeset-pr-ops-');
-		execFileSync('git', ['remote', 'add', 'origin', 'https://github.com/microsoft/vscode.git'], { cwd: workspace });
+		execFileSync('git', ['remote', 'add', 'origin', 'https://github.com/Sakai-UI/sakaicode.git'], { cwd: workspace });
 		writeFileSync(join(workspace, 'pull-request.txt'), 'PR');
 		const sessionUri = await createSessionIn(workspace, 'changeset-pr-ops');
 		const uncommittedUri = buildUncommittedChangesetUri(sessionUri);

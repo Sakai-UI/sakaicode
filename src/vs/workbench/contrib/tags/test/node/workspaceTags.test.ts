@@ -42,7 +42,7 @@ suite('Telemetry - WorkspaceTags', () => {
 	});
 
 	test('Multiple remotes hashed', async function () {
-		const config = ['https://github.com/microsoft/vscode.git', 'https://git.example.com/gitproject.git'].map(remote).join(' ');
+		const config = ['https://github.com/Sakai-UI/sakaicode.git', 'https://git.example.com/gitproject.git'].map(remote).join(' ');
 		assert.deepStrictEqual(await getHashedRemotesFromConfig(config), [hash('github.com/microsoft/vscode.git'), hash('git.example.com/gitproject.git')]);
 
 		// Strip .git

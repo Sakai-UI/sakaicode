@@ -180,7 +180,7 @@ suite('RepositoryPicker', () => {
 
 	test('preserves supported Git clone URL formats', async () => {
 		const selections = [];
-		for (const url of ['HTTPS://GITHUB.COM/microsoft/vscode.git', 'ssh://git@gitlab.com/example/project.git', 'git://github.com/microsoft/vscode.git', 'git@gitlab.com:example/project.git']) {
+		for (const url of ['https://github.com/Sakai-UI/sakaicode.git', 'ssh://git@gitlab.com/example/project.git', 'git://github.com/microsoft/vscode.git', 'git@gitlab.com:example/project.git']) {
 			const { picker, quickPicks } = createPicker();
 			const result = picker.pickRepository(async () => [], { allowRepositoryUrl: true });
 			await clock.tickAsync(0);
@@ -191,7 +191,7 @@ suite('RepositoryPicker', () => {
 		}
 
 		assert.deepStrictEqual(selections, [
-			{ cloneUrl: 'HTTPS://GITHUB.COM/microsoft/vscode.git' },
+			{ cloneUrl: 'https://github.com/Sakai-UI/sakaicode.git' },
 			{ cloneUrl: 'ssh://git@gitlab.com/example/project.git' },
 			{ cloneUrl: 'git://github.com/microsoft/vscode.git' },
 			{ cloneUrl: 'git@gitlab.com:example/project.git' },

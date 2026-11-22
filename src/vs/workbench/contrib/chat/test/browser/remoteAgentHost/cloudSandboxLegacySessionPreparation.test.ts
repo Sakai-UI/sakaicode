@@ -186,7 +186,7 @@ suite('CloudSandboxLegacySessionPreparation', () => {
 	test('shares concurrent cloning before any catalogue publication using normalized repository identity', async () => {
 		const { prepareSession, root, reply, requests } = createPreparation(store);
 		const first = prepareSession(repository, CancellationToken.None);
-		const second = prepareSession(URI.parse('https://GITHUB.com/Microsoft/VSCode.git/'), CancellationToken.None);
+		const second = prepareSession(URI.parse('https://github.com/Sakai-UI/sakaicode.git/'), CancellationToken.None);
 		await reply.complete({ project: project({ status: 'cloning' }) });
 		root.handleSnapshot(rootState([project()]), 1);
 		assert.deepStrictEqual({

@@ -801,8 +801,8 @@ suite('AgentSessionsDataSource', () => {
 
 		test('strips .git suffix from repository URLs', () => {
 			const sessions = [
-				createMockSession({ id: '1', metadata: { repository: 'https://github.com/microsoft/vscode.git' } }),
-				createMockSession({ id: '2', metadata: { repositoryUrl: 'https://github.com/microsoft/vscode.git' } }),
+				createMockSession({ id: '1', metadata: { repository: 'https://github.com/Sakai-UI/sakaicode.git' } }),
+				createMockSession({ id: '2', metadata: { repositoryUrl: 'https://github.com/Sakai-UI/sakaicode.git' } }),
 			];
 
 			const filter = createMockFilter({ groupBy: AgentSessionsGrouping.Repository });

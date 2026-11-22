@@ -434,7 +434,7 @@ suite('RepoInfoTelemetry', () => {
 		const call = (telemetryService.sendInternalMSFTTelemetryEvent as any).mock.calls[0];
 		assert.strictEqual(call[1].result, 'noChanges');
 		assert.strictEqual(call[1].diffsJSON, undefined);
-		assert.strictEqual(call[1].remoteUrl, 'https://github.com/microsoft/vscode.git');
+		assert.strictEqual(call[1].remoteUrl, 'https://github.com/Sakai-UI/sakaicode.git');
 		assert.strictEqual(call[1].headCommitHash, 'abc123');
 	});
 
@@ -578,7 +578,7 @@ suite('RepoInfoTelemetry', () => {
 		// Assert: URL is normalized to HTTPS
 		assert.strictEqual((telemetryService.sendInternalMSFTTelemetryEvent as any).mock.calls.length, 1);
 		const call = (telemetryService.sendInternalMSFTTelemetryEvent as any).mock.calls[0];
-		assert.strictEqual(call[1].remoteUrl, 'https://github.com/microsoft/vscode.git');
+		assert.strictEqual(call[1].remoteUrl, 'https://github.com/Sakai-UI/sakaicode.git');
 		assert.notStrictEqual(call[1].remoteUrl, sshUrl);
 	});
 
@@ -633,7 +633,7 @@ suite('RepoInfoTelemetry', () => {
 		assert.strictEqual((telemetryService.sendInternalMSFTTelemetryEvent as any).mock.calls.length, 1);
 		const call = (telemetryService.sendInternalMSFTTelemetryEvent as any).mock.calls[0];
 		assert.strictEqual(call[0], 'request.repoInfo');
-		assert.strictEqual(call[1].remoteUrl, 'https://github.com/microsoft/vscode.git');
+		assert.strictEqual(call[1].remoteUrl, 'https://github.com/Sakai-UI/sakaicode.git');
 		assert.strictEqual(call[1].headCommitHash, 'abc123def456');
 		assert.strictEqual(call[1].result, 'success');
 	});
@@ -1089,7 +1089,7 @@ suite('RepoInfoTelemetry', () => {
 		const call = (telemetryService.sendInternalMSFTTelemetryEvent as any).mock.calls[0];
 		assert.strictEqual(call[1].result, 'tooManyChanges');
 		assert.strictEqual(call[1].diffsJSON, undefined);
-		assert.strictEqual(call[1].remoteUrl, 'https://github.com/microsoft/vscode.git');
+		assert.strictEqual(call[1].remoteUrl, 'https://github.com/Sakai-UI/sakaicode.git');
 		assert.strictEqual(call[1].headCommitHash, 'abc123');
 	});
 
@@ -1135,7 +1135,7 @@ suite('RepoInfoTelemetry', () => {
 		const call = (telemetryService.sendInternalMSFTTelemetryEvent as any).mock.calls[0];
 		assert.strictEqual(call[1].result, 'diffTooLarge');
 		assert.strictEqual(call[1].diffsJSON, undefined);
-		assert.strictEqual(call[1].remoteUrl, 'https://github.com/microsoft/vscode.git');
+		assert.strictEqual(call[1].remoteUrl, 'https://github.com/Sakai-UI/sakaicode.git');
 		assert.strictEqual(call[1].headCommitHash, 'abc123');
 	});
 
@@ -1477,8 +1477,8 @@ suite('RepoInfoTelemetry', () => {
 				},
 				remotes: [{
 					name: 'origin',
-					fetchUrl: 'https://github.com/microsoft/vscode.git',
-					pushUrl: 'https://github.com/microsoft/vscode.git',
+					fetchUrl: 'https://github.com/Sakai-UI/sakaicode.git',
+					pushUrl: 'https://github.com/Sakai-UI/sakaicode.git',
 					isReadOnly: false,
 				}],
 				workingTreeChanges: [{
@@ -2112,7 +2112,7 @@ suite('RepoInfoTelemetry', () => {
 		const repoAUri = URI.file('/test/repoA');
 		const repoBUri = URI.file('/test/repoB');
 		mockMultiRepoSetup([
-			{ rootUri: repoAUri, remoteUrl: 'https://github.com/microsoft/vscode.git' },
+			{ rootUri: repoAUri, remoteUrl: 'https://github.com/Sakai-UI/sakaicode.git' },
 			{ rootUri: repoBUri, remoteUrl: 'https://github.com/microsoft/typescript.git' },
 		], repoAUri);
 
@@ -2146,7 +2146,7 @@ suite('RepoInfoTelemetry', () => {
 		assert.strictEqual(second.measurements.repoCount, 2);
 		assert.strictEqual(first.props.isActiveRepository, 'true');
 		assert.strictEqual(second.props.isActiveRepository, 'false');
-		assert.strictEqual(first.props.remoteUrl, 'https://github.com/microsoft/vscode.git');
+		assert.strictEqual(first.props.remoteUrl, 'https://github.com/Sakai-UI/sakaicode.git');
 		assert.strictEqual(second.props.remoteUrl, 'https://github.com/microsoft/typescript.git');
 	});
 
@@ -2185,7 +2185,7 @@ suite('RepoInfoTelemetry', () => {
 		const repoBUri = URI.file('/test/repoB');
 		// Repo A: success path (1 change). Repo B: tooManyChanges (101 changes).
 		mockMultiRepoSetup([
-			{ rootUri: repoAUri, remoteUrl: 'https://github.com/microsoft/vscode.git' },
+			{ rootUri: repoAUri, remoteUrl: 'https://github.com/Sakai-UI/sakaicode.git' },
 			{ rootUri: repoBUri, remoteUrl: 'https://github.com/microsoft/typescript.git', changeCount: 101 },
 		], repoAUri);
 
@@ -2213,7 +2213,7 @@ suite('RepoInfoTelemetry', () => {
 		const endCalls = calls.filter((c: any) => c[1].location === 'end');
 		assert.strictEqual(beginCalls.length, 2);
 		assert.strictEqual(endCalls.length, 1);
-		assert.strictEqual(endCalls[0][1].remoteUrl, 'https://github.com/microsoft/vscode.git');
+		assert.strictEqual(endCalls[0][1].remoteUrl, 'https://github.com/Sakai-UI/sakaicode.git');
 		assert.strictEqual(endCalls[0][1].result, 'success');
 	});
 
@@ -2291,7 +2291,7 @@ suite('RepoInfoTelemetry', () => {
 				untrackedChanges: []
 			},
 			remotes: ['origin'],
-			remoteFetchUrls: ['https://github.com/microsoft/vscode.git'],
+			remoteFetchUrls: ['https://github.com/Sakai-UI/sakaicode.git'],
 			upstreamRemote: 'origin',
 			headBranchName: 'main',
 			headCommitHash: 'abc123',
@@ -2300,7 +2300,7 @@ suite('RepoInfoTelemetry', () => {
 		} as any);
 	}
 
-	function mockGitExtensionWithUpstream(upstreamCommit: string | undefined, remoteUrl: string = 'https://github.com/microsoft/vscode.git') {
+	function mockGitExtensionWithUpstream(upstreamCommit: string | undefined, remoteUrl: string = 'https://github.com/Sakai-UI/sakaicode.git') {
 		const mockRepo = {
 			getMergeBase: vi.fn(),
 			getBranchBase: vi.fn(),

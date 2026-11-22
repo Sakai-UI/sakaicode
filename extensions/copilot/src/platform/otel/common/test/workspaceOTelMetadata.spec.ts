@@ -20,7 +20,7 @@ function createMockGitService(repoContext?: Partial<RepoContext>): IGitService {
 				upstreamBranchName: undefined,
 				upstreamRemote: undefined,
 				isRebasing: false,
-				remoteFetchUrls: ['https://github.com/microsoft/vscode.git'],
+				remoteFetchUrls: ['https://github.com/Sakai-UI/sakaicode.git'],
 				remotes: ['origin'],
 				worktrees: [],
 				changes: undefined,
@@ -49,7 +49,7 @@ describe('resolveWorkspaceOTelMetadata', () => {
 
 	it('resolves normalized remote URL', () => {
 		const gitService = createMockGitService({
-			remoteFetchUrls: ['https://github.com/microsoft/vscode.git'],
+			remoteFetchUrls: ['https://github.com/Sakai-UI/sakaicode.git'],
 			remotes: ['origin'],
 		});
 		const result = resolveWorkspaceOTelMetadata(gitService);
@@ -113,11 +113,11 @@ describe('workspaceMetadataToOTelAttributes', () => {
 		const attrs = workspaceMetadataToOTelAttributes({
 			headBranchName: 'feature/x',
 			headCommitHash: 'cafef00d',
-			remoteUrl: 'https://github.com/microsoft/vscode.git',
+			remoteUrl: 'https://github.com/Sakai-UI/sakaicode.git',
 		});
 		expect(attrs[GitHubCopilotAttr.GIT_BRANCH]).toBe('feature/x');
 		expect(attrs[GitHubCopilotAttr.GIT_COMMIT_SHA]).toBe('cafef00d');
-		expect(attrs[GitHubCopilotAttr.GIT_REPOSITORY]).toBe('https://github.com/microsoft/vscode.git');
+		expect(attrs[GitHubCopilotAttr.GIT_REPOSITORY]).toBe('https://github.com/Sakai-UI/sakaicode.git');
 		expect(attrs[GitHubCopilotAttr.GITHUB_ORG]).toBe('microsoft');
 		// Legacy keys must still be present.
 		expect(attrs[CopilotChatAttr.REPO_HEAD_BRANCH_NAME]).toBe('feature/x');

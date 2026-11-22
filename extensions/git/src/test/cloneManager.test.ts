@@ -85,11 +85,11 @@ suite('CloneManager', () => {
 					calls.push({ url, parentPath });
 					return '/repos/recloned';
 				},
-			}, [{ workspacePath, repositoryPath }], 'https://github.com/microsoft/vscode.git', 'none', '/repos', undefined, true);
+			}, [{ workspacePath, repositoryPath }], 'https://github.com/Sakai-UI/sakaicode.git', 'none', '/repos', undefined, true);
 
 			assert.deepStrictEqual({ result, calls }, {
 				result: '/repos/recloned',
-				calls: [{ url: 'https://github.com/microsoft/vscode.git', parentPath: '/repos' }],
+				calls: [{ url: 'https://github.com/Sakai-UI/sakaicode.git', parentPath: '/repos' }],
 			});
 		} finally {
 			await fs.promises.rm(workspacePath, { recursive: true, force: true });

@@ -138,7 +138,7 @@ suite('CloudSandboxRepositoryPicker', () => {
 		await clock.tickAsync(0);
 		const quickPick = quickPicks[0];
 		const initialItems = quickPick.items.map(item => item.label);
-		quickPick.changeValue('https://github.com/microsoft/vscode.git');
+		quickPick.changeValue('https://github.com/Sakai-UI/sakaicode.git');
 		await clock.tickAsync(300);
 		const visibleAfterUrl = quickPick.visibleItems.map(item => item.label);
 		quickPick.acceptItem();

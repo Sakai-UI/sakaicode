@@ -307,7 +307,7 @@ Inline chat uses the same invocation shape, with `invoke_agent Inline Chat` as t
 | `gen_ai.usage.cache_read.input_tokens` | When available | `8000` |
 | `gen_ai.usage.cache_creation.input_tokens` | When available | `4200` |
 | `github.copilot.agent.type` | Always | `builtin` \| `custom` \| `plugin` |
-| `github.copilot.git.repository` | When in a repo | `https://github.com/microsoft/vscode.git` |
+| `github.copilot.git.repository` | When in a repo | `https://github.com/Sakai-UI/sakaicode.git` |
 | `github.copilot.git.branch` | When in a repo | `main` |
 | `github.copilot.git.commit_sha` | When in a repo | `deadbeef...` |
 | `github.copilot.github.org` | GitHub remotes only | `microsoft` |

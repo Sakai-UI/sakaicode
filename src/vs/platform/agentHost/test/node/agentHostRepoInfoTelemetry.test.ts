@@ -30,7 +30,7 @@ suite('AgentHostRepoInfoTelemetry', () => {
 
 	test('resolves dotcom and configured Enterprise remotes', () => {
 		assert.deepStrictEqual({
-			https: resolveRepoInfoRemote('https://github.com/microsoft/vscode.git', undefined),
+			https: resolveRepoInfoRemote('https://github.com/Sakai-UI/sakaicode.git', undefined),
 			ssh: resolveRepoInfoRemote('git@github.com:microsoft/vscode.git', undefined),
 			enterprise: resolveRepoInfoRemote('ssh://git@ghe.example.com/octo/repo.git', 'ghe.example.com'),
 			enterprisePort: resolveRepoInfoRemote('https://ghe.example.com:8443/octo/repo.git', 'ghe.example.com:8443'),
@@ -38,8 +38,8 @@ suite('AgentHostRepoInfoTelemetry', () => {
 			adoSsh: resolveRepoInfoRemote('git@ssh.dev.azure.com:v3/Org/Project/Repo', undefined),
 			wrongEnterprise: resolveRepoInfoRemote('https://other.example.com/octo/repo.git', 'ghe.example.com'),
 		}, {
-			https: { remoteUrl: 'https://github.com/microsoft/vscode.git', repoId: 'microsoft/vscode', repoType: 'github' },
-			ssh: { remoteUrl: 'https://github.com/microsoft/vscode.git', repoId: 'microsoft/vscode', repoType: 'github' },
+			https: { remoteUrl: 'https://github.com/Sakai-UI/sakaicode.git', repoId: 'microsoft/vscode', repoType: 'github' },
+			ssh: { remoteUrl: 'https://github.com/Sakai-UI/sakaicode.git', repoId: 'microsoft/vscode', repoType: 'github' },
 			enterprise: { remoteUrl: 'https://ghe.example.com/octo/repo.git', repoId: 'octo/repo', repoType: 'github' },
 			enterprisePort: { remoteUrl: 'https://ghe.example.com:8443/octo/repo.git', repoId: 'octo/repo', repoType: 'github' },
 			adoHttps: { remoteUrl: 'https://dev.azure.com/Org/Project/_git/Repo', repoId: 'org/project/repo', repoType: 'ado' },
@@ -114,7 +114,7 @@ suite('AgentHostRepoInfoTelemetry', () => {
 				clientType: AgentHostClientType.EditorWindow,
 				location: 'begin',
 				result: 'success',
-				remoteUrl: 'https://github.com/microsoft/vscode.git',
+				remoteUrl: 'https://github.com/Sakai-UI/sakaicode.git',
 				repoId: 'microsoft/vscode',
 				headCommitHash: 'base',
 				headBranchName: 'feature',
@@ -132,7 +132,7 @@ suite('AgentHostRepoInfoTelemetry', () => {
 				clientType: AgentHostClientType.EditorWindow,
 				location: 'end',
 				result: 'success',
-				remoteUrl: 'https://github.com/microsoft/vscode.git',
+				remoteUrl: 'https://github.com/Sakai-UI/sakaicode.git',
 				repoId: 'microsoft/vscode',
 				headCommitHash: 'base',
 				headBranchName: 'feature',

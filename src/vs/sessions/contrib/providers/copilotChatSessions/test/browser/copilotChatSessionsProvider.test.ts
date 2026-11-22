@@ -737,7 +737,7 @@ suite('CopilotChatSessionsProvider', () => {
 			repositoryPicker: {
 				pickRepository: async (getRepositories, _options, token) => {
 					steps.push('picker');
-					const repositories = await getRepositories('https://github.com/microsoft/vscode.git', token ?? CancellationToken.None);
+					const repositories = await getRepositories('https://github.com/Sakai-UI/sakaicode.git', token ?? CancellationToken.None);
 					return { repository: repositories[0] };
 				},
 				dispose: () => steps.push('dispose'),
@@ -810,7 +810,7 @@ suite('CopilotChatSessionsProvider', () => {
 
 	test('selects accepted GitHub repository URLs without cloning', async () => {
 		const selectionOptions: boolean[] = [];
-		const selections = ['HTTPS://GITHUB.COM/microsoft/vscode.git', 'git://github.com/microsoft/vscode.git'];
+		const selections = ['https://github.com/Sakai-UI/sakaicode.git', 'git://github.com/microsoft/vscode.git'];
 		const harness: IGitHubRepositoryBrowseHarness = {
 			commandService: new class extends mock<ICommandService>() { }(),
 			notificationService: upcastPartial<INotificationService>({ error: () => undefined }),
@@ -1207,7 +1207,7 @@ suite('CopilotChatSessionsProvider', () => {
 		const folder = URI.file('/test/vscode');
 		const provider = createProvider(disposables, model, {
 			consolidatedRemoteWorkspaces: true,
-			fileService: createGitConfigFileService(folder, '[remote "origin"]\n\turl = https://github.com/microsoft/vscode.git'),
+			fileService: createGitConfigFileService(folder, '[remote "origin"]\n\turl = https://github.com/Sakai-UI/sakaicode.git'),
 		});
 		const changes: string[][] = [];
 		disposables.add(provider.onDidChangeSessionTypes(() => {
@@ -2350,7 +2350,7 @@ suite('CopilotChatSessionsProvider', () => {
 		const folder = URI.file('/test/vscode');
 		const fileService = createGitConfigFileService(
 			folder,
-			'[remote "origin"]\n\turl = https://github.com/microsoft/vscode.git',
+			'[remote "origin"]\n\turl = https://github.com/Sakai-UI/sakaicode.git',
 			() => readConfigCalls++,
 		);
 		const provider = createProvider(disposables, model, { fileService });
@@ -2396,7 +2396,7 @@ suite('CopilotChatSessionsProvider', () => {
 			gitHubInfo: gitRepository?.gitHubInfo.get(),
 		};
 
-		config = '[remote "origin"]\n\turl = https://github.com/microsoft/vscode.git';
+		config = '[remote "origin"]\n\turl = https://github.com/Sakai-UI/sakaicode.git';
 		gitRepository?.resolveGitHubInfo?.();
 		await timeout(0);
 

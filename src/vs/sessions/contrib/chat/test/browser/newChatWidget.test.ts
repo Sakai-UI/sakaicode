@@ -3004,7 +3004,7 @@ suite('NewChatWidget', () => {
 			calls: [{
 				commandId: 'git.clone',
 				args: [
-					'https://github.com/microsoft/vscode.git',
+					'https://github.com/Sakai-UI/sakaicode.git',
 					undefined,
 					{ postCloneAction: 'none', returnRepositoryPath: true },
 				],

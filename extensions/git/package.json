@@ -4407,7 +4407,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/microsoft/vscode.git"
+    "url": "https://github.com/Sakai-UI/sakaicode.git"
   },
   "allowScripts": {
     "@vscode/fs-copyfile@2.0.0": true

@@ -75,7 +75,7 @@ suite('GitHubRepositoryResolver', () => {
 		await fileService.createFolder(joinPath(ROOT, 'src', 'feature'));
 		await fileService.writeFile(joinPath(ROOT, '.git', 'config'), VSBuffer.fromString(`
 			[remote "origin"]
-				url = https://github.com/microsoft/vscode.git
+				url = https://github.com/Sakai-UI/sakaicode.git
 		`));
 
 		assert.deepStrictEqual(await resolveGitHubRepositoryFromGitConfig(fileService, joinPath(ROOT, 'src', 'feature')), {

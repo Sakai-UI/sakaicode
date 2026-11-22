@@ -118,10 +118,10 @@ suite('PluginMarketplaceService', () => {
 		test(`rejects marketplace traversal: ${name}`, () => {
 			assert.deepStrictEqual({
 				invalid: parseMarketplaceReference(value),
-				allowed: parseMarketplaceReference('https://github.com/microsoft/vscode.git#marketplace')?.cloneUrl,
+				allowed: parseMarketplaceReference('https://github.com/Sakai-UI/sakaicode.git#marketplace')?.cloneUrl,
 			}, {
 				invalid: undefined,
-				allowed: 'https://github.com/microsoft/vscode.git',
+				allowed: 'https://github.com/Sakai-UI/sakaicode.git',
 			});
 		});
 	}
@@ -194,7 +194,7 @@ suite('PluginMarketplaceService', () => {
 	}
 
 	test('workspace marketplace traversal cannot replace an allowed clone target', async () => {
-		const allowed = 'https://github.com/microsoft/vscode.git';
+		const allowed = 'https://github.com/Sakai-UI/sakaicode.git';
 		const workspaceReference = parseMarketplaceObjectEntry({
 			name: 'workspace-tools',
 			source: { source: 'git', url: 'https://github.com/microsoft/vscode/../../example/unapproved.git' },
@@ -249,7 +249,7 @@ suite('PluginMarketplaceService', () => {
 			return;
 		}
 		assert.strictEqual(parsed.kind, MarketplaceReferenceKind.GitHubShorthand);
-		assert.strictEqual(parsed.cloneUrl, 'https://github.com/microsoft/vscode.git');
+		assert.strictEqual(parsed.cloneUrl, 'https://github.com/Sakai-UI/sakaicode.git');
 		assert.strictEqual(parsed.canonicalId, 'github:microsoft/vscode');
 		assert.strictEqual(parsed.displayLabel, 'microsoft/vscode');
 		assert.deepStrictEqual(parsed.cacheSegments, ['github.com', 'microsoft', 'vscode']);
@@ -263,7 +263,7 @@ suite('PluginMarketplaceService', () => {
 			return;
 		}
 		assert.strictEqual(parsed.kind, MarketplaceReferenceKind.GitHubShorthand);
-		assert.strictEqual(parsed.cloneUrl, 'https://github.com/microsoft/vscode.git');
+		assert.strictEqual(parsed.cloneUrl, 'https://github.com/Sakai-UI/sakaicode.git');
 		assert.strictEqual(parsed.canonicalId, 'github:microsoft/vscode#marketplace');
 		assert.strictEqual(parsed.displayLabel, 'microsoft/vscode#marketplace');
 		assert.deepStrictEqual(parsed.cacheSegments, ['github.com', 'microsoft', 'vscode', 'ref_marketplace']);
@@ -563,7 +563,7 @@ suite('PluginMarketplaceService', () => {
 		// comparisons (which match by canonicalId) must collapse them.
 		const parsed = parseMarketplaceReferences([
 			'microsoft/vscode',
-			'https://github.com/microsoft/vscode.git',
+			'https://github.com/Sakai-UI/sakaicode.git',
 			'git@github.com:microsoft/vscode.git',
 		]);
 
@@ -593,7 +593,7 @@ suite('PluginMarketplaceService', () => {
 		const parsed = parseMarketplaceReferences([
 			'microsoft/vscode#main',
 			'microsoft/vscode#marketplace',
-			'https://github.com/microsoft/vscode.git#marketplace',
+			'https://github.com/Sakai-UI/sakaicode.git#marketplace',
 		]);
 
 		// `https://github.com/...#marketplace` collapses with the shorthand

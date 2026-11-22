@@ -311,7 +311,7 @@ suite('AgentHostGitService', () => {
 		test('falls back to first github remote when origin is not github', () => {
 			const out =
 				'origin\tgit@gitlab.com:foo/bar.git (fetch)\n' +
-				'upstream\thttps://github.com/microsoft/vscode.git (fetch)\n';
+				'upstream\thttps://github.com/Sakai-UI/sakaicode.git (fetch)\n';
 			assert.deepStrictEqual(parseGitHubRepoFromRemote(out), { owner: 'microsoft', repo: 'vscode' });
 		});
 		test('returns undefined when no remotes are present', () => {
@@ -338,9 +338,9 @@ suite('AgentHostGitService', () => {
 	test('prefers the branch upstream remote before origin', () => {
 		assert.deepStrictEqual(parseFetchRemoteUrls([
 			'origin\thttps://github.com/me/vscode.git (fetch)',
-			'upstream\thttps://github.com/microsoft/vscode.git (fetch)',
+			'upstream\thttps://github.com/Sakai-UI/sakaicode.git (fetch)',
 		].join('\n'), 'upstream'), [
-			'https://github.com/microsoft/vscode.git',
+			'https://github.com/Sakai-UI/sakaicode.git',
 			'https://github.com/me/vscode.git',
 		]);
 	});
